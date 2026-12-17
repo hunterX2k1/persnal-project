@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Print Station</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;background:#eef1f5;color:#222}
+  header{background:#1f3a5f;color:#fff;padding:14px 20px}
+  header h1{margin:0;font-size:20px}
+  #bar{padding:16px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff;border-bottom:1px solid #ccd}
+  #drop{flex:1;min-width:260px;border:2px dashed #7a8fb0;border-radius:8px;padding:16px;text-align:center;cursor:pointer;background:#f7f9fc}
+  #drop.over{background:#dfe9fa}
+  button{background:#1f3a5f;color:#fff;border:0;border-radius:6px;padding:10px 20px;font-size:15px;cursor:pointer}
+  button:disabled{background:#999;cursor:not-allowed}
+  #status{padding:8px 20px;font-size:14px;color:#555}
+  #preview{padding:20px;display:flex;flex-direction:column;align-items:center;gap:16px}
+  #preview canvas,#preview .page{background:#fff;box-shadow:0 1px 6px #0004;max-width:100%}
+  #preview .page{width:210mm;max-width:100%;padding:15mm;box-sizing:border-box;overflow:auto}
+  #preview table{border-collapse:collapse;font-size:12px}
+  #preview td,#preview th{border:1px solid #bbb;padding:3px 6px}
+  #preview img.upl{max-width:100%}
+  h3.sheet{margin:0 0 8px}
+  @media print{
+    header,#bar,#status{display:none!important}
+    body,#preview{background:#fff;padding:0;margin:0;gap:0}
+    #preview canvas,#preview .page{box-shadow:none;width:100%!important;height:auto!important;page-break-after:always;break-after:page;padding:0}
+    #preview .page{padding:0}
+  }
+</style>
+</head>
+<body>
+<header><h1>🖨️ Print Station — print PDF / Word / Excel / images from the browser</h1></header>
+<div id="bar">
+  <div id="drop">Drop a file here or click to choose<br><small>PDF, DOCX, XLSX/XLS/CSV, TXT, JPG/PNG</small></div>
+  <input id="file" type="file" hidden accept=".pdf,.docx,.xlsx,.xls,.csv,.txt,.png,.jpg,.jpeg,.gif,.webp">
+  <button id="print" disabled>Print</button>
+</div>
+<div id="status">No file loaded.</div>
+<div id="preview"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const preview = $('preview'), statusEl = $('status'), printBtn = $('print');
+if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
+  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+const setStatus = t => statusEl.textContent = t;
+const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+$('drop').onclick = () => $('file').click();
+$('file').onchange = e => e.target.files[0] && load(e.target.files[0]);
+['dragover','dragenter'].forEach(ev => $('drop').addEventListener(ev, e => {e.preventDefault(); $('drop').classList.add('over');}));
+['dragleave','drop'].forEach(ev => $('drop').addEventListener(ev, e => {e.preventDefault(); $('drop').classList.remove('over');}));
+$('drop').addEventListener('drop', e => e.dataTransfer.files[0] && load(e.dataTransfer.files[0]));
+printBtn.onclick = () => window.print();
+
+async function load(file) {
+  preview.innerHTML = ''; printBtn.disabled = true;
+  setStatus('Loading ' + file.name + ' …');
+  const ext = file.name.split('.').pop().toLowerCase();
+  try {
+    if (ext === 'pdf') await showPdf(file);
+    else if (ext === 'docx') await showDocx(file);
+    else if (['xlsx','xls','csv'].includes(ext)) await showSheet(file);
+    else if (ext === 'txt') await showText(file);
+    else if (file.type.startsWith('image/')) showImage(file);
+    else throw new Error('Unsupported type: .' + ext + (ext === 'doc' ? ' (old .doc: save as .docx or PDF first)' : ''));
+    printBtn.disabled = false;
+    setStatus('Ready: ' + file.name + ' — click Print, then choose the shared printer in the dialog.');
+  } catch (err) {
+    setStatus('Error: ' + err.message);
+  }
+}
+
+async function showPdf(file) {
+  const pdf = await pdfjsLib.getDocument({data: await file.arrayBuffer()}).promise;
+  for (let i = 1; i <= pdf.numPages; i++) {
+    const page = await pdf.getPage(i);
+    const vp = page.getViewport({scale: 2});
+    const c = document.createElement('canvas');
+    c.width = vp.width; c.height = vp.height;
+    c.style.width = Math.min(800, vp.width / 2) + 'px';
+    await page.render({canvasContext: c.getContext('2d'), viewport: vp}).promise;
+    preview.appendChild(c);
+  }
+}
+
+async function showDocx(file) {
+  const r = await mammoth.convertToHtml({arrayBuffer: await file.arrayBuffer()});
+  const d = document.createElement('div'); d.className = 'page'; d.innerHTML = r.value;
+  preview.appendChild(d);
+}
+
+async function showSheet(file) {
+  const wb = XLSX.read(await file.arrayBuffer(), {type: 'array'});
+  wb.SheetNames.forEach(n => {
+    const d = document.createElement('div'); d.className = 'page';
+    d.innerHTML = '<h3 class="sheet">' + esc(n) + '</h3>' + XLSX.utils.sheet_to_html(wb.Sheets[n]);
+    preview.appendChild(d);
+  });
+}
+
+async function showText(file) {
+  const d = document.createElement('div'); d.className = 'page';
+  d.innerHTML = '<pre style="white-space:pre-wrap">' + esc(await file.text()) + '</pre>';
+  preview.appendChild(d);
+}
+
+function showImage(file) {
+  const img = document.createElement('img'); img.className = 'upl';
+  img.src = URL.createObjectURL(file);
+  const d = document.createElement('div'); d.className = 'page'; d.appendChild(img);
+  preview.appendChild(d);
+}
+</script>
+</body>
+</html>
