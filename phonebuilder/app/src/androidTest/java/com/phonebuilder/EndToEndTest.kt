@@ -152,7 +152,7 @@ class EndToEndTest {
         assertEquals(Build.State.FAILED, build())
         val at = Build.lines().mapNotNull(Build::location).first()
         assertEquals("Added.kt", at.first.name); assertEquals(3, at.second)
-        sees("Build failed"); shot("6-error")
+        sees("Build failed"); sees("Added.kt:3"); shot("6-error")
     }
 
     @Test fun f_stop() {

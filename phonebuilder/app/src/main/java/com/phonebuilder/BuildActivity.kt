@@ -96,6 +96,9 @@ class BuildActivity : Screen() {
             Build.State.FAILED, Build.State.STOPPED -> Build.project?.let { p -> results.put(button("Build again", true) { ask(this, p) }) }
             else -> {}
         }
+        // After a failure, show the first error instead of the end of the log.
+        val first = lines.indexOfFirst { Build.location(it) != null && Build.isError(it) }.takeIf { it >= 0 } ?: lines.indexOfFirst(Build::isError)
+        if (Build.state == Build.State.FAILED && first >= 0) log.post { log.setSelection(first) }
     }
 
     @Suppress("DEPRECATION")
