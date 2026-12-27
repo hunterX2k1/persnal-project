@@ -173,12 +173,15 @@ class EndToEndTest {
     @Test fun f_stop() {
         BuildService.start(ctx, sample, true)
         while (Build.lines().none { it.startsWith("Running") }) Thread.sleep(100)
-        Thread.sleep(5000); Build.stop()
+        Thread.sleep(1000); assertEquals(Build.State.RUNNING, Build.state); Build.stop()
         val end = System.currentTimeMillis() + 20000
         while (Build.state == Build.State.RUNNING && System.currentTimeMillis() < end) Thread.sleep(200)
         assertEquals(Build.State.STOPPED, Build.state)
         Thread.sleep(1000)
         val left = Toolchain.run(listOf("/system/bin/sh", "-c", "ps -A -o ARGS | grep GradleDaemon | grep -v grep")).second
         assertEquals("nothing keeps running after Stop", "", left.trim())
+        // Stopping must not break the next build.
+        File(sample, "app/src/main/java/com/sample/Added.kt").writeText("package com.sample\nclass Added\n")
+        assertEquals(Build.lines().takeLast(40).joinToString("\n"), Build.State.OK, build())
     }
 }
