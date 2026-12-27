@@ -14,6 +14,7 @@ import android.widget.AbsListView
 import android.widget.BaseAdapter
 import android.widget.LinearLayout
 import android.widget.ListView
+import android.widget.ProgressBar
 import android.widget.TextView
 import java.io.File
 
@@ -23,6 +24,7 @@ class BuildActivity : Screen() {
     private lateinit var status: TextView
     private lateinit var detail: TextView
     private lateinit var results: LinearLayout
+    private lateinit var bar: ProgressBar
     private lateinit var log: ListView
     private var saving: File? = null
     private var shown: Build.State? = null
@@ -48,7 +50,8 @@ class BuildActivity : Screen() {
         val top = column()
         val head = column(20).apply { setPadding(dp(20), dp(4), dp(20), dp(12)) }
         status = text("", 22f, bold = true); detail = text("", 15f, R.color.muted); results = column()
-        head.put(status); head.put(detail, 4); head.put(results, 4)
+        bar = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply { max = 100 }
+        head.put(status); head.put(bar, 4); head.put(detail, 4); head.put(results, 4)
         top.put(head); top.put(line())
         log = ListView(this).apply {
             divider = null; transcriptMode = AbsListView.TRANSCRIPT_MODE_NORMAL; adapter = this@BuildActivity.adapter
@@ -70,14 +73,20 @@ class BuildActivity : Screen() {
         title = Build.project?.name ?: "Build"
         val s = ((if (Build.ended > 0) Build.ended else System.currentTimeMillis()) - Build.started) / 1000
         val time = if (s >= 60) "${s / 60} min ${s % 60} s" else "$s s"
+        val pr = Build.progress; val pc = pr?.percent()
+        bar.visibility = if (Build.state == Build.State.RUNNING) View.VISIBLE else View.GONE
+        bar.isIndeterminate = pc == null
+        if (pc != null) bar.setProgress(pc, true)
         status.text = when (Build.state) {
-            Build.State.IDLE -> "No build yet"; Build.State.RUNNING -> "Building"; Build.State.OK -> "APK is ready"
+            Build.State.IDLE -> "No build yet"
+            Build.State.RUNNING -> pc?.takeIf { pr.step == Progress.Step.COMPILE }?.let { "Building, $it%" } ?: "Building"
+            Build.State.OK -> "APK is ready"
             Build.State.FAILED -> "Build failed"; Build.State.STOPPED -> "Build stopped"
         }
         status.setTextColor(getColor(if (Build.state == Build.State.FAILED) R.color.error else R.color.ink))
         detail.text = when (Build.state) {
             Build.State.IDLE -> ""
-            Build.State.RUNNING -> "$time. You can leave this screen; the build goes on."
+            Build.State.RUNNING -> "${pr?.label() ?: ""}\n$time so far. You can leave this screen; the build goes on."
             Build.State.FAILED -> Build.hint ?: "The log below shows why."
             else -> "Took $time."
         }

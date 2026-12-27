@@ -26,6 +26,7 @@ object Build {
     @Volatile var ended = 0L; private set
     @Volatile var apks: List<File> = emptyList(); private set
     @Volatile var hint: String? = null; private set
+    @Volatile var progress: Progress? = null; private set
     private val log = ArrayList<String>()
     private val main = Handler(Looper.getMainLooper())
     val listeners = CopyOnWriteArrayList<() -> Unit>()
@@ -53,6 +54,7 @@ object Build {
         state = State.RUNNING
         project = p; started = System.currentTimeMillis(); ended = 0
         apks = emptyList(); hint = null; stopping = false
+        progress = Progress(p.name)
         synchronized(log) { log.clear() }
         changed()
         return true
@@ -89,7 +91,14 @@ object Build {
     }
 
     private fun compile(p: File, release: Boolean, say: (String) -> Unit): State {
-        killTools() // leftovers of a build that Android cut short
+        // The marker is still there if Android ended the app in the middle of a build.
+        val marker = File(Dirs.root, "building")
+        if (marker.exists()) killTools()
+        marker.writeText("")
+        try { return gradle(p, release, say) } finally { marker.delete() }
+    }
+
+    private fun gradle(p: File, release: Boolean, say: (String) -> Unit): State {
         val root = Projects.gradleRoot(p) ?: throw IOException(
             "No settings.gradle or settings.gradle.kts found, so this is not an Android Gradle project.")
         prepare(root, say)
@@ -107,22 +116,37 @@ object Build {
             env[k + "key.password"] = it.keyPass
         } ?: say("No keystore set: using the project's own signing settings.")
 
+        val script = File(Dirs.root, "progress.gradle")
+        App.instance.assets.open("progress.gradle").use { i -> script.outputStream().use { i.copyTo(it) } }
+
         // Only report APKs written by this build.
         val since = System.currentTimeMillis() - 2000
         outputs(root).forEach { it.delete() }
         say("Running $task. The first build downloads Gradle, the Android SDK and libraries.")
         val proc = Toolchain.process(listOf(
-            Toolchain.java(), "-Xmx64m", "-Djava.io.tmpdir=${Dirs.tmp.path}", "-Duser.home=${Dirs.home.path}",
+            Toolchain.java(), "-Xmx64m", "-XX:TieredStopAtLevel=1", "-Djava.io.tmpdir=${Dirs.tmp.path}", "-Duser.home=${Dirs.home.path}",
             "-cp", File(root, "gradle/wrapper/gradle-wrapper.jar").path,
-            "org.gradle.wrapper.GradleWrapperMain", "--no-daemon", "--console=plain", task), root, env).start()
+            "org.gradle.wrapper.GradleWrapperMain", "--console=plain", "-I", script.path, task), root, env).start()
         proc.outputStream.close()
-        try { proc.inputStream.bufferedReader().forEachLine { if (it.isNotBlank()) say(it) } }
-        catch (e: IOException) { if (!stopping) throw e }
+        val prog = progress!!
+        try {
+            // Read characters, not lines: the Gradle download shows its percentage within one line.
+            val r = proc.inputStream.bufferedReader()
+            val line = StringBuilder()
+            while (true) {
+                val c = r.read()
+                if (c < 0) break
+                if (c != 10) { line.append(c.toChar()); if (c == '%'.code) { prog.partial(line.toString()); changed() }; continue }
+                val s = line.toString(); line.setLength(0)
+                if (prog.line(s)) changed() else if (s.isNotBlank()) say(s)
+            }
+        } catch (e: IOException) { if (!stopping) throw e }
         val code = proc.waitFor()
         if (stopping) return State.STOPPED
         if (code != 0) return State.FAILED
 
         val built = outputs(root).filter { it.lastModified() >= since }
+        prog.save()
         if (built.isEmpty()) throw IOException("Gradle finished, but the project did not produce an APK.")
         val dir = File(Dirs.out, p.name).apply { deleteRecursively(); mkdirs() }
         apks = built.map { it.copyTo(File(dir, "${p.name}-${it.name}".replace(' ', '_')), overwrite = true) }
@@ -206,8 +230,12 @@ class BuildService : Service() {
         val lock = getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "phonebuilder:build")
         lock.acquire(3 * 60 * 60 * 1000L)
         thread(name = "build") {
+            val shown = thread(name = "notification") {
+                runCatching { while (true) { Thread.sleep(2000); nm.notify(1, note("Building ${p.name}", true)) } }
+            }
             try { Build.run(p, release) }
             finally {
+                shown.interrupt(); shown.join()
                 if (lock.isHeld) lock.release()
                 stopForeground(STOP_FOREGROUND_REMOVE)
                 val text = when (Build.state) {
@@ -227,7 +255,13 @@ class BuildService : Service() {
             Intent(this, BuildActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE)
         return Notification.Builder(this, "build").setSmallIcon(R.drawable.ic_build).setContentTitle(text)
             .setContentIntent(open).setOngoing(ongoing).setAutoCancel(!ongoing)
-            .apply { if (ongoing) setProgress(0, 0, true) }.build()
+            .setOnlyAlertOnce(true).apply {
+                if (ongoing) {
+                    val pr = Build.progress; val pc = pr?.percent()
+                    setProgress(100, pc ?: 0, pc == null)
+                    if (pr != null) setContentText(pr.label())
+                }
+            }.build()
     }
 
     companion object {

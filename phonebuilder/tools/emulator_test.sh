@@ -10,6 +10,6 @@ for f in $(adb shell run-as com.phonebuilder ls files/shots | tr -d '\r'); do
   adb exec-out run-as com.phonebuilder cat "files/shots/$f" > "shots/$f"
 done
 adb exec-out run-as com.phonebuilder cat files/build.log > shots/build.log
-adb logcat -d -s PhoneBuilderTest AndroidRuntime > shots/logcat.txt
+adb logcat -d -s PhoneBuilderTest AndroidRuntime TestRunner > shots/logcat.txt
 adb shell run-as com.phonebuilder du -sm files/home files/sdk files/toolchain
 grep -q '^OK (' test-out.txt

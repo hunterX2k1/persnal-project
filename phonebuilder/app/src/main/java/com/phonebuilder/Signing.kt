@@ -25,7 +25,10 @@ object Signing {
         }.getOrNull()
     }
 
-    fun clear() { Dirs.keystore.delete(); prefs.edit().clear().commit() }
+    // A waiting Gradle process still has the previous passwords.
+    private fun forget() { if (Build.state != Build.State.RUNNING) Build.killTools() }
+
+    fun clear() { forget(); Dirs.keystore.delete(); prefs.edit().clear().commit() }
 
     private val fail = Regex("(?i)password was incorrect|password verification failed|Cannot recover key|keystore was tampered")
 
@@ -47,6 +50,7 @@ object Signing {
     fun save(store: File, name: String, storePass: String, alias: String, keyPass: String) {
         val (code, _) = keytool(store, storePass, keyPass, "-certreq", "-alias", alias, "-keypass:env", "PB_KP")
         if (code != 0) throw java.io.IOException("The key password is wrong.")
+        forget()
         store.copyTo(Dirs.keystore, overwrite = true)
         prefs.edit().putString("name", name).putString("alias", alias)
             .putString("sp", seal(storePass)).putString("kp", seal(keyPass)).commit()

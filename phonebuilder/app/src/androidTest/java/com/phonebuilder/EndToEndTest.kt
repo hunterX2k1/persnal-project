@@ -122,12 +122,23 @@ class EndToEndTest {
         assertEquals("package com.sample\nclass Added\n", File(sample, "app/src/main/java/com/sample/Added.kt").readText())
     }
 
+    private val seen = ArrayList<Int>()
+
     private fun build(): Build.State {
         BuildService.start(ctx, sample, true)
         val end = System.currentTimeMillis() + 25 * 60 * 1000
         while (Build.state != Build.State.RUNNING && System.currentTimeMillis() < end) Thread.sleep(50)
         ctx.startActivity(Intent(ctx, BuildActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        while (Build.state == Build.State.RUNNING && System.currentTimeMillis() < end) Thread.sleep(1000)
+        seen.clear()
+        var shot = false
+        while (Build.state == Build.State.RUNNING && System.currentTimeMillis() < end) {
+            val p = Build.progress!!
+            val pc = p.percent()
+            if (p.step == Progress.Step.COMPILE && pc != null) seen += pc
+            android.util.Log.i("PhoneBuilderTest", "${(System.currentTimeMillis() - Build.started) / 1000}s ${p.label()}")
+            if (!shot && pc != null && pc in 30..90 && p.step == Progress.Step.COMPILE) { shot = true; shot("7-progress") }
+            Thread.sleep(1000)
+        }
         android.util.Log.i("PhoneBuilderTest", "build took ${(Build.ended - Build.started) / 1000}s")
         return Build.state
     }
@@ -135,6 +146,8 @@ class EndToEndTest {
     @Suppress("DEPRECATION")
     @Test fun d_buildSignedApk() {
         assertEquals(Build.lines().takeLast(60).joinToString("\n"), Build.State.OK, build())
+        assertTrue("percentages: $seen", seen.size > 5 && seen == seen.sorted() && seen.last() > 50)
+        assertTrue("progress lines stay out of the log", Build.lines().none { it.startsWith("##PB") })
         val apk = Build.apks.single()
         val info = ctx.packageManager.getPackageArchiveInfo(apk.path, PackageManager.GET_SIGNATURES)!!
         assertEquals("com.sample", info.packageName); assertEquals(7, info.versionCode)
@@ -151,6 +164,7 @@ class EndToEndTest {
         File(sample, "app/src/main/java/com/sample/Added.kt").writeText("package com.sample\nclass Added {\n  val x: Int = \"no\"\n}\n")
         assertEquals(Build.State.FAILED, build())
         val at = Build.lines().mapNotNull(Build::location).first()
+        Signing.get()!!.let { assertEquals("mykey", it.alias) }
         assertEquals("Added.kt", at.first.name); assertEquals(3, at.second)
         sees("Build failed"); sees("Added.kt:3"); shot("6-error")
     }

@@ -17,8 +17,8 @@ android {
         // Must stay at 28: from 29 on, Android forbids an app to execute
         // programs from its own data folder, and the JDK lives there.
         targetSdk 28
-        versionCode 1
-        versionName "1.0"
+        versionCode 2
+        versionName "1.1"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
     flavorDimensions = ["abi"]

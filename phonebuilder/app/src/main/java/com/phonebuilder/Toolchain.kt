@@ -71,15 +71,24 @@ object Toolchain {
     fun writeGradleSettings() {
         val mem = ActivityManager.MemoryInfo()
         (ctx.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager).getMemoryInfo(mem)
-        val heap = (mem.totalMem / 1048576 * 35 / 100).coerceIn(1024, 3072)
+        val ram = mem.totalMem / 1048576
+        val heap = (ram * 35 / 100).coerceIn(1024, 3072)
+        // Phones sold as 6 GB or more report a bit less. They get the faster settings:
+        // more work at once, and Gradle stays ready for the next build for a while.
+        val roomy = ram > 5000
+        val cores = Runtime.getRuntime().availableProcessors()
+        val workers = if (roomy) (cores / 2).coerceIn(2, 4) else 2
+        val gc = if (roomy) "-XX:+UseParallelGC -XX:ParallelGCThreads=$workers" else "-XX:+UseSerialGC"
         Dirs.gradleHome.mkdirs()
         File(Dirs.gradleHome, "gradle.properties").writeText(
             """
-            org.gradle.jvmargs=-Xmx${heap}m -XX:MaxMetaspaceSize=768m -XX:+UseSerialGC -Djava.io.tmpdir=${Dirs.tmp.path} -Duser.home=${Dirs.home.path} -Dfile.encoding=UTF-8
+            org.gradle.jvmargs=-Xmx${heap}m -XX:MaxMetaspaceSize=768m $gc -Djava.io.tmpdir=${Dirs.tmp.path} -Duser.home=${Dirs.home.path} -Dfile.encoding=UTF-8
             org.gradle.java.home=${Dirs.jdk.path}
             org.gradle.vfs.watch=false
-            org.gradle.parallel=false
-            org.gradle.workers.max=2
+            org.gradle.parallel=$roomy
+            org.gradle.workers.max=$workers
+            org.gradle.daemon=$roomy
+            org.gradle.daemon.idletimeout=600000
             kotlin.compiler.execution.strategy=in-process
             android.aapt2FromMavenOverride=${Dirs.aapt2.path}
             """.trimIndent() + "\n"
