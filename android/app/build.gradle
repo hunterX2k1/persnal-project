@@ -2,6 +2,43 @@ plugins {
     id 'com.android.application'
     id 'org.jetbrains.kotlin.android'
 }
+
+// ---------------------------------------------------------------------------
+// Release signing.
+//
+// An Android device accepts an update (an APK installed on top of one already
+// present) ONLY when the new APK has the SAME applicationId, is signed with the
+// SAME key, and carries a HIGHER versionCode. Debug builds use a throwaway
+// debug key, so a debug APK can never be the start of an update chain.
+//
+// The signing material is resolved in this order:
+//   1. Environment variables (used by CI when repository secrets are set):
+//        KEYSTORE_FILE, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD
+//   2. A keystore.properties file next to this module's parent (android/).
+//   3. Nothing -> release build stays unsigned (CI will still assemble it,
+//      but it won't install until signed).
+// ---------------------------------------------------------------------------
+def ksFileEnv   = System.getenv("KEYSTORE_FILE")
+def ksPropsFile = rootProject.file("keystore.properties")
+def signingReady = false
+def ksFile, ksPass, ksAlias, ksKeyPass
+
+if (ksFileEnv != null && !ksFileEnv.isEmpty()) {
+    ksFile    = file(ksFileEnv)
+    ksPass    = System.getenv("KEYSTORE_PASSWORD")
+    ksAlias   = System.getenv("KEY_ALIAS")
+    ksKeyPass = System.getenv("KEY_PASSWORD")
+    signingReady = ksFile.exists()
+} else if (ksPropsFile.exists()) {
+    def ksProps = new Properties()
+    ksPropsFile.withInputStream { ksProps.load(it) }
+    ksFile    = rootProject.file(ksProps.getProperty("storeFile"))
+    ksPass    = ksProps.getProperty("storePassword")
+    ksAlias   = ksProps.getProperty("keyAlias")
+    ksKeyPass = ksProps.getProperty("keyPassword")
+    signingReady = ksFile.exists()
+}
+
 android {
     namespace 'com.thesis.memexplorer'
     compileSdk 34
@@ -9,18 +46,47 @@ android {
         applicationId "com.thesis.memexplorer"
         minSdk 24
         targetSdk 34
-        versionCode 1
-        versionName "0.1.0"
+        // Bump versionCode for every update you ship (1 -> 2 -> 3 ...).
+        // The device refuses an update whose versionCode is <= the installed one.
+        // Both can be overridden at build time without editing this file, e.g.
+        //   ./gradlew assembleRelease -PversionCode=2 -PversionName=0.2.0
+        versionCode (project.hasProperty("versionCode") ? project.versionCode.toInteger() : 1)
+        versionName (project.hasProperty("versionName") ? project.versionName : "0.1.0")
     }
+
+    signingConfigs {
+        if (signingReady) {
+            release {
+                storeFile     ksFile
+                storePassword ksPass
+                keyAlias      ksAlias
+                keyPassword   ksKeyPass
+                // Sign with both the classic v1 (JAR) scheme and the modern
+                // v2/v3 APK Signature Schemes so updates verify on every API
+                // level from 24 through the latest.
+                enableV1Signing true
+                enableV2Signing true
+                enableV3Signing true
+            }
+        }
+    }
+
     buildTypes {
-        release { minifyEnabled false }
+        release {
+            minifyEnabled false
+            if (signingReady) {
+                signingConfig signingConfigs.release
+            }
+        }
     }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = '17' }
 }
+
 dependencies {
     implementation 'androidx.core:core-ktx:1.13.1'
 }

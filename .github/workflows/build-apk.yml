@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build Android APK (signed release)
 
 on:
   push:
@@ -6,11 +6,22 @@ on:
     paths:
       - "android/**"
       - ".github/workflows/build-apk.yml"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      versionCode:
+        description: "versionCode (integer; must be higher than the installed build to update)"
+        required: false
+        default: "1"
+      versionName:
+        description: "versionName (e.g. 0.2.0)"
+        required: false
+        default: "0.1.0"
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
     steps:
       - uses: actions/checkout@v4
 
@@ -22,13 +33,45 @@ jobs:
       - name: Accept Android SDK licenses
         run: yes | "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
 
-      - name: Build debug APK
+      # If the repo has signing secrets, use them (private key, nothing in git).
+      # Otherwise the build falls back to the committed demo key in
+      # android/keystore.properties so the APK is still signed and installable.
+      - name: Decode signing keystore from secret (optional)
+        if: ${{ env.KEYSTORE_BASE64 != '' }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          echo "KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+          echo "KEYSTORE_PASSWORD=${{ secrets.KEYSTORE_PASSWORD }}" >> "$GITHUB_ENV"
+          echo "KEY_ALIAS=${{ secrets.KEY_ALIAS }}" >> "$GITHUB_ENV"
+          echo "KEY_PASSWORD=${{ secrets.KEY_PASSWORD }}" >> "$GITHUB_ENV"
+
+      - name: Build signed release APK
         working-directory: android
-        run: ./gradlew --no-daemon assembleDebug
+        run: |
+          ./gradlew --no-daemon assembleRelease \
+            -PversionCode=${{ github.event.inputs.versionCode || '1' }} \
+            -PversionName=${{ github.event.inputs.versionName || '0.1.0' }}
+
+      - name: Verify the APK is signed
+        working-directory: android
+        run: |
+          APK=$(find app/build/outputs/apk/release -name '*.apk' | head -1)
+          echo "APK: $APK"
+          APKSIGNER=$(find "$ANDROID_SDK_ROOT/build-tools" -name apksigner | sort | tail -1)
+          "$APKSIGNER" verify --print-certs --verbose "$APK"
+
+      - name: Rename APK with version
+        working-directory: android
+        run: |
+          SRC=$(find app/build/outputs/apk/release -name '*.apk' | head -1)
+          VN="${{ github.event.inputs.versionName || '0.1.0' }}"
+          VC="${{ github.event.inputs.versionCode || '1' }}"
+          cp "$SRC" "memexplorer-v${VN}-${VC}.apk"
+          ls -la memexplorer-*.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: memexplorer-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: android/memexplorer-*.apk
           if-no-files-found: error

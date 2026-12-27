@@ -1,0 +1,12 @@
+# Build output
+.gradle/
+build/
+app/build/
+local.properties
+
+# Keep the DEMO signing key tracked on purpose (thesis-release.jks + the
+# committed keystore.properties) so updates build with zero setup.
+# Ignore any PRIVATE key you add later so it is never committed:
+keystore/my-release.jks
+keystore/*.private.jks
+keystore.local.properties
