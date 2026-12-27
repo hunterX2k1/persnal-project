@@ -148,6 +148,7 @@ class EndToEndTest {
         assertEquals(Build.lines().takeLast(60).joinToString("\n"), Build.State.OK, build())
         assertTrue("percentages: $seen", seen.size > 5 && seen == seen.sorted() && seen.last() > 50)
         assertTrue("progress lines stay out of the log", Build.lines().none { it.startsWith("##PB") })
+        android.util.Log.i("PhoneBuilderTest", File(Dirs.gradleHome, "gradle.properties").readText())
         val apk = Build.apks.single()
         val info = ctx.packageManager.getPackageArchiveInfo(apk.path, PackageManager.GET_SIGNATURES)!!
         assertEquals("com.sample", info.packageName); assertEquals(7, info.versionCode)
@@ -176,5 +177,8 @@ class EndToEndTest {
         val end = System.currentTimeMillis() + 20000
         while (Build.state == Build.State.RUNNING && System.currentTimeMillis() < end) Thread.sleep(200)
         assertEquals(Build.State.STOPPED, Build.state)
+        Thread.sleep(1000)
+        val left = Toolchain.run(listOf("/system/bin/sh", "-c", "ps -A -o ARGS | grep GradleDaemon | grep -v grep")).second
+        assertEquals("nothing keeps running after Stop", "", left.trim())
     }
 }

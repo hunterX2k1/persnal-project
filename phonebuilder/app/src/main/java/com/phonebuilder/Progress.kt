@@ -61,7 +61,7 @@ class Progress(private val project: String) {
         val p = percent()
         return when (step) {
             Step.TOOLS -> "Step 1 of 3: downloading Gradle, $p%"
-            Step.PREPARE -> "Step 2 of 3: preparing the project" + downloaded().let { if (it > 3_000_000) ", ${size(it)} downloaded" else "" }
+            Step.PREPARE -> if (toolPercent < 0 && downloaded() < 3_000_000) "Getting ready" else "Step 2 of 3: preparing the project" + downloaded().let { if (it > 3_000_000) ", ${size(it)} downloaded" else "" }
             Step.COMPILE -> "Step 3 of 3: compiling, $p%" + left(p!!)
         }
     }

@@ -16,7 +16,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [28, 34]
+        include:
+          - { api: 28, ram: 4096M }   # careful settings
+          - { api: 34, ram: 6656M }   # fast settings, Gradle stays running
     defaults:
       run:
         working-directory: phonebuilder
@@ -37,7 +39,7 @@ jobs:
         with:
           api-level: ${{ matrix.api }}
           arch: x86_64
-          ram-size: 5120M
+          ram-size: ${{ matrix.ram }}
           disk-size: 12G
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           working-directory: phonebuilder
