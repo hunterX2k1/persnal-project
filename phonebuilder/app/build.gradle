@@ -1,0 +1,59 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+// The private key stays outside git: signing.properties next to settings.gradle.
+def signing = new Properties()
+def signingFile = rootProject.file("signing.properties")
+if (signingFile.exists()) signingFile.withInputStream { signing.load(it) }
+
+android {
+    namespace 'com.phonebuilder'
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.phonebuilder"
+        minSdk 26
+        // Must stay at 28: from 29 on, Android forbids an app to execute
+        // programs from its own data folder, and the JDK lives there.
+        targetSdk 28
+        versionCode 1
+        versionName "1.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+    flavorDimensions = ["abi"]
+    productFlavors {
+        arm64 { dimension "abi" }   // real phones
+        x86 { dimension "abi" }     // emulator tests
+    }
+    signingConfigs {
+        if (signingFile.exists()) {
+            own {
+                storeFile rootProject.file(signing.storeFile)
+                storePassword signing.storePassword
+                keyAlias signing.keyAlias
+                keyPassword signing.keyPassword
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (signingFile.exists()) signingConfig signingConfigs.own
+        }
+    }
+    androidResources { noCompress 'zip' }
+    lint { disable 'ExpiredTargetSdkVersion' }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+}
+
+dependencies {
+    implementation 'androidx.core:core-ktx:1.13.1'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test.uiautomator:uiautomator:2.3.0'
+}

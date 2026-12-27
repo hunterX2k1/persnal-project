@@ -1,0 +1,4 @@
+<paths>
+    <files-path name="out" path="out/" />
+    <cache-path name="share" path="share/" />
+</paths>

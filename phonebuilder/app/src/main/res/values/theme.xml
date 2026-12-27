@@ -1,0 +1,22 @@
+<resources>
+    <color name="accent">#0F766E</color>
+    <color name="on_accent">#FFFFFF</color>
+    <color name="bg">#FFFFFF</color>
+    <color name="ink">#1C1917</color>
+    <color name="muted">#57534E</color>
+    <color name="error">#B91C1C</color>
+    <color name="line">#E7E5E4</color>
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light">
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:colorPrimary">@color/bg</item>
+        <item name="android:colorPrimaryDark">@color/bg</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:textColorPrimary">@color/ink</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:actionBarStyle">@style/Bar</item>
+    </style>
+    <style name="Bar" parent="@android:style/Widget.Material.Light.ActionBar.Solid">
+        <item name="android:elevation">0dp</item>
+    </style>
+</resources>
