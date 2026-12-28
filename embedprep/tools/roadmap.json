@@ -1,0 +1,487 @@
+[
+{
+"label": "C",
+"level": "required",
+"area": "software"
+},
+{
+"label": "C++",
+"level": "required",
+"area": "software"
+},
+{
+"label": "Python",
+"level": "recommended",
+"area": "software"
+},
+{
+"label": "Assembly",
+"level": "possible",
+"area": "software"
+},
+{
+"label": "Rust",
+"level": "possible",
+"area": "software"
+},
+{
+"label": "Algorithms & Data Structures",
+"level": "required",
+"area": "software"
+},
+{
+"label": "Design Patterns",
+"level": "required",
+"area": "software"
+},
+{
+"label": "State Machines",
+"level": "required",
+"area": "software"
+},
+{
+"label": "Memory Management",
+"level": "required",
+"area": "software"
+},
+{
+"label": "Operating System Fundamentals",
+"level": "recommended",
+"area": "software"
+},
+{
+"label": "Linux Kernel",
+"level": "recommended",
+"area": "software"
+},
+{
+"label": "Device Drivers",
+"level": "recommended",
+"area": "software"
+},
+{
+"label": "U-Boot",
+"level": "possible",
+"area": "software"
+},
+{
+"label": "Buildroot / Yocto",
+"level": "possible",
+"area": "software"
+},
+{
+"label": "Threading / Parallelism",
+"level": "possible",
+"area": "software"
+},
+{
+"label": "IPC",
+"level": "possible",
+"area": "software"
+},
+{
+"label": "Qt Framework",
+"level": "possible",
+"area": "software"
+},
+{
+"label": "RTOS Basics",
+"level": "required",
+"area": "software"
+},
+{
+"label": "FreeRTOS",
+"level": "recommended",
+"area": "software"
+},
+{
+"label": "Zephyr",
+"level": "possible",
+"area": "software"
+},
+{
+"label": "QNX",
+"level": "possible",
+"area": "software"
+},
+{
+"label": "µC/OS",
+"level": "possible",
+"area": "software"
+},
+{
+"label": "RT-Thread",
+"level": "possible",
+"area": "software"
+},
+{
+"label": "Agile / SCRUM",
+"level": "recommended",
+"area": "software"
+},
+{
+"label": "V-Model",
+"level": "recommended",
+"area": "software"
+},
+{
+"label": "SVN",
+"level": "possible",
+"area": "software"
+},
+{
+"label": "Git",
+"level": "required",
+"area": "software"
+},
+{
+"label": "Compilers / GCC",
+"level": "required",
+"area": "software"
+},
+{
+"label": "Make / CMake",
+"level": "required",
+"area": "software"
+},
+{
+"label": "Bash Scripting",
+"level": "possible",
+"area": "software"
+},
+{
+"label": "Docker",
+"level": "possible",
+"area": "software"
+},
+{
+"label": "JTAG / SWD",
+"level": "required",
+"area": "software"
+},
+{
+"label": "GDB",
+"level": "required",
+"area": "software"
+},
+{
+"label": "OpenOCD",
+"level": "possible",
+"area": "software"
+},
+{
+"label": "TDD & Unit Testing",
+"level": "required",
+"area": "software"
+},
+{
+"label": "CI/CD Pipelines",
+"level": "recommended",
+"area": "software"
+},
+{
+"label": "SIL / HIL Testing",
+"level": "possible",
+"area": "software"
+},
+{
+"label": "Standards & Certifications",
+"level": "possible",
+"area": "software"
+},
+{
+"label": "Embedded Security",
+"level": "possible",
+"area": "software"
+},
+{
+"label": "Embedded GUI",
+"level": "possible",
+"area": "software"
+},
+{
+"label": "IoT",
+"level": "possible",
+"area": "software"
+},
+{
+"label": "Edge AI",
+"level": "possible",
+"area": "software"
+},
+{
+"label": "AUTOSAR",
+"level": "possible",
+"area": "software"
+},
+{
+"label": "GPIO",
+"level": "required",
+"area": "hardware"
+},
+{
+"label": "ADC / DAC",
+"level": "required",
+"area": "hardware"
+},
+{
+"label": "Timers / Counters",
+"level": "required",
+"area": "hardware"
+},
+{
+"label": "PWM",
+"level": "required",
+"area": "hardware"
+},
+{
+"label": "Watchdog",
+"level": "required",
+"area": "hardware"
+},
+{
+"label": "Interrupts",
+"level": "required",
+"area": "hardware"
+},
+{
+"label": "DMA",
+"level": "required",
+"area": "hardware"
+},
+{
+"label": "Clock Management",
+"level": "required",
+"area": "hardware"
+},
+{
+"label": "Power Management",
+"level": "recommended",
+"area": "hardware"
+},
+{
+"label": "Bootloader / DFU",
+"level": "recommended",
+"area": "hardware"
+},
+{
+"label": "UART",
+"level": "required",
+"area": "hardware"
+},
+{
+"label": "I2C",
+"level": "required",
+"area": "hardware"
+},
+{
+"label": "SPI",
+"level": "required",
+"area": "hardware"
+},
+{
+"label": "Ethernet",
+"level": "recommended",
+"area": "hardware"
+},
+{
+"label": "USB",
+"level": "possible",
+"area": "hardware"
+},
+{
+"label": "PCIe",
+"level": "possible",
+"area": "hardware"
+},
+{
+"label": "Bluetooth",
+"level": "possible",
+"area": "hardware"
+},
+{
+"label": "Wi-Fi",
+"level": "possible",
+"area": "hardware"
+},
+{
+"label": "LoRa",
+"level": "possible",
+"area": "hardware"
+},
+{
+"label": "Zigbee",
+"level": "possible",
+"area": "hardware"
+},
+{
+"label": "Thread",
+"level": "possible",
+"area": "hardware"
+},
+{
+"label": "Matter",
+"level": "possible",
+"area": "hardware"
+},
+{
+"label": "UWB",
+"level": "possible",
+"area": "hardware"
+},
+{
+"label": "CAN",
+"level": "recommended",
+"area": "hardware"
+},
+{
+"label": "LIN",
+"level": "possible",
+"area": "hardware"
+},
+{
+"label": "MOST",
+"level": "possible",
+"area": "hardware"
+},
+{
+"label": "FlexRay",
+"level": "possible",
+"area": "hardware"
+},
+{
+"label": "Modbus",
+"level": "possible",
+"area": "hardware"
+},
+{
+"label": "Profinet",
+"level": "possible",
+"area": "hardware"
+},
+{
+"label": "EtherCAT",
+"level": "possible",
+"area": "hardware"
+},
+{
+"label": "MQTT",
+"level": "possible",
+"area": "hardware"
+},
+{
+"label": "TCP/IP",
+"level": "possible",
+"area": "hardware"
+},
+{
+"label": "UDP",
+"level": "possible",
+"area": "hardware"
+},
+{
+"label": "Basic Math & Calculus",
+"level": "required",
+"area": "hardware"
+},
+{
+"label": "Principles of Electric Circuits",
+"level": "required",
+"area": "hardware"
+},
+{
+"label": "Electronics Fundamentals",
+"level": "required",
+"area": "hardware"
+},
+{
+"label": "Digital Design",
+"level": "required",
+"area": "hardware"
+},
+{
+"label": "Computer Architecture",
+"level": "required",
+"area": "hardware"
+},
+{
+"label": "Multimeter",
+"level": "required",
+"area": "hardware"
+},
+{
+"label": "Logic / Protocol Analyzer",
+"level": "required",
+"area": "hardware"
+},
+{
+"label": "Oscilloscope",
+"level": "recommended",
+"area": "hardware"
+},
+{
+"label": "Breadboarding",
+"level": "recommended",
+"area": "hardware"
+},
+{
+"label": "Hardware Design Basics",
+"level": "recommended",
+"area": "hardware"
+},
+{
+"label": "PCB Design / EMC",
+"level": "recommended",
+"area": "hardware"
+},
+{
+"label": "Soldering / Rework",
+"level": "recommended",
+"area": "hardware"
+},
+{
+"label": "FPGA Development",
+"level": "possible",
+"area": "hardware"
+},
+{
+"label": "Memory Tech & FS",
+"level": "recommended",
+"area": "hardware"
+},
+{
+"label": "Hardware Simulation",
+"level": "recommended",
+"area": "hardware"
+},
+{
+"label": "Communication Skills",
+"level": "required",
+"area": "soft skills"
+},
+{
+"label": "Problem-Solving Skills & Critical Thinking",
+"level": "required",
+"area": "soft skills"
+},
+{
+"label": "Teamwork & Collaborative Abilities",
+"level": "required",
+"area": "soft skills"
+},
+{
+"label": "Organizational & Time Management Skills",
+"level": "required",
+"area": "soft skills"
+},
+{
+"label": "Being Self-Driven and Independent",
+"level": "required",
+"area": "soft skills"
+},
+{
+"label": "Adaptability & Patience",
+"level": "required",
+"area": "soft skills"
+}
+]
