@@ -352,6 +352,7 @@ Full steps are in the master PDF, part 4.
 | SCB 4 | Program | Nothing on this card. The speed is set for the PIM. PIM set-up. | [link](https://www.scribd.com/document/472566266/E531439-04E) |
 | MPU 29 | Program | Move the MEM 5, set node 05 in the menu, set all menu values, wait for “Download completed”. | [link](https://www.scribd.com/document/240948257/mtu) |
 | MEM 5 / MEM 8 | Program | MPU 30 burner station with MTU software and data files. | [link](https://www.scribd.com/document/708956522/MPU-30-Burner-V1-11) |
+| MEM 5 | Program (2) | BDM or DIS 10 to 13 with DiaSys over CAN. Cable 535 530 75 34, files in the fourth folder level, then back to 125 kBd. | [link](https://www.scribd.com/document/429946947/manual-MTU) |
 | PIM 4 / GCU | Program | Set the two rotary switches like the old unit. Data loads by itself. | [link](https://www.scribd.com/document/240948257/mtu) |
 | SPU 1 | Program | SD card for that LOP, hex address, slide switches, jumper plug. Loads at power on. | [link](https://www.scribd.com/document/877998769/07-E532404-02E-BVNG-LOP) |
 | SAM | Program | CF card from MTU, SAM menu, DiaSys. | [link](https://www.scribd.com/document/661735621/E532237-01E) |
@@ -429,6 +430,11 @@ Full steps are in the master PDF, part 4.
 | DiaSys 2.70 notes | DiaSys 2.70 requirements | Read in part | [link](https://www.scribd.com/document/451242344/Diasys-note) |
 | DiaSys 2.72 update (2019-04) | DiaSys 2.72 requirements | Read in part | [link](https://www.scribd.com/document/896644508/Update-DiaSys-2-72) |
 | E531439/05E (2003-04) | MPU 23 loading and its LEDs | Read in part | [link](https://www.scribd.com/document/1077446719/Mpu23-Card) |
+| MTU DiaSys manual E531920/04E (2008-08) | DiaSys, chapter 4: writing a MEM 5 with a BDM | Read in part | [link](https://www.scribd.com/document/429946947/manual-MTU) |
+| E531827/00E (1999-04) | Field bus 1 protocol and plant data download | Read in part | [link](https://www.scribd.com/document/239354380/E531827-00E-CAN-Fieldbus) |
+| E532142/01E (2003-11) | BlueLine cables and fuses, one sheet | Read in part | [link](https://www.scribd.com/document/1025235737/E532142-01E) |
+| E532178/01E (2004-11) | BlueLine Comfort cables and fuses, one sheet | Read in part | [link](https://www.scribd.com/document/1025235771/E532178-01E-QR-BlueLine2000-Comfort-P7) |
+| E532399/00E (2014-07) | LOP 13 cables, pins and drawing numbers | Read in part | [link](https://www.scribd.com/document/877998865/06-E532399-00E-QR-Installation-Basic) |
 | MTU SAM manual | SAM slot assignment table | Site blocks access | [link](https://pdfcoffee.com/mtu-sam-manual-pdf-free.html) |
 | E532819/00E Interface J1939 (2014-11) | BlueVision J1939 interface, LOP connections | Public, not read | [link](https://www.scribd.com/document/877997666/09-E532819-00E-Interface-J1939) |
 | BVNG Settings and Configuration V1.01 (German) | BlueVision NG set-up | Public, not read | [link](https://www.scribd.com/document/878000289/02-BVNG-Settings-and-Configuration-V1-01-De) |
