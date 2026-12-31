@@ -1,11 +1,9 @@
 {
  "title": "Lightning strikes UP",
- "cast": [
-  "yoru"
- ],
+ "cast": [],
  "voice": "am_fenrir",
  "speed": 1.12,
- "fps": 24,
+ "fps": 60,
  "mood": "dark",
  "lines": [
   {
@@ -192,5 +190,6 @@
   }
  ],
  "voice_design": "A young adult man with a deep, smooth, low voice. Calm, mysterious and quietly arrogant, like an anime anti-hero revealing a secret. Intimate and close to the microphone, with natural breaths and real human emotion. Speaks at a brisk, engaging pace, building intensity on the dramatic words.",
- "max_pause": 0.2
+ "max_pause": 0.2,
+ "puppets": "yoru-painted"
 }

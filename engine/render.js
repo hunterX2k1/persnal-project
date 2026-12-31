@@ -9,9 +9,12 @@ const [vdir, build, stills] = process.argv.slice(2); // stills: only 2 frames pe
   fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir);
   const fonts = [['Short', 'Inter-Bold.otf', '700'], ['Short', 'Inter-ExtraBold.otf', '800'], ['Short', 'Inter-Black.otf', '900'], ['Cinzel', 'Cinzel.ttf', '400 900'], ['Metal', 'MetalMania.ttf', '400']]
     .map(([name, f, weight]) => [fs.readFileSync(path.join(__dirname, 'fonts', f)).toString('base64'), weight, name]);
-  const cast = JSON.parse(fs.readFileSync(path.join(vdir, 'script.json'))).cast || [];
+  const script = JSON.parse(fs.readFileSync(path.join(vdir, 'script.json'))), cast = script.cast || [];
   const mouth = JSON.parse(fs.readFileSync(path.join(build, 'mouth.json')));
-  const browser = await chromium.launch();
+  const pdir = script.puppets && path.join(__dirname, '../cast', script.puppets), puppets = pdir && {
+    rig: JSON.parse(fs.readFileSync(path.join(pdir, 'rig.json'))),
+    art: Object.fromEntries(fs.readdirSync(pdir).filter(f => /\.(webp|png)$/.test(f)).map(f => [f.replace(/\.\w+$/, ''), `data:image/${f.split('.').pop()};base64,` + fs.readFileSync(path.join(pdir, f)).toString('base64')])) };
+  const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const todo = stills ? tl.lines.flatMap(l => [.3, .88].map(f => Math.floor((l.start + f * l.dur) * tl.fps)))
     : times.map((_, i) => i);
   let next = 0;
@@ -25,6 +28,10 @@ const [vdir, build, stills] = process.argv.slice(2); // stills: only 2 frames pe
     }, fonts);
     await page.addScriptTag({ path: path.join(__dirname, 'engine.js') });
     for (const c of cast) await page.addScriptTag({ path: path.join(__dirname, '../cast', c + '.js') });
+    if (puppets) { // painted characters (engine/puppet.js)
+      await page.addScriptTag({ path: path.join(__dirname, 'puppet.js') });
+      await page.evaluate(({ art, rig }) => loadPuppets(art, rig), puppets);
+    }
     await page.addScriptTag({ path: path.join(vdir, 'scene.js') });
     await page.evaluate(m => { window.MOUTH = m; }, mouth);
     await page.evaluate(t => { window.TL = t; }, tl);
