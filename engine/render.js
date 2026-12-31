@@ -4,13 +4,14 @@ const { chromium } = require('playwright');
 const [vdir, build, stills] = process.argv.slice(2); // stills: only 2 frames per line, for a quick look
 (async () => {
   const tl = JSON.parse(fs.readFileSync(path.join(build, 'timeline.json')));
-  const n = Math.ceil(tl.total * tl.fps), dir = path.join(build, 'frames');
+  const times = JSON.parse(fs.readFileSync(path.join(build, 'times.json'))); // which moment each output frame shows
+  const n = times.length, dir = path.join(build, 'frames');
   fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir);
   const fonts = [['Bold', 700], ['ExtraBold', 800], ['Black', 900]].map(([f, weight]) =>
     [fs.readFileSync(path.join(__dirname, `fonts/Inter-${f}.otf`)).toString('base64'), String(weight)]);
   const browser = await chromium.launch();
   const todo = stills ? tl.lines.flatMap(l => [.3, .88].map(f => Math.floor((l.start + f * l.dur) * tl.fps)))
-    : Array.from({ length: n }, (_, i) => i);
+    : times.map((_, i) => i);
   let next = 0;
   await Promise.all(Array.from({ length: Math.min(4, os.cpus().length) }, async () => {
     const page = await browser.newPage();
@@ -24,13 +25,13 @@ const [vdir, build, stills] = process.argv.slice(2); // stills: only 2 frames pe
     await page.addScriptTag({ path: path.join(vdir, 'scene.js') });
     await page.evaluate(t => { window.TL = t; }, tl);
     while (next < todo.length) {
-      const i = todo[next++];
-      const b3 = path.join(build, stills ? 'stills3d' : 'frames3d', String(i).padStart(5, '0'));
+      const i = todo[next++], T = stills ? i / tl.fps : times[i], src = Math.round(T * tl.fps);
+      const b3 = path.join(build, stills ? 'stills3d' : 'frames3d', String(src).padStart(5, '0'));
       const is3d = fs.existsSync(path.join(vdir, 'scene3d.py'));
       const d = await page.evaluate(async ([t, b64, labels]) => {
         let img; if (b64) { img = new Image(); img.src = 'data:image/jpeg;base64,' + b64; await img.decode(); }
         drawFrame(t, img, labels); return document.getElementById('c').toDataURL('image/jpeg', 0.95);
-      }, [i / tl.fps, is3d ? fs.readFileSync(b3 + '.jpg').toString('base64') : null, is3d ? JSON.parse(fs.readFileSync(b3 + '.json')) : null]);
+      }, [T, is3d ? fs.readFileSync(b3 + '.jpg').toString('base64') : null, is3d ? JSON.parse(fs.readFileSync(b3 + '.json')) : null]);
       fs.writeFileSync(path.join(dir, String(i).padStart(5, '0') + '.jpg'), Buffer.from(d.split(',')[1], 'base64'));
       if (i % 200 === 0) console.log(`frame ${i}/${n}`);
     }

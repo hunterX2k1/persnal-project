@@ -51,10 +51,39 @@ def music(n):
     return out
 
 
-def render3d(vdir, build, timeline, stills):
+def tighten(voice, longest=0.2, floor=0.012):
+    """Shorten every long silence, which is what makes an AI voice sound robotic.
+    Returns the new audio and a time map (new seconds, old seconds) so the picture can follow."""
+    w = SR // 100
+    n = len(voice) // w
+    quiet = np.append(np.sqrt((voice[:n*w].reshape(n, w) ** 2).mean(1)) < floor, False)
+    keep, new_t, old_t, pos, start, i = [], [0.0], [0.0], 0, 0, 0
+    half, fade = int(longest * SR / 2), int(.005 * SR)
+    while i < n:
+        j = i
+        while quiet[j]:
+            j += 1
+        a, b = i * w, j * w
+        if b - a > 2 * half and a > 0:
+            left, right = voice[start:a+half].copy(), voice[b-half:b].copy()
+            left[-fade:] *= np.linspace(1, 0, fade)
+            right[:fade] *= np.linspace(0, 1, fade)
+            pos += a - start
+            new_t.append(pos / SR), old_t.append(a / SR)
+            pos += 2 * half
+            new_t.append(pos / SR), old_t.append(b / SR)
+            keep += [left, right]
+            start = b
+        i = max(j, i + 1)
+    keep.append(voice[start:])
+    pos += len(voice) - start
+    return np.concatenate(keep), new_t + [pos / SR], old_t + [len(voice) / SR]
+
+
+def render3d(vdir, build, timeline, stills, needed):
     """Blender frames, split over the CPU cores. Kept between runs until the scene or timing changes."""
     n = max(1, os.cpu_count() // 2)  # two threads each was fastest
-    out, extra = build / ("stills3d" if stills else "frames3d"), []
+    out, extra = build / ("stills3d" if stills else "frames3d"), ["--frames", ",".join(map(str, needed))]
     if stills:
         extra = ["--frames", ",".join(str(int((l["start"] + f * l["dur"]) * timeline["fps"])) for l in timeline["lines"] for f in (.3, .88))]
     src = (vdir / "scene3d.py").read_bytes() + (ROOT / "engine/blender_kit.py").read_bytes() + (build / "timeline.json").read_bytes()
@@ -109,21 +138,27 @@ def main(name, stills=False, voice_only=False):
         pos += len(audio) + gap
 
     voice = np.concatenate(chunks)
+    total = len(voice) / SR  # the timeline stays in untightened time; the maps convert
+    voice, new_t, old_t = tighten(voice)
     mix = voice / np.abs(voice).max() * 0.8 + music(len(voice))
     for at, kind in cues:
-        s, a = SFX[kind](), int(at * SR)
+        s, a = SFX[kind](), int(np.interp(at, old_t, new_t) * SR)
         b = min(len(mix), a + len(s))
         if b > a:
             mix[a:b] += s[:b-a]
     sf.write(build / "audio.wav", np.clip(mix, -1, 1), SR)
-    total = len(mix) / SR
+    times = np.interp(np.arange(int(len(mix) / SR * fps)) / fps, new_t, old_t)
     timeline = {"fps": fps, "total": total, "lines": lines}
     (build / "timeline.json").write_text(json.dumps(timeline))
-    print(f"voice done: {total:.1f}s", flush=True)
+    is3d = (vdir / "scene3d.py").exists()
+    if is3d:  # Blender draws whole frames only
+        times = np.minimum(np.round(times * fps), int(total * fps) - 1) / fps
+    (build / "times.json").write_text(json.dumps(times.tolist()))
+    print(f"voice done: {len(mix) / SR:.1f}s (long pauses cut from {total:.1f}s)", flush=True)
     if voice_only:
         return
-    if (vdir / "scene3d.py").exists():
-        render3d(vdir, build, timeline, stills)
+    if is3d:
+        render3d(vdir, build, timeline, stills, sorted({round(t * fps) for t in times}))
 
     subprocess.run(["node", ROOT / "engine/render.js", vdir, build] + ["stills"] * stills, check=True)
     if stills:

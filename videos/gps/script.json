@@ -3,7 +3,7 @@
   "voice": "am_michael",
   "speed": 1.12,
   "lines": [
-    {"scene": "hook", "text": "GPS satellites have no idea where you are. They don't even know you exist.", "say": "G P S satellites have no idea where you are. They don't even know you exist.", "sfx": [[0, "thud"], [2.6, "whoosh"]]},
+    {"scene": "hook", "text": "GPS satellites have no idea where you are. They don't even know you exist.", "sfx": [[0, "thud"], [2.6, "whoosh"]]},
     {"scene": "shout", "text": "All each one does is shout the time, over and over.", "sfx": [[0.1, "tick"], [1.1, "tick"], [2.1, "tick"]]},
     {"scene": "delay", "text": "Your phone hears that shout about seven hundredths of a second late.", "sfx": [[2.2, "ping"]]},
     {"scene": "distance", "text": "Multiply that delay by the speed of light, and you get a distance.", "sfx": [[0.2, "tick"], [1.6, "tick"], [2.9, "ping2"]]},
