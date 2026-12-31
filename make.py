@@ -1,0 +1,119 @@
+"""Build a Short:  .venv/bin/python make.py <video>  ->  output/<video>.mp4
+Quick look:     .venv/bin/python make.py <video> --stills  ->  build/<video>/stills.jpg
+
+videos/<video>/script.json  what is said, line by line
+videos/<video>/scene.js     what is drawn for each line (custom per video)
+"""
+import hashlib, json, subprocess, sys
+from pathlib import Path
+import numpy as np, soundfile as sf
+from kokoro_onnx import Kokoro
+
+ROOT = Path(__file__).parent
+SR, FPS = 24000, 30
+
+
+def ping(f, d=0.5, amp=0.16):
+    t = np.arange(int(SR * d)) / SR
+    return amp * np.exp(-t * 9) * (np.sin(2*np.pi*f*t) + 0.3*np.sin(4*np.pi*f*t))
+
+def whoosh(d=0.35, amp=0.10):
+    n = int(SR * d)
+    x = np.convolve(np.random.default_rng(1).standard_normal(n), np.ones(12) / 12, "same")
+    return amp * x * np.sin(np.pi * np.arange(n) / n) ** 2
+
+def thud(d=0.45, amp=0.4):
+    t = np.arange(int(SR * d)) / SR
+    return amp * np.exp(-t * 10) * np.sin(2*np.pi*(55*t + 6*(1 - np.exp(-t*20))))
+
+SFX = {"ping": lambda: ping(880), "ping2": lambda: ping(1108), "ping3": lambda: ping(1318),
+       "tick": lambda: ping(2200, 0.08, 0.10), "whoosh": whoosh, "thud": thud}
+
+
+def music(n):
+    """Quiet synthesized chord bed: original, so no copyright claims."""
+    out, step = np.zeros(n), int(SR * 4)
+    chords = [(110, 220, 261.6, 329.6), (87.3, 174.6, 220, 261.6),
+              (130.8, 196, 261.6, 329.6), (98, 196, 246.9, 293.7)]
+    for i, s in enumerate(range(0, n, step)):
+        L = min(step + SR, n - s)
+        t = np.arange(L) / SR
+        env = np.minimum(1, t / 0.8) * np.clip((5 - t) / 1, 0, 1)
+        for f in chords[i % 4]:
+            out[s:s+L] += 0.012 * env * np.sin(2*np.pi*f*t + 0.8*np.sin(2*np.pi*0.2*t))
+        for k in range(8):  # soft pluck pulse
+            p = ping(chords[i % 4][1 + k % 3] * 2, 0.4, 0.014)
+            a = s + int(k * SR / 2)
+            b = min(n, a + len(p))
+            if a < n:
+                out[a:b] += p[:b-a]
+    return out
+
+
+def main(name, stills=False):
+    vdir, build = ROOT / "videos" / name, ROOT / "build" / name
+    build.mkdir(parents=True, exist_ok=True)
+    (ROOT / "output").mkdir(exist_ok=True)
+    script = json.loads((vdir / "script.json").read_text())
+    tts = None
+
+    def speak(text):  # cached, so only changed lines are spoken again
+        nonlocal tts
+        opts = (script["voice"], script.get("speed", 1.0), script.get("lang", "en-us"))
+        f = build / f"voice-{hashlib.sha1(repr((text, opts)).encode()).hexdigest()[:16]}.npy"
+        if not f.exists():
+            tts = tts or Kokoro(str(ROOT / "models/kokoro-v1.0.onnx"), str(ROOT / "models/voices-v1.0.bin"))
+            audio, sr = tts.create(text, voice=opts[0], speed=opts[1], lang=opts[2])
+            assert sr == SR
+            np.save(f, audio)
+        return np.load(f)
+
+    chunks, lines, cues, pos = [], [], [], 0
+    for ln in script["lines"]:
+        audio = speak(ln.get("say", ln["text"]))
+        speech = len(audio) / SR
+        # The engine gives no word timings, so spread words by length within each line.
+        words = ln["text"].split()
+        w = np.array([len(x) + 2 + (5 if x[-1] in ".!?" else 3 if x[-1] == "," else 0) for x in words], float)
+        ends = np.cumsum(w) / w.sum() * speech
+        gap = int(SR * ln.get("pause", 0.12))
+        dur = speech + gap / SR
+        lines.append({"scene": ln["scene"], "start": pos / SR, "dur": dur,
+                      "words": [{"w": a, "s": float(e - d), "e": float(e)}
+                                for a, e, d in zip(words, ends, w / w.sum() * speech)]})
+        cues += [(pos / SR + at, kind) for at, kind in ln.get("sfx", [])]
+        chunks += [audio, np.zeros(gap)]
+        pos += len(audio) + gap
+
+    voice = np.concatenate(chunks)
+    mix = voice / np.abs(voice).max() * 0.8 + music(len(voice))
+    for at, kind in cues:
+        s, a = SFX[kind](), int(at * SR)
+        b = min(len(mix), a + len(s))
+        if b > a:
+            mix[a:b] += s[:b-a]
+    sf.write(build / "audio.wav", np.clip(mix, -1, 1), SR)
+    total = len(mix) / SR
+    (build / "timeline.json").write_text(json.dumps({"fps": FPS, "total": total, "lines": lines}))
+    print(f"voice done: {total:.1f}s")
+
+    subprocess.run(["node", ROOT / "engine/render.js", vdir, build] + ["stills"] * stills, check=True)
+    if stills:
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-pattern_type", "glob", "-i", build / "frames/*.jpg",
+                        "-vf", f"scale=380:-1,tile=5x{-(-len(lines) * 2 // 5)}", "-frames:v", "1", build / "stills.jpg"], check=True)
+        return print("wrote", build / "stills.jpg")
+    out = ROOT / "output" / f"{name}.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS),
+                    "-i", build / "frames/%05d.jpg", "-i", build / "audio.wav",
+                    "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000",
+                    "-c:v", "libx264", "-crf", "17", "-preset", "fast", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
+                    "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+                    "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], check=True)
+    print("wrote", out)
+
+
+if __name__ == "__main__":
+    args = [a for a in sys.argv[1:] if a != "--stills"]
+    if len(args) != 1:
+        sys.exit(__doc__)
+    main(args[0], "--stills" in sys.argv)

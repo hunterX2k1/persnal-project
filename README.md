@@ -1,0 +1,44 @@
+# Explainer Shorts maker
+
+Makes vertical (1080x1920) explainer videos from code: AI voice, animated captions, music and sound effects. No paid tools.
+
+```
+./setup.sh                                  # once
+.venv/bin/python make.py gps --stills       # quick look: build/gps/stills.jpg
+.venv/bin/python make.py gps                # full video: output/gps.mp4
+```
+
+Needs ffmpeg, Node.js and Playwright.
+
+## Making a new video
+
+Create `videos/<name>/` with two files:
+
+- `script.json`: the spoken lines, the voice, and sound cues. Use `say` when a word needs a different spelling for the voice.
+- `scene.js`: the animation for each line. **Draw this fresh for every video.** Do not just swap the text in an old one.
+
+Or ask Claude: "Make a new Short about <topic>, in a new visual style, and fact-check the script."
+
+Voices include `am_michael`, `af_heart`, `bm_george` (English) and `hf_alpha`, `hm_omega` (Hindi, with `"lang": "hi"`; not tested yet).
+
+## Before uploading
+
+1. Watch it with sound. Check every fact yourself.
+2. Is the first 2 seconds surprising with the sound off?
+3. Does it look and feel different from your last video?
+4. Rewrite at least part of the script in your own words. YouTube does not pay for content that looks mass-produced or templated.
+
+## First 10 ideas
+
+1. Why airplane windows are round
+2. How noise-cancelling headphones delete sound
+3. Why QR codes still work when torn
+4. How a microwave heats food but not the plate
+5. Why traffic jams appear with no accident
+6. How a touchscreen feels your finger but not a pen
+7. How your phone unlocks with a fingerprint
+8. Why bridges have gaps in them
+9. How Shazam finds a song in seconds
+10. Why the sky is blue but sunsets are red
+
+Look at retention in YouTube Studio after 10 videos and make more of whatever held viewers longest.

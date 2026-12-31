@@ -1,0 +1,17 @@
+{
+  "title": "GPS has no idea where you are",
+  "voice": "am_michael",
+  "speed": 1.12,
+  "lines": [
+    {"scene": "hook", "text": "GPS satellites have no idea where you are. They don't even know you exist.", "say": "G P S satellites have no idea where you are. They don't even know you exist.", "sfx": [[0, "thud"], [2.6, "whoosh"]]},
+    {"scene": "shout", "text": "All each one does is shout the time, over and over.", "sfx": [[0.1, "tick"], [1.1, "tick"], [2.1, "tick"]]},
+    {"scene": "delay", "text": "Your phone hears that shout about seven hundredths of a second late.", "sfx": [[2.2, "ping"]]},
+    {"scene": "distance", "text": "Multiply that delay by the speed of light, and you get a distance.", "sfx": [[0.2, "tick"], [1.6, "tick"], [2.9, "ping2"]]},
+    {"scene": "one", "text": "So you're somewhere on this circle.", "sfx": [[0, "whoosh"], [1.0, "ping"]]},
+    {"scene": "two", "text": "Add a second satellite, and only two spots fit.", "sfx": [[0.2, "whoosh"], [1.5, "ping2"]]},
+    {"scene": "three", "text": "Add a third, and there's just one.", "sfx": [[0.2, "whoosh"], [1.3, "ping3"]]},
+    {"scene": "catch", "text": "But there's a catch. Your phone's clock is cheap. If it's off by a millionth of a second, you're off by three hundred meters.", "sfx": [[0, "thud"], [3.0, "tick"], [5.2, "thud"]]},
+    {"scene": "four", "text": "So it listens to a fourth satellite, and uses that to fix its own clock.", "sfx": [[0.3, "whoosh"], [2.7, "ping"], [3.0, "ping3"]]},
+    {"scene": "end", "text": "Your phone never asks where it is. It just listens. Because...", "pause": 0.05, "sfx": [[0, "whoosh"]]}
+  ]
+}
