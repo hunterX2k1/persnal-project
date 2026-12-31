@@ -2,6 +2,7 @@
 Quick look:     .venv/bin/python make.py <video> --stills  ->  build/<video>/stills.jpg
 
 videos/<video>/script.json  what is said, line by line
+cast/<name>.js              recurring characters, listed as "cast" in script.json
 videos/<video>/scene.js     what is drawn for each line (custom per video)
 videos/<video>/scene3d.py   optional: Blender scene behind it. Slow, but it resumes if stopped.
 """
@@ -27,15 +28,32 @@ def thud(d=0.45, amp=0.4):
     t = np.arange(int(SR * d)) / SR
     return amp * np.exp(-t * 10) * np.sin(2*np.pi*(55*t + 6*(1 - np.exp(-t*20))))
 
-SFX = {"ping": lambda: ping(880), "ping2": lambda: ping(1108), "ping3": lambda: ping(1318),
+def boom(d=1.6, amp=0.5):
+    n = int(SR * d)
+    t = np.arange(n) / SR
+    x = np.convolve(np.random.default_rng(2).standard_normal(n + 299), np.ones(300) / 300, "valid") * 8
+    return amp * np.exp(-t * 2.6) * np.clip(x * 0.6 + np.sin(2*np.pi*(42*t + 5*(1 - np.exp(-t*15)))), -1, 1)
+
+def zap(d=0.45, amp=0.16):
+    n = int(SR * d)
+    r = np.random.default_rng(3)
+    gate = np.repeat(r.random(n // 240 + 1) > 0.45, 240)[:n]
+    return amp * r.uniform(-1, 1, n) * gate * np.exp(-np.arange(n) / SR * 7)
+
+SFX = {"boom": boom, "zap": zap, "ping": lambda: ping(880), "ping2": lambda: ping(1108), "ping3": lambda: ping(1318),
        "tick": lambda: ping(2200, 0.08, 0.10), "whoosh": whoosh, "thud": thud}
 
 
-def music(n):
+def music(n, mood=None):
     """Quiet synthesized chord bed: original, so no copyright claims."""
     out, step = np.zeros(n), int(SR * 4)
     chords = [(110, 220, 261.6, 329.6), (87.3, 174.6, 220, 261.6),
               (130.8, 196, 261.6, 329.6), (98, 196, 246.9, 293.7)]
+    if mood == "dark":
+        chords = [(55, 110, 164.8, 261.6), (43.7, 87.3, 174.6, 207.7), (73.4, 110, 146.8, 174.6), (82.4, 123.5, 164.8, 207.7)]
+        for a in range(0, n, SR // 2):  # heartbeat pulse
+            p = thud(0.3, 0.09)
+            out[a:a+len(p)] += p[:max(0, n - a)]
     for i, s in enumerate(range(0, n, step)):
         L = min(step + SR, n - s)
         t = np.arange(L) / SR
@@ -140,7 +158,7 @@ def main(name, stills=False, voice_only=False):
     voice = np.concatenate(chunks)
     total = len(voice) / SR  # the timeline stays in untightened time; the maps convert
     voice, new_t, old_t = tighten(voice)
-    mix = voice / np.abs(voice).max() * 0.8 + music(len(voice))
+    mix = voice / np.abs(voice).max() * 0.8 + music(len(voice), script.get("mood"))
     for at, kind in cues:
         s, a = SFX[kind](), int(np.interp(at, old_t, new_t) * SR)
         b = min(len(mix), a + len(s))
@@ -153,6 +171,8 @@ def main(name, stills=False, voice_only=False):
     is3d = (vdir / "scene3d.py").exists()
     if is3d:  # Blender draws whole frames only
         times = np.minimum(np.round(times * fps), int(total * fps) - 1) / fps
+    lv = np.array([np.sqrt((c ** 2).mean()) for c in np.array_split(np.concatenate(chunks), int(total * 50))])
+    (build / "mouth.json").write_text(json.dumps(np.round(np.clip(lv / np.percentile(lv, 92), 0, 1), 2).tolist()))  # loudness, for lip sync
     (build / "times.json").write_text(json.dumps(times.tolist()))
     print(f"voice done: {len(mix) / SR:.1f}s (long pauses cut from {total:.1f}s)", flush=True)
     if voice_only:

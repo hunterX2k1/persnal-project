@@ -61,9 +61,13 @@ function captions(L, t) {
     }
   }));
 }
+// How open a talking mouth should be right now (follows the voice, held for 2 frames like real anime)
+function talk() { const i = Math.floor(NOW * 12) / 12 * 50, v = ((MOUTH[Math.floor(i)] || 0) + (MOUTH[Math.floor(i) + 2] || 0)) / 2; return v < .18 ? 0 : clamp(v * .95); }
+function blink(t) { return t % 2.7 > 2.58 ? .1 : 1; }
 function drawFrame(T, img, labels) { // img + labels come from Blender in 3D videos
   let i = TL.lines.findIndex(l => T < l.start + l.dur); if (i < 0) i = TL.lines.length - 1;
   const L = TL.lines[i], t = T - L.start;
+  window.NOW = T;
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
   ctx.fillStyle = THEME.bg; ctx.fillRect(0, 0, W, H);
   if (img) { ctx.imageSmoothingQuality = 'high'; ctx.drawImage(img, 0, 0, W, H); }

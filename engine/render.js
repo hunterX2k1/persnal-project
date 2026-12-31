@@ -9,6 +9,8 @@ const [vdir, build, stills] = process.argv.slice(2); // stills: only 2 frames pe
   fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir);
   const fonts = [['Bold', 700], ['ExtraBold', 800], ['Black', 900]].map(([f, weight]) =>
     [fs.readFileSync(path.join(__dirname, `fonts/Inter-${f}.otf`)).toString('base64'), String(weight)]);
+  const cast = JSON.parse(fs.readFileSync(path.join(vdir, 'script.json'))).cast || [];
+  const mouth = JSON.parse(fs.readFileSync(path.join(build, 'mouth.json')));
   const browser = await chromium.launch();
   const todo = stills ? tl.lines.flatMap(l => [.3, .88].map(f => Math.floor((l.start + f * l.dur) * tl.fps)))
     : times.map((_, i) => i);
@@ -22,7 +24,9 @@ const [vdir, build, stills] = process.argv.slice(2); // stills: only 2 frames pe
         document.fonts.add(await new FontFace('Short', `url(data:font/otf;base64,${b})`, { weight }).load());
     }, fonts);
     await page.addScriptTag({ path: path.join(__dirname, 'engine.js') });
+    for (const c of cast) await page.addScriptTag({ path: path.join(__dirname, '../cast', c + '.js') });
     await page.addScriptTag({ path: path.join(vdir, 'scene.js') });
+    await page.evaluate(m => { window.MOUTH = m; }, mouth);
     await page.evaluate(t => { window.TL = t; }, tl);
     while (next < todo.length) {
       const i = todo[next++], T = stills ? i / tl.fps : times[i], src = Math.round(T * tl.fps);

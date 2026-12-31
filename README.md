@@ -19,6 +19,8 @@ Create `videos/<name>/` with two files:
 
 For a 3D video (like `drone`), add `scene3d.py`: a Blender scene built from code, using the helpers in `engine/blender_kit.py`. `scene.js` then only styles the labels. Always check `--stills` first: a full 3D render takes roughly 40 minutes on 4 CPU cores, and carries on where it stopped if you run it again.
 
+For an anime video (like `lightning`), add `"cast": ["yoru"]` to `script.json` and call `yoru(x, y, scale, t, {...})` in `scene.js`. Yoru is this channel's own character (`cast/yoru.js`): use `mouth: talk()` for lip sync, `hand: 'palm'` or `'point'`, and `glowEyes`, `lift`, `brow` for mood. These render in about a minute.
+
 Or ask Claude: "Make a new Short about <topic>, in a new visual style, and fact-check the script."
 
 Voices include `am_michael`, `af_heart`, `bm_george` (English) and `hf_alpha`, `hm_omega` (Hindi, with `"lang": "hi"`; not tested yet).
