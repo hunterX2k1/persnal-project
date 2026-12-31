@@ -1,0 +1,15 @@
+// Character options. The chosen one becomes the channel's main teacher.
+const DESIGNS = [
+  { name: 'YORU', note: 'silver hair, night coat', bg: ['#1a0c40', '#8a3aa8'], design: {} },
+  { name: 'KAGE', note: 'black hair, red eyes, eyepatch', bg: ['#16060c', '#a3213a'], design: { patch: 1, bangs: 'swept', pal: { hair: '#2c2838', hairS: '#17141f', hairD: '#0e0c14', ink: '#050408', coat: '#120d12', coatL: '#2b1a22', rim: '#ff4d5e', lining: '#c21832', inner: '#8c1024', eye: ['#3d0310', '#e01c38', '#ffb08a'], glow: '255,50,70', shine: '#6f6688' } } },
+  { name: 'RAIJU', note: 'gold hair, electric blue, glasses', bg: ['#061630', '#1f6fb8'], design: { glasses: 1, earring: 1, pal: { hair: '#ffdc73', hairS: '#e09a35', hairD: '#a0601f', ink: '#3d2208', coat: '#0c1730', coatL: '#1b3260', rim: '#5fd0ff', lining: '#1a86e0', inner: '#0f5cad', eye: ['#04264f', '#1b9cf0', '#b8f6ff'], glow: '70,180,255' } } },
+  { name: 'TSUKI', note: 'long midnight-blue hair', bg: ['#0a0c2e', '#4a55c4'], design: { long: 1, spiky: 0, bangs: 'curtain', earring: 1, pal: { hair: '#4a5fc9', hairS: '#2f3d92', hairD: '#212a68', ink: '#0d1033', coat: '#f0eefc', coatL: '#c9c6e6', rim: '#ffffff', lining: '#4a5fc9', inner: '#2f3d92', silver: '#e8b84a', eye: ['#5a3a00', '#f0b429', '#fff0a8'], glow: '255,200,80', shine: '#a9b8ff' } } },
+  { name: 'ZERO', note: 'hood + mask, teal glow', bg: ['#04161a', '#0f7a78'], design: { hood: 1, mask: 1, spiky: 0, pal: { hair: '#e8f5f3', hairS: '#9cc9c6', hairD: '#5d918f', ink: '#0d2a2c', coat: '#0a1719', coatL: '#16302f', rim: '#3df0d8', lining: '#0fae9c', inner: '#0a4f4c', eye: ['#02302e', '#0fd6bd', '#d2fff4'], glow: '50,240,210' } } },
+  { name: 'HOSHI', note: 'long rose hair, star energy', bg: ['#2a0a30', '#e0588e'], design: { long: 1, bangs: 'swept', spiky: .45, pal: { hair: '#ff9cc4', hairS: '#dc6399', hairD: '#a63d73', ink: '#4a1235', coat: '#23102e', coatL: '#43205a', rim: '#ff8fd0', lining: '#e0408e', inner: '#a02468', silver: '#ffd98a', eye: ['#0c3a4a', '#18b8c9', '#c9fff6'], glow: '80,230,240' } } },
+];
+function sheet() {
+  DESIGNS.forEach((d, i) => { const x = i % 3 * 720, y = Math.floor(i / 3) * 1000; ctx.save(); ctx.beginPath(); ctx.rect(x, y, 720, 1000); ctx.clip(); ctx.translate(x, y);
+    const g = ctx.createLinearGradient(0, 0, 0, 1000); g.addColorStop(0, d.bg[0]); g.addColorStop(1, d.bg[1]); ctx.fillStyle = g; ctx.fillRect(0, 0, 720, 1000); ctx.globalAlpha = .09; ctx.fillStyle = '#fff'; for (let k = 0; k < 7; k++) { ctx.beginPath(); ctx.moveTo(k * 170 - 300, 1000); ctx.lineTo(k * 170 + 100, 0); ctx.lineTo(k * 170 + 140, 0); ctx.lineTo(k * 170 - 220, 1000); ctx.fill(); } ctx.globalAlpha = 1;
+    yoru(360, 420, 1, i * 1.7, { design: d.design, turn: i % 2 ? -.3 : .3, glowEyes: .35, brow: i === 1 || i === 4 ? -.6 : 0 });
+    ctx.fillStyle = 'rgba(8,5,18,.82)'; ctx.fillRect(0, 850, 720, 150); circle(74, 925, 46, { fill: '#fff' }); text(String(i + 1), 74, 929, 60, '#120a24', { weight: 900 }); text(d.name, 150, 900, 60, '#fff', { weight: 900, align: 'left' }); text(d.note, 150, 956, 32, '#ddd6f5', { weight: 700, align: 'left' }); ctx.restore(); });
+}
