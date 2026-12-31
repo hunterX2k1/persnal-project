@@ -67,7 +67,7 @@ function captions(L, t) {
     rows[rows.length - 1].push([w, cw]); x += cw + sp;
   }
   const k = lerp(.9, 1, pop(prog(t, cur[0].s, .15)));
-  at(W / 2, 1370, k, 0, () => rows.forEach((r, ri) => {
+  at(W / 2, THEME.capY ?? 1370, k, 0, () => rows.forEach((r, ri) => {
     let px = -(r.reduce((a, b) => a + b[1] + sp, -sp)) / 2; const y = ri * 98;
     for (const [w, cw] of r) {
       const on = t >= w.s && t < w.e;

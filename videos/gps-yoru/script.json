@@ -1,0 +1,202 @@
+{
+ "title": "GPS has no idea where you are (with Yoru)",
+ "voice": "-",
+ "fps": 30,
+ "puppets": "yoru-painted",
+ "max_pause": 0.25,
+ "voice_design": "A young adult man with a deep, smooth, low voice, talking one to one with a friend. Natural, conversational and playful, a little smug, with real human emotion. Genuinely curious when he asks a question, amused when he reveals the answer. Brisk, engaging pace with natural breaths.",
+ "lines": [
+  {
+   "scene": "ask",
+   "text": "Quick question. How does GPS *know* where you are?",
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "scene": "pick",
+   "text": "Does the *satellite* track you? Or does your *phone* work it out?",
+   "sfx": [
+    [
+     "satellite",
+     "ping"
+    ],
+    [
+     "phone",
+     "ping2"
+    ]
+   ]
+  },
+  {
+   "scene": "wait",
+   "text": "Pick one. Three... two... one.",
+   "sfx": [
+    [
+     "three",
+     "tick"
+    ],
+    [
+     "two",
+     "tick"
+    ],
+    [
+     "one",
+     "thud"
+    ]
+   ]
+  },
+  {
+   "scene": "hook",
+   "text": "If you said the satellite, it fooled you too. It doesn't even know you *exist.*",
+   "sfx": [
+    [
+     0,
+     "thud"
+    ],
+    [
+     "exist",
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "scene": "shout",
+   "text": "All it does is shout the *time,* over and over.",
+   "sfx": [
+    [
+     0.1,
+     "tick"
+    ],
+    [
+     1.1,
+     "tick"
+    ]
+   ]
+  },
+  {
+   "scene": "delay",
+   "text": "Your phone hears that shout about seven hundredths of a second *late.*",
+   "sfx": [
+    [
+     "late",
+     "ping"
+    ]
+   ]
+  },
+  {
+   "scene": "distance",
+   "text": "Multiply that by the speed of light, and you get a *distance.*",
+   "sfx": [
+    [
+     "speed",
+     "tick"
+    ],
+    [
+     "distance",
+     "ping2"
+    ]
+   ]
+  },
+  {
+   "scene": "one",
+   "text": "So you're somewhere on this circle. Not enough, right?",
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ],
+    [
+     "circle",
+     "ping"
+    ]
+   ]
+  },
+  {
+   "scene": "two",
+   "text": "Add a second satellite. Two spots. So which one is *you?*",
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ],
+    [
+     "two",
+     "ping2"
+    ]
+   ]
+  },
+  {
+   "scene": "three",
+   "text": "A third one tells us. *There* you are.",
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ],
+    [
+     "there",
+     "ping3"
+    ]
+   ]
+  },
+  {
+   "scene": "trap",
+   "text": "So three is enough? Careful. That's the *trap.*",
+   "sfx": [
+    [
+     "careful",
+     "thud"
+    ]
+   ]
+  },
+  {
+   "scene": "catch",
+   "text": "Your phone's clock is cheap. If it's off by a *millionth* of a second, you're off by three hundred *meters.*",
+   "sfx": [
+    [
+     "cheap",
+     "tick"
+    ],
+    [
+     "three",
+     "thud"
+    ]
+   ]
+  },
+  {
+   "scene": "four",
+   "text": "So a fourth satellite fixes the *clock.*",
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ],
+    [
+     "clock",
+     "ping3"
+    ]
+   ]
+  },
+  {
+   "scene": "end",
+   "text": "Now, be honest. Did you pick A, or B? Tell me in the comments.",
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ],
+    [
+     "a",
+     "ping"
+    ],
+    [
+     "b",
+     "ping2"
+    ]
+   ]
+  }
+ ]
+}
