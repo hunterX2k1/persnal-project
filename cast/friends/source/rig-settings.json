@@ -1,0 +1,5 @@
+{"out":"/home/user/persnal-project/cast/friends","crop":720,"hosts":{
+"leo":{"src":"art/b1.png","big":"art/bu1.png","mask":"art/b1_mask.png","eyes":[[403,243,24,14],[487,241,24,15]],"mouth":[445,308,25,-0.04],"head":[447,190,165,190],"neck":[448,350],"face":[445,235,85],"hair_to":340,"key_to":285,"cloth":[380,620]},
+"mina":{"src":"art/b2.png","big":"art/bu2.png","mask":"art/b2_mask.png","eyes":[[405,216,26,15],[488,200,26,15]],"mouth":[452,271,21,-0.12],"head":[450,190,165,185],"neck":[455,335],"face":[448,215,85],"hair_to":340,"cloth":[430,560]},
+"anya":{"src":"art/b3.png","big":"art/bu3.png","mask":"art/b3_mask.png","eyes":[[403,200,24,13],[492,200,24,13]],"mouth":[450,267,23,-0.03],"head":[450,185,165,185],"neck":[450,340],"face":[450,215,85],"hair_to":390,"cloth":[340,600]},
+"sam":{"src":"art/b4.png","big":"art/bu4.png","mask":"art/b4_mask.png","eyes":[[404,250,24,13],[497,246,24,13]],"mouth":[456,320,30,-0.05],"head":[450,200,165,190],"neck":[452,365],"face":[453,245,85],"hair_to":230,"cloth":[400,560],"bare":1}}}

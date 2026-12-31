@@ -28,8 +28,9 @@ const [vdir, build, stills] = process.argv.slice(2); // stills: only 2 frames pe
     }, fonts);
     await page.addScriptTag({ path: path.join(__dirname, 'engine.js') });
     for (const c of cast) await page.addScriptTag({ path: path.join(__dirname, '../cast', c + '.js') });
-    if (puppets) { // painted characters (engine/puppet.js)
+    if (puppets) { // painted characters (engine/puppet.js, hands and mouths in friends.js)
       await page.addScriptTag({ path: path.join(__dirname, 'puppet.js') });
+      await page.addScriptTag({ path: path.join(__dirname, 'friends.js') });
       await page.evaluate(({ art, rig }) => loadPuppets(art, rig), puppets);
     }
     await page.addScriptTag({ path: path.join(vdir, 'scene.js') });

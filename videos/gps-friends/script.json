@@ -1,0 +1,201 @@
+{
+ "title": "How does your phone know where you are?",
+ "voice": "-",
+ "fps": 30,
+ "puppets": "friends",
+ "max_pause": 0.22,
+ "voices": {
+  "leo": "A friendly young man in his twenties with a warm, bright, casual voice, cheerful and curious. Sounds like a real person chatting with friends, relaxed and natural, not like an announcer. Clear, brisk pace.",
+  "mina": "A young woman in her twenties with a light, playful, confident voice, a little cheeky. Sounds like a real person chatting with friends, relaxed and natural, not like an announcer. Clear, brisk pace.",
+  "anya": "A woman in her late twenties with a warm, calm, clear voice, like a kind teacher who enjoys explaining. Sounds like a real person chatting with friends, relaxed and natural, not like an announcer. Clear, brisk pace.",
+  "sam": "A young man in his twenties with a relaxed, slightly deep, easygoing voice, genuinely surprised and amused. Sounds like a real person chatting with friends, relaxed and natural, not like an announcer. Clear, brisk pace."
+ },
+ "lines": [
+  {
+   "scene": "hook",
+   "who": "leo",
+   "text": "Okay, quick one. How does your phone know where you are?",
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "scene": "guess",
+   "who": "mina",
+   "text": "Easy. The satellite tracks you.",
+   "sfx": [
+    [
+     "satellite",
+     "ping"
+    ]
+   ]
+  },
+  {
+   "scene": "nope",
+   "who": "anya",
+   "text": "It doesn't, actually. It has no idea you exist.",
+   "sfx": [
+    [
+     "no",
+     "thud"
+    ]
+   ]
+  },
+  {
+   "scene": "you",
+   "who": "sam",
+   "text": "Wait, what? Did you know that?",
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "scene": "shout",
+   "who": "anya",
+   "text": "A GPS satellite really does one thing. It sends out the time.",
+   "sfx": [
+    [
+     "one",
+     "tick"
+    ],
+    [
+     "time",
+     "ping"
+    ]
+   ]
+  },
+  {
+   "scene": "delay",
+   "who": "anya",
+   "text": "Your phone hears it about seven hundredths of a second late.",
+   "sfx": [
+    [
+     "late",
+     "ping"
+    ]
+   ]
+  },
+  {
+   "scene": "distance",
+   "who": "leo",
+   "text": "And that delay tells you how far away it is.",
+   "sfx": [
+    [
+     "delay",
+     "tick"
+    ],
+    [
+     "far",
+     "ping2"
+    ]
+   ]
+  },
+  {
+   "scene": "one",
+   "who": "anya",
+   "text": "Right. So you're somewhere on this circle.",
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ],
+    [
+     "circle",
+     "ping"
+    ]
+   ]
+  },
+  {
+   "scene": "two",
+   "who": "mina",
+   "text": "Then a second satellite leaves two spots.",
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ],
+    [
+     "two",
+     "ping2"
+    ]
+   ]
+  },
+  {
+   "scene": "three",
+   "who": "leo",
+   "text": "And a third leaves one. Done!",
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ],
+    [
+     "one",
+     "ping3"
+    ]
+   ]
+  },
+  {
+   "scene": "almost",
+   "who": "anya",
+   "text": "Not quite. Your phone's clock isn't perfect.",
+   "sfx": [
+    [
+     0,
+     "thud"
+    ]
+   ]
+  },
+  {
+   "scene": "catch",
+   "who": "anya",
+   "text": "If it's wrong by a millionth of a second, you're off by three hundred meters.",
+   "sfx": [
+    [
+     "millionth",
+     "tick"
+    ],
+    [
+     "three",
+     "thud"
+    ]
+   ]
+  },
+  {
+   "scene": "four",
+   "who": "sam",
+   "text": "Oh, so that's why you need a fourth one. To fix the clock.",
+   "sfx": [
+    [
+     "fourth",
+     "whoosh"
+    ],
+    [
+     "clock",
+     "ping3"
+    ]
+   ]
+  },
+  {
+   "scene": "end",
+   "who": "leo",
+   "text": "So, what did you guess? Satellite, or phone?",
+   "sfx": [
+    [
+     "satellite",
+     "ping"
+    ],
+    [
+     "phone",
+     "ping2"
+    ]
+   ]
+  }
+ ]
+}
