@@ -25,6 +25,10 @@ Or ask Claude: "Make a new Short about <topic>, in a new visual style, and fact-
 
 Voices include `am_michael`, `af_heart`, `bm_george` (English) and `hf_alpha`, `hm_omega` (Hindi, with `"lang": "hi"`; not tested yet).
 
+### Human-sounding voice
+
+Run `./setup-voice.sh` once (about 6 GB). Then describe the speaker in `script.json` as `"voice_design"` and record with `.venv-voice/bin/python voice.py <name>` before `make.py`. It records the whole script in one take and times the captions to the real words. Mark big caption words with `*stars*`. Samples are in `voices/`. The model (Qwen3-TTS) is Apache-2.0, so monetized videos are allowed.
+
 ## Before uploading
 
 1. Watch it with sound. Check every fact yourself.

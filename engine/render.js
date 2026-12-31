@@ -7,8 +7,8 @@ const [vdir, build, stills] = process.argv.slice(2); // stills: only 2 frames pe
   const times = JSON.parse(fs.readFileSync(path.join(build, 'times.json'))); // which moment each output frame shows
   const n = times.length, dir = path.join(build, 'frames');
   fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir);
-  const fonts = [['Bold', 700], ['ExtraBold', 800], ['Black', 900]].map(([f, weight]) =>
-    [fs.readFileSync(path.join(__dirname, `fonts/Inter-${f}.otf`)).toString('base64'), String(weight)]);
+  const fonts = [['Short', 'Inter-Bold.otf', '700'], ['Short', 'Inter-ExtraBold.otf', '800'], ['Short', 'Inter-Black.otf', '900'], ['Cinzel', 'Cinzel.ttf', '400 900'], ['Metal', 'MetalMania.ttf', '400']]
+    .map(([name, f, weight]) => [fs.readFileSync(path.join(__dirname, 'fonts', f)).toString('base64'), weight, name]);
   const cast = JSON.parse(fs.readFileSync(path.join(vdir, 'script.json'))).cast || [];
   const mouth = JSON.parse(fs.readFileSync(path.join(build, 'mouth.json')));
   const browser = await chromium.launch();
@@ -20,8 +20,8 @@ const [vdir, build, stills] = process.argv.slice(2); // stills: only 2 frames pe
     page.on('pageerror', e => { console.error(e); process.exit(1); });
     await page.setContent('<canvas id=c width=1080 height=1920></canvas>');
     await page.evaluate(async fs => {
-      for (const [b, weight] of fs)
-        document.fonts.add(await new FontFace('Short', `url(data:font/otf;base64,${b})`, { weight }).load());
+      for (const [b, weight, name] of fs)
+        document.fonts.add(await new FontFace(name, `url(data:font/ttf;base64,${b})`, { weight }).load());
     }, fonts);
     await page.addScriptTag({ path: path.join(__dirname, 'engine.js') });
     for (const c of cast) await page.addScriptTag({ path: path.join(__dirname, '../cast', c + '.js') });

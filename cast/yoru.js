@@ -45,6 +45,7 @@ function yoru(x, y, s, t, o = {}) {
   const B = { base: Y.hairS, shade: Y.hairD, ink: Y.ink };
   for (const [i, [a, b, c, d, e, f, k]] of [[-90, -120, -210, -60, -206, 90, 120], [-100, -60, -190, 40, -160, 176, 110], [90, -120, 214, -60, 214, 84, 120], [100, -60, 196, 40, 170, 170, 110], [-60, 0, -120, 120, -104, 214, 100], [60, 0, 128, 120, 116, 208, 100]].entries()) lock(a, b, c, d - lift * 90, e + w(i), f - lift * 190, k, { ...B, side: a < 0 ? -1 : 1 });
   ctx.restore();
+  if (look.hood && !look.capeless) { const c = P(`M-250 250 Q-420 ${200 + w(1, 14)} -640 ${60 + w(2, 26)} Q-520 420 -600 1300 L600 1300 Q520 420 650 ${90 + w(3, 26)} Q420 ${210 + w(4, 14)} 250 250 Z`); ctx.fillStyle = Y.inner; ctx.fill(c); ctx.strokeStyle = Y.trim || Y.rim; ctx.lineWidth = 9; ctx.stroke(c); }
   if (look.hood) { const h = P('M-250 330 Q-300 60 -214 -150 Q-120 -318 0 -326 Q120 -318 214 -150 Q300 60 250 330 Z'); ctx.save(); ctx.fillStyle = Y.rim; ctx.fill(h); ctx.clip(h); ctx.translate(9, 10); ctx.fillStyle = Y.coat; ctx.fill(h); ctx.restore(); ctx.fillStyle = Y.inner; ctx.fill(P('M-206 330 Q-246 60 -176 -120 Q-100 -262 0 -268 Q100 -262 176 -120 Q246 60 206 330 Z')); }
   // --- coat: shoulders, lining, standing collar
   const cut = (d, base, rx = 8, ry = 9, rim = Y.rim) => { const p = P(d); ctx.save(); ctx.fillStyle = rim; ctx.fill(p); ctx.clip(p); ctx.translate(rx, ry); ctx.fillStyle = base; ctx.fill(p); ctx.restore(); };
@@ -87,7 +88,7 @@ function yoru(x, y, s, t, o = {}) {
   // --- front hair: crown, outward spikes, then overlapping bangs
   ctx.fillStyle = Y.hair; ctx.fill(P('M-146 -40 Q-178 -238 -6 -246 Q176 -240 150 -40 L118 -112 L-112 -112 Z')); 
   const up = lift; const spikes = [[-96, -120, -190, -150, -214, -40, 92], [-90, -165, -190, -236, -238, -160, 88], [-50, -190, -120, -304, -186, -270, 88], [-6, -200, -28, -320, -92, -326, 84], [40, -196, 70, -318, 22, -346, 80], [70, -180, 150, -290, 150, -306, 84], [100, -160, 206, -226, 236, -184, 88], [104, -120, 200, -140, 222, -44, 90]];
-  const sp = look.spiky ?? 1;
+  const sp = look.hood ? 0 : look.spiky ?? 1;
   if (sp < 1) { ctx.fillStyle = Y.hair; ctx.strokeStyle = Y.ink; ctx.lineWidth = 3.5; const cp = P('M-152 -20 Q-196 -256 0 -262 Q196 -256 156 -20 L110 -120 L-106 -120 Z'); ctx.fill(cp); ctx.stroke(P('M-152 -20 Q-196 -256 0 -262 Q196 -256 156 -20')); }
   spikes.map(([a, b, c, d, e, g, k]) => [a, b, lerp(a * 1.5, c, sp), lerp(b, d, sp), lerp(a * 1.6, e, sp), lerp(b + 40, g, sp), k]).forEach(([a, b, c, d, e, g, k], i) => sp > 0 && lock(a, b, c * (1 - .15 * up), d - 60 * up, e * (1 - .22 * up) + w(i, 7), g - (90 + 60 * (i % 2)) * up, k, { side: a < 10 ? -1 : 1 }));
   const bangs = [[-104, -178, -164, -70, -150, 66, 74], [104, -178, 170, -70, 160, 62, 74], [-70, -206, -146, -110, -112, 22, 84], [84, -204, 150, -110, 122, 18, 84], [-34, -218, -96, -110, -62, 4, 84], [60, -214, 106, -100, 84, -8, 80], [44, -222, 66, -96, 40, 14, 76], [20, -226, -26, -110, -8, 40, 84]];
@@ -95,12 +96,22 @@ function yoru(x, y, s, t, o = {}) {
     swept: [[-90, -190, -170, -60, -158, 84, 80], [104, -178, 176, -70, 160, 70, 78], [70, -214, 140, -130, 146, 0, 92], [50, -226, 60, -120, 112, 14, 92], [20, -234, -20, -120, 62, 6, 96], [-10, -234, -90, -130, 6, 24, 104], [-40, -226, -150, -130, -58, 20, 100], [-70, -206, -180, -110, -112, 26, 84]],
     curtain: [[-96, -180, -176, -60, -160, 120, 84], [104, -178, 180, -60, 164, 120, 84], [-60, -214, -160, -130, -140, 50, 96], [66, -214, 166, -130, 146, 50, 96], [-20, -234, -120, -170, -112, 0, 90], [30, -234, 130, -170, 120, 0, 90], [4, -236, -30, -150, -58, -40, 60]] };
   (sets[look.bangs] || bangs).forEach(([a, b, c, d, e, g, k], i) => lock(a, b, c, d - 26 * up, e + w(i + 4, 5) + (i > 1 ? Math.sign(e) * 16 * up : 0), g - (i > 1 ? 34 : 60) * up, k, { side: a < 0 ? -1 : 1 }));
-  lock(16, -232, 70, -330, 118 + w(9, 12), -300 - 60 * up, 20, { side: 1 }); // stray strand
+  if (!look.hood) lock(16, -232, 70, -330, 118 + w(9, 12), -300 - 60 * up, 20, { side: 1 }); // stray strand
   // hard-edged shine band
   ctx.save(); ctx.globalAlpha = .95; ctx.fillStyle = Y.shine; for (const [a, b, r, l] of [[-106, -150, .55, 40], [-72, -166, .35, 50], [-34, -176, .16, 54], [50, -176, -.14, 50], [84, -164, -.36, 44]]) { ctx.save(); ctx.translate(a, b); ctx.rotate(r); ctx.beginPath(); ctx.moveTo(-9, 0); ctx.lineTo(0, -l / 2); ctx.lineTo(9, 0); ctx.lineTo(0, l / 2); ctx.fill(); ctx.restore(); } ctx.restore();
+  if (look.hood) {
+    const out = 'M-262 330 Q-300 90 -226 -130 Q-150 -300 -14 -352 Q24 -340 40 -318 Q160 -280 232 -130 Q306 90 266 330 L176 330 Q206 90 158 -70 Q96 -196 0 -214 Q-96 -196 -154 -70 Q-202 90 -172 330 Z', edge = 'M176 330 Q206 90 158 -70 Q96 -196 0 -214 Q-96 -196 -154 -70 Q-202 90 -172 330';
+    const sg = ctx.createLinearGradient(0, -210, 0, look.shade ?? 30); sg.addColorStop(0, 'rgba(12,5,34,.95)'); sg.addColorStop(.55, 'rgba(16,7,44,.62)'); sg.addColorStop(1, 'rgba(20,8,50,0)'); ctx.fillStyle = sg; ctx.fill(P('M176 330 Q206 90 158 -70 Q96 -196 0 -214 Q-96 -196 -154 -70 Q-202 90 -172 330 Z'));
+    cut(out, Y.coat, 9, 8); ctx.fillStyle = Y.coatL; ctx.fill(P('M-14 -352 Q-30 -280 0 -214 Q-70 -206 -112 -140 Q-100 -270 -14 -352 Z M232 -130 Q250 60 226 330 L176 330 Q206 90 158 -70 Z'));
+    ctx.strokeStyle = Y.trim || Y.silver; ctx.lineWidth = 9; ctx.stroke(P(edge)); ctx.lineWidth = 3; ctx.save(); ctx.translate(0, -4); ctx.scale(1.1, 1.085); ctx.stroke(P(edge)); ctx.restore();
+  }
   if (glowEyes) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (const sd of [-1, 1]) { const gx = sd * 70 + T * .8, g = ctx.createRadialGradient(gx, 6, 0, gx, 6, 95); g.addColorStop(0, `rgba(${Y.glow},${.34 * glowEyes})`); g.addColorStop(1, 'rgba(90,20,200,0)'); ctx.fillStyle = g; ctx.fillRect(gx - 120, -114, 240, 240); } ctx.restore(); }
   ctx.restore();
   if (look.earring) { ctx.save(); ctx.rotate(tilt); ctx.strokeStyle = Y.silver; ctx.lineWidth = 5; ctx.stroke(P('M-136 62 L-136 92')); ctx.fillStyle = Y.rim; ctx.fill(P('M-136 88 L-124 112 L-136 142 L-148 112 Z')); ctx.restore(); }
+  if (o.flare) { // the anime eye glint: a star with long streaks
+    ctx.save(); ctx.rotate(tilt); ctx.globalCompositeOperation = 'lighter'; const fx = -70 + turn * 21, fy = 4, F = o.flare, ray = (len, wid, a) => { ctx.save(); ctx.translate(fx, fy); ctx.rotate(a); const g = ctx.createLinearGradient(-len, 0, len, 0); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.5, `rgba(${Y.glow},1)`); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-len, 0); ctx.lineTo(0, -wid); ctx.lineTo(len, 0); ctx.lineTo(0, wid); ctx.fill(); ctx.restore(); };
+    ray(620 * F, 9 * F, 0); ray(620 * F, 5 * F, 0); ray(400 * F, 8 * F, Math.PI / 2); ray(150 * F, 7 * F, Math.PI / 4); ray(150 * F, 7 * F, -Math.PI / 4);
+    const g = ctx.createRadialGradient(fx, fy, 0, fx, fy, 95 * F); g.addColorStop(0, '#fff'); g.addColorStop(.18, `rgba(${Y.glow},.9)`); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(fx, fy, 95 * F, 0, 7); ctx.fill(); ctx.restore(); }
   if (hand) gloveHand(hand, handAt[0], handAt[1] + w(3, 4), t, elbow[0], elbow[1]);
   ctx.restore();
 }

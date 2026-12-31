@@ -1,5 +1,17 @@
 // Anime look: cel-shaded clouds, rim light, speed lines, impact frames. All 2D canvas, so it renders fast.
-window.THEME = { bg: '#12081f', ink: '#ffffff', accent: '#C9A2FF', outline: true };
+window.THEME = { bg: '#12081f', ink: '#ffffff', accent: '#C9A2FF', kinetic: true, glow: '#9a5cff', keyColor: '#d9b3ff', keyGlow: '#8a2bff' };
+const HOOD = { hood: 1, pal: { trim: '#f0b95a', silver: '#f0b95a', inner: '#2b0f6e' } }, BARE = { pal: { silver: '#f0b95a' } };
+window.GRADE = T => { // film look: vignette, so the edges fall into darkness
+  const g = ctx.createRadialGradient(W / 2, 820, 480, W / 2, 900, 1250); g.addColorStop(0, 'rgba(5,2,16,0)'); g.addColorStop(1, 'rgba(5,2,16,.88)'); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+};
+const said = (L, w) => (L.words.find(x => x.w.toLowerCase().replace(/[^a-z]/g, '') === w) || { s: 0 }).s;
+// Night sky with stars and slow aurora curtains
+function aurora(t, warm = 1) {
+  const g = ctx.createLinearGradient(0, 0, 0, 1500); g.addColorStop(0, '#050a24'); g.addColorStop(.45, '#0d2c55'); g.addColorStop(.75, '#2a6a80'); g.addColorStop(1, warm ? '#e8b765' : '#5b3a9e'); ctx.fillStyle = g; ctx.fillRect(-200, -200, W + 400, H + 400);
+  const r = rng(99); for (let i = 0; i < 170; i++) { const x = r() * W, y = r() * 1000, s = .8 + r() * 2.2; ctx.globalAlpha = .35 + .6 * Math.abs(Math.sin(t * 2 + i)); ctx.fillStyle = '#fff'; ctx.fillRect(x, y, s, s); } ctx.globalAlpha = 1;
+  add(() => { for (const [k, col] of ['40,230,150', '120,70,255', '30,190,220'].entries()) for (let x = -40; x < W + 60; x += 18) { const y = 330 + k * 120 + Math.sin(x * .006 + t * .5 + k * 2) * 130 + Math.sin(x * .017 - t * .7) * 40, h = 420 + 120 * Math.sin(x * .02 + t + k), a = .10 + .06 * Math.sin(x * .05 + t * 1.6 + k * 3); const q = ctx.createLinearGradient(0, y - h, 0, y + 60); q.addColorStop(0, `rgba(${col},0)`); q.addColorStop(.8, `rgba(${col},${a})`); q.addColorStop(1, `rgba(${col},0)`); ctx.fillStyle = q; ctx.fillRect(x, y - h, 19, h + 60); } });
+}
+function spire(x, y, s) { at(x, y, s, 0, () => { cel(P2('M-70 900 L-54 170 L-80 170 L-80 130 L-40 130 L-26 0 L26 0 L40 130 L80 130 L80 170 L54 170 L70 900 Z'), '#0e0a22', '#f0b95a', 6, 3); for (let k = 0; k < 5; k++) { ctx.fillStyle = '#ffcf7a'; ctx.fillRect(-9, 220 + k * 120, 18, 46); } }); }
 const rng = s => () => ((s = Math.imul(s ^ s >>> 15, 2246822519) + 0x9e3779b9 | 0), ((s ^ s >>> 13) >>> 0) / 4294967296);
 const add = fn => { ctx.save(); ctx.globalCompositeOperation = 'lighter'; fn(); ctx.restore(); };
 const P2 = d => new Path2D(d);
@@ -89,11 +101,8 @@ function figure(x, y, s, t, { rise = 0, wind = 1, rim = '#b388ff', flip = 1 } = 
   cel(P2('M-60 -398 Q-104 -350 -98 -205 L-70 -200 Q-64 -290 -42 -340 Z M60 -398 Q106 -350 100 -205 L72 -200 Q66 -290 42 -340 Z'), '#170e2e', rim, 6, 2);
   // cape tails
   for (const k of [0, 1]) cel(P2(`M20 ${-418 + k * 14} Q${120 + L} ${-450 + k * 40 + w(k)} ${190 + L * 1.6} ${-420 + k * 46 + w(k + 1.4)} T${330 + L * 2} ${-440 + k * 60 + w(k + 2.6)} L${318 + L * 2} ${-404 + k * 60 + w(k + 2.6)} Q${200 + L * 1.5} ${-370 + k * 50 + w(k + 1.4)} 24 ${-386 + k * 12} Z`), k ? '#2b1166' : '#4a1fa8', k ? '#6a35d6' : '#b48cff', 0, 6);
-  // head + hair
-  const h = [[-96, -470], [-92, -540], [-60, -590], [-10, -612], [44, -596], [86, -548], [100, -486], [70, -440], [20, -424], [-30, -426], [-70, -440]];
-  let d = 'M-60 -430 '; h.forEach(([a, b], i) => { const up = rise * (b < -500 ? 70 : 34), nx = h[(i + 1) % h.length], mx = lerp(a, nx[0], .5) * .74, my = lerp(b, nx[1], .5) * .82 - 92; d += `L${a + (1 - rise) * 16 * wind + w(i) * .3} ${b - up + w(i * 2) * .25} L${mx} ${my} `; });
-  cel(P2(d + 'Z'), '#a79fdc', '#ffffff', 8, 6);
-  cel(P2('M-64 -432 Q0 -462 64 -432 Q76 -398 52 -384 Q0 -366 -52 -384 Q-76 -398 -64 -432 Z'), '#15102a', '#b388ff', 4, 7);
+  // hood seen from behind
+  cel(P2(`M-104 -384 Q-118 -520 -58 -590 Q-22 -632 ${26 + L * .2} -626 Q92 -560 104 -384 Q0 -340 -104 -384 Z`), '#15102a', rim, 8, 5); ctx.strokeStyle = '#f0b95a'; ctx.lineWidth = 6; ctx.stroke(P2('M-104 -384 Q0 -340 104 -384')); ctx.strokeStyle = '#0a0618'; ctx.stroke(P2('M8 -610 Q-6 -480 0 -366'));
   ctx.restore();
 }
 
@@ -104,28 +113,29 @@ function tree(x, y, s) { at(x, y, s, 0, () => { ctx.fillStyle = '#0d0719'; ctx.f
 const MAIN = [760, 700], TOP = [560, -40];
 
 window.SCENES = {
-  intro(t, dur) { // Yoru steps in, lit by the storm
-    const fl = Math.max(0, 1 - t * 1.6) + (t > dur * .62 ? Math.exp(-(t - dur * .62) * 5) : 0), late = ease(prog(t, dur * .6, .3)); sky(); clouds(t, .15 + fl, -60); glow(700, 1000, 700, '#ff5fb0', .4); city(1420, '#2b1457', '#d88cff', 4); bolt(930, -40, 860, 1000, 21, t * 9, 12, clamp(1.1 - t * 1.4));
-    if (late) speedLines(520, 800, t, .3 * late, '#d9b8ff', 560);
-    yoru(lerp(620, 520, ease(prog(t, 0, .5))), 830, lerp(1.2, 1.5, late) + .03 * t, t, { mouth: talk(), eye: blink(t + .4) * (1 - .22 * late), turn: lerp(-.5, .15, late), tilt: lerp(-.03, .07, late), brow: lerp(.3, -.7, late), glowEyes: late });
-    rain(t); white(.8 * Math.exp(-t * 9));
+  intro(t, dur, L) { // three shots: the tower, the eyes, the glint
+    const a = said(L, 'strikes'), b = said(L, 'how');
+    if (t < a) { const z = 1 + .22 * t; ctx.translate(540, 760); ctx.scale(z, z); ctx.translate(-540, -760); aurora(t); circle(700, 420, 150, { fill: '#fff3d6' }); glow(700, 420, 420, '#ffd98a', .5); cloud(11, 120 + t * 30, 1010, .8, .5); cloud(23, 960 - t * 26, 1100, .8, .4); spire(540, 900, 1.15); figure(520, 904, .62, t, { wind: 1.7, rim: '#ffd98a' }); white(.9 * Math.exp(-t * 8)); }
+    else if (t < b) { const u = t - a; aurora(t, 0); yoru(540 - 30 * u, 700, 2.7 + .12 * u, t, { design: HOOD, mouth: talk(), eye: .8, turn: .1, glowEyes: .4, brow: -.5 }); }
+    else { const u = t - b, f = said(L, 'naive') - b, k = Math.max(0, u - f); aurora(t, 0); speedLines(540, 760, t, .22, '#cbb0ff', 600); shake(t, 26 * Math.exp(-k * 7) * (k > 0)); yoru(530, 780, 1.45 + .06 * u + .1 * Math.exp(-k * 6) * (k > 0), t, { design: HOOD, mouth: talk(), eye: .82, tilt: .07, turn: .1, brow: -.8, glowEyes: .8, flare: k > 0 ? 1.15 * Math.exp(-k * 1.1) + .15 * Math.sin(t * 20) * Math.exp(-k) : .12 }); }
   },
-  hook(t, dur) {
-    const hit = dur * .6, k = t - hit, on = k > 0 ? Math.exp(-k * 2.2) : 0; if (k > 0) shake(t, 34 * on);
+  hook(t, dur, L) {
+    const hit = said(L, 'up'), k = t - hit, on = k > 0 ? Math.exp(-k * 2.2) : 0; if (k > 0) shake(t, 34 * on);
     const z = 1 + .05 * t; ctx.translate(540, 900); ctx.scale(z, z); ctx.translate(-540, -900);
-    sky(); clouds(t, on * 1.1 + .12); glow(760, 1100, 700, '#ff5fb0', .35);
+    aurora(t, 0); clouds(t, on * 1.1 + .12); glow(760, 1100, 700, '#ff5fb0', .35);
     city(1240, '#2b1457', '#d88cff', 4, -t * 5); tower(MAIN[0], 1300, 480); city(1330, '#170b33', '#ffc27a', 9, -t * 10, 1.2);
     if (k > 0) { bolt(MAIN[0], MAIN[1], ...TOP, 42, k * 7, 17, clamp(1.6 - k * .9)); glow(...MAIN, 640, '#a970ff', on); }
     roof(1240); figure(270, 1244, .82, t, { wind: 1 + on * 1.4, rise: .1 }); rain(t);
     if (k > 0 && k < .09) invert(); else if (k >= .09) white(.75 * Math.exp(-(k - .09) * 9));
   },
-  cloud(t, dur) { // hologram storm above Yoru's palm
-    sky('#0a0418', '#241050', '#6b2fa8', 1900); city(1500, '#150a30', '#8b5cd6', 4); const g = ease(t / dur), k = pop(prog(t, 0, .35));
+  cloud(t, dur, L) { // hologram storm above Yoru's palm
+    const cut = said(L, 'negative'); if (t > cut) { const z = 1.7 + .12 * (t - cut); ctx.translate(540, 700); ctx.scale(z, z); ctx.translate(-500, -430); }
+    aurora(t, 0); city(1500, '#150a30', '#8b5cd6', 4); const g = ease(t / dur), k = pop(prog(t, 0, .35));
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = .28 + .05 * Math.sin(t * 20); const q = ctx.createLinearGradient(0, 1080, 0, 300); q.addColorStop(0, '#a35cff'); q.addColorStop(1, 'rgba(90,30,200,0)'); ctx.fillStyle = q; ctx.fill(P2('M680 1110 L70 330 L1010 330 L820 1110 Z')); ctx.restore();
     glow(540, 420, 520, '#7a35ff', .6 * g); at(540, 390, k, 0, () => { cloud(31, -120 + t * 8, -20, .72, .25); cloud(8, 170 - t * 8, 40, .6, .35 + .3 * g);
       const r = rng(5); for (let i = 0; i < 18; i++) { const p = pop(prog(t, .3 + i * .07, .25)), x = -400 + (i * 7 % 18) * 47, y = 60 + (i * 5 % 4) * 44 + r() * 20 + Math.sin(t * 5 + i) * 8; if (p) { circle(x, y, 32 * p, { fill: '#5a1fd0', stroke: '#c9a2ff', width: 4 }); box(x - 15 * p, y - 5, 30 * p, 10, 3, '#fff'); } } });
     if (g > .45) sparks(540, 420, t, 3, 300, .8);
-    yoru(330, 960, .98, t, { mouth: talk(), eye: blink(t), turn: .5, look: .5, hand: 'palm', handAt: [430, 190], elbow: [300, 1250], brow: .2 }); rain(t, .15);
+    if (t <= cut) yoru(330, 960, .98, t, { mouth: talk(), eye: blink(t), design: HOOD, turn: .5, look: .5, hand: 'palm', handAt: [430, 190], elbow: [300, 1250], brow: .2 }); rain(t, .15);
   },
   leader(t, dur) {
     ctx.translate(0, -80 * t / dur); sky('#07030f', '#190b3a', '#4a2182', 1500); clouds(t, .12, 0); city(1400, '#130a2c', '#8b5cd6', 4); 
@@ -144,7 +154,7 @@ window.SCENES = {
   },
   people(t, dur) {
     sky('#180838', '#4a1c92', '#c24ab8', 1700); speedLines(540, 760, t, .35, '#d9b8ff', 560); shake(t, 8);
-    yoru(500, 790, 1.42 + .1 * t, t, { mouth: talk(), eye: 1.12, turn: 0, tilt: -.05, lift: ease(prog(t, 0, .35)), glowEyes: 1, brow: -.6 }); sparks(500, 560, t, 5, 430, .9); rain(t, .2);
+    yoru(500, 790, 1.42 + .1 * t, t, { mouth: talk(), design: BARE, eye: 1.12, turn: 0, tilt: -.05, lift: ease(prog(t, 0, .35)), glowEyes: 1, brow: -.6 }); sparks(500, 560, t, 5, 430, .9); rain(t, .2);
   },
   connect(t, dur) {
     const p = prog(t, dur * .1, dur * .6), hit = t - dur * .74, z = 1.1 + .35 * ease(p); ctx.translate(540, 700); ctx.scale(z, z); ctx.translate(-540, -700); sky('#07030f', '#220d50', '#7a2f9e'); clouds(t, .25, -80);
@@ -152,12 +162,12 @@ window.SCENES = {
     glow(...a, 230, '#b48cff', 1); glow(...b, 230, '#ff7ae0', 1); speedLines(540, 700, t, .5 * p, '#cbb0ff', 330);
     if (hit > 0) { glow(...M, 900 * Math.min(1, hit * 6), '#fff', 1); if (hit < .1) invert(); else white(ease(hit * 2.4)); }
   },
-  flash(t, dur) {
+  flash(t, dur, L) {
     const s = t * 900; shake(t, 26 * Math.exp(-t * 1.6)); sky('#2a1070', '#7b3df0', '#f0b8ff', 1900);
     ctx.save(); ctx.translate(0, s % 1500); for (const k of [0, -1500]) { cloud(11, 160, 300 + k, 1, .9); cloud(23, 930, 760 + k, .95, .9); cloud(5, 260, 1220 + k, 1.05, .9); } ctx.restore();
     glow(540, 700, 900, '#a970ff', .6); bolt(560, 2000, 520, -120, 42 + Math.floor(t * 8), clamp(t * 5), 34, 1, 7);
     const r = rng(Math.floor(t * 24)); for (let i = 0; i < 26; i++) { const x = r() * W, y = r() * H; line(x, y, x, y + 160 + r() * 240, 'rgba(255,255,255,.55)', 4); }
-    slam('100,000', 540, 560, 210, prog(t, dur * .5, .18)); slam('KM PER SECOND', 540, 740, 92, prog(t, dur * .58, .18), '#e3ccff'); white(.8 * Math.exp(-t * 6));
+    slam('100,000', 540, 560, 210, prog(t, said(L, 'third'), .18)); slam('KM PER SECOND', 540, 740, 92, prog(t, said(L, 'third') + .2, .18), '#e3ccff'); white(.8 * Math.exp(-t * 6));
   },
   heat(t, dur) {
     ctx.fillStyle = '#1a0733'; ctx.fillRect(-100, -100, W + 200, H + 200); speedLines(330, 640, t, .25, '#8a4dff', 380);
@@ -165,17 +175,17 @@ window.SCENES = {
     const k = pop(prog(t, dur * .42, .3)), R0 = 150 * k; ctx.fillStyle = '#3d0f1f'; ctx.fill(P2('M690 -100 L1200 -100 L1200 2050 L560 2050 Z')); line(690, -100, 560, 2050, '#fff', 12);
     if (k) { glow(870, 560, 420, '#ff8a2a', .8); at(870, 560, 1, t * .4, () => { for (let i = 0; i < 12; i++) { ctx.rotate(Math.PI / 6); ctx.fillStyle = '#ffb347'; ctx.fill(P2(`M-26 ${-R0 * 1.08} L0 ${-R0 * 1.42} L26 ${-R0 * 1.08} Z`)); } }); circle(870, 560, R0, { fill: '#ff8a2a' }); circle(858, 548, R0 * .8, { fill: '#ffc04d' }); circle(840, 528, R0 * .45, { fill: '#ffe9a0' }); }
     slam('30,000°C', 330, 260, 118, prog(t, .15, .18)); slam('5,500°C', 855, 260, 88, prog(t, dur * .5, .18), '#ffd27a');
-    yoru(500, 1010, .98, t, { mouth: talk(), eye: blink(t + 1), turn: t > dur * .45 ? .6 : -.6, look: t > dur * .45 ? .6 : -.6, brow: .3, tilt: t > dur * .45 ? .04 : -.04 });
+    yoru(500, 1010, .98, t, { design: HOOD, mouth: talk(), eye: blink(t + 1), turn: t > dur * .45 ? .6 : -.6, look: t > dur * .45 ? .6 : -.6, brow: .3, tilt: t > dur * .45 ? .04 : -.04 });
   },
-  thunder(t, dur) {
-    const b = Math.max(0, t - .3), amp = 46 * Math.exp(-b * 1.6) * (b > 0) + 30 * Math.exp(-Math.max(0, t - 1.5) * 3) * (t > 1.5); shake(t, amp); sky('#12062c', '#4a1f92', '#e069b4'); clouds(t, .5 * Math.exp(-b)); city(1240, '#2b1457', '#d88cff', 4); tower(MAIN[0], 1300, 480); city(1330, '#170b33', '#ffc27a', 9, 0, 1.2);
-    for (const s0 of [.3, .6, 1.5]) { const q = t - s0; if (q > 0) add(() => { circle(760, 640, q * 1500, { stroke: '#d5b8ff', width: 60 * Math.exp(-q * 2) + 6, alpha: clamp(1 - q * .9) }); circle(760, 640, q * 1350, { stroke: '#8a4dff', width: 120, alpha: clamp(.4 - q * .4) }); }); }
+  thunder(t, dur, L) {
+    const e0 = said(L, 'explodes'), e1 = said(L, 'thunder'), b = Math.max(0, t - e0), amp = 46 * Math.exp(-b * 1.6) * (b > 0) + 30 * Math.exp(-Math.max(0, t - e1) * 3) * (t > e1); shake(t, amp); sky('#12062c', '#4a1f92', '#e069b4'); clouds(t, .5 * Math.exp(-b)); city(1240, '#2b1457', '#d88cff', 4); tower(MAIN[0], 1300, 480); city(1330, '#170b33', '#ffc27a', 9, 0, 1.2);
+    for (const s0 of [e0, e0 + .3, e1]) { const q = t - s0; if (q > 0) add(() => { circle(760, 640, q * 1500, { stroke: '#d5b8ff', width: 60 * Math.exp(-q * 2) + 6, alpha: clamp(1 - q * .9) }); circle(760, 640, q * 1350, { stroke: '#8a4dff', width: 120, alpha: clamp(.4 - q * .4) }); }); }
     bolt(760, 700, 560, -40, 42, 1, 12, clamp(.9 - t * 1.4)); roof(1240); figure(270, 1244, .82, t * 1.8, { wind: 1 + 1.6 * Math.exp(-b * .6) }); if (b) speedLines(760, 640, t, .4 * Math.exp(-b * 1.2), '#fff', 520);
-    slam('BOOM', 540, 520, 240, prog(t, .3, .15), '#fff', -.12); rain(t);
+    slam('BOOM', 540, 520, 240, prog(t, e0, .15), '#fff', -.12); rain(t);
   },
-  end(t, dur) {
-    const late = prog(t, dur * .66, .3), a = .06 * Math.sin(t * .9); sky('#12062c', '#3f1a86', '#a33aa6', 1700); clouds(t, .15 + .5 * late, -40); city(1500, '#1c0d3e', '#d88cff', 4); if (late) { speedLines(540, 760, t, .4 * late, '#d9b8ff', 560); shake(t, 6); }
-    yoru(500, 820, 1.16 + .04 * t + .16 * ease(late), t, { mouth: talk(), eye: blink(t) * (1 - .12 * late), turn: lerp(.45, 0, late), tilt: a * (1 - late), lift: ease(prog(t, .5, .7)) * (1 - ease(prog(t, 1.9, .6))) * .8 + .5 * late, glowEyes: late, brow: -late * .8, hand: late ? null : 'point', handAt: [370, 290], elbow: [280, 1250] });
-    if (late) sparks(500, 560, t, 4, 440, late); rain(t); white(prog(t, dur - .25, .2));
+  end(t, dur, L) { // warning with static hair, then the hood returns and the eye glints
+    const cut = said(L, 'it') - .1, fin = said(L, 'chosen');
+    if (t < cut) { sky('#12062c', '#3f1a86', '#a33aa6', 1700); clouds(t, .3, -40); city(1500, '#1c0d3e', '#d88cff', 4); const up = ease(prog(t, said(L, 'hair') + .1, .5)); yoru(500, 840, 1.12 + .04 * t, t, { design: BARE, mouth: talk(), eye: blink(t), turn: .35, tilt: .05 * Math.sin(t), lift: up * .9, hand: 'point', handAt: [370, 290], elbow: [280, 1250] }); if (up > .5) sparks(500, 560, t, 3, 420, .7); rain(t); }
+    else { const u = t - cut, k = Math.max(0, t - fin); aurora(t, 0); if (k) speedLines(540, 760, t, .25, '#cbb0ff', 600); shake(t, 20 * Math.exp(-k * 5) * (k > 0)); yoru(530, 790, 1.35 + .14 * u, t, { design: HOOD, mouth: talk(), eye: .85, turn: .1, tilt: -.04, brow: -.8, glowEyes: .5 + .5 * (k > 0), flare: k > 0 ? .35 + .9 * Math.exp(-k * 1.6) : 0 }); white(prog(t, dur - .2, .18)); }
   },
 };

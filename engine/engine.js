@@ -32,7 +32,24 @@ function line(x1, y1, x2, y2, color, width = 6, dash) {
 function at(x, y, scale, rot, fn) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(scale, scale); fn(); ctx.restore(); }
 
 // Captions: up to 4 words at a time, current word highlighted, kept clear of the Shorts buttons.
+// Kinetic captions (THEME.kinetic): words glow in as they are spoken. Mark the big ones in script.json with *stars*.
+function kinetic(L, t) {
+  const groups = []; let g = [];
+  for (const w of L.words) { g.push(w); if (w.key || g.length === 4 || /[.!?,]$/.test(w.w)) { groups.push(g); g = []; } }
+  if (g.length) groups.push(g);
+  let i = groups.findIndex((x, k) => t < (groups[k + 1] ? groups[k + 1][0].s : 1e9)); if (i < 0) i = groups.length - 1;
+  const cur = groups[i], plain = cur.filter(w => !w.key), key = cur.find(w => w.key), clean = s => s.replace(/[.,]+$/, '').toUpperCase();
+  const draw = (s, x, y, f, col, glowC, p, blur) => { if (p <= 0) return; ctx.save(); ctx.globalAlpha = clamp(p * 1.4); ctx.translate(x, y); const k = lerp(1.35, 1, ease(p)); ctx.scale(k, k); ctx.font = f; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = 'rgba(5,2,14,.9)'; ctx.lineWidth = 14; ctx.strokeText(s, 0, 0); ctx.shadowColor = glowC; ctx.shadowBlur = blur; ctx.fillStyle = col; ctx.fillText(s, 0, 0); ctx.shadowBlur = blur * .4; ctx.fillText(s, 0, 0); ctx.restore(); };
+  if (plain.length) {
+    let size = 70; const widths = () => { ctx.font = `800 ${size}px Cinzel`; return plain.map(w => ctx.measureText(clean(w.w)).width); }; let ws = widths(), sum = () => ws.reduce((a, b) => a + b + 24, -24);
+    if (sum() > 880) { size *= 880 / sum(); ws = widths(); } let x = W / 2 - sum() / 2;
+    plain.forEach((w, k) => { draw(clean(w.w), x + ws[k] / 2, 1330, `800 ${size}px Cinzel`, '#fff', THEME.glow, prog(t, w.s - .03, .14), 26); x += ws[k] + 24; });
+  }
+  if (key) { let size = 190; const s = clean(key.w); ctx.font = `400 ${size}px Metal`; const m = ctx.measureText(s).width; if (m > 860) size *= 860 / m; const j = t - key.s < .25 ? (Math.floor(t * 24) % 2 ? 7 : -7) : 0; draw(s, W / 2 + j, plain.length ? 1465 : 1390, `400 ${size}px Metal`, THEME.keyColor, THEME.keyGlow, prog(t, key.s - .03, .12), 46); }
+}
 function captions(L, t) {
+  if (THEME.kinetic) return kinetic(L, t);
   const groups = []; let g = [];
   const split = p => { // even chunks, so no word is left alone at the end of a phrase
     const n = Math.ceil(p.length / 4);
@@ -72,5 +89,6 @@ function drawFrame(T, img, labels) { // img + labels come from Blender in 3D vid
   ctx.fillStyle = THEME.bg; ctx.fillRect(0, 0, W, H);
   if (img) { ctx.imageSmoothingQuality = 'high'; ctx.drawImage(img, 0, 0, W, H); }
   ctx.save(); img ? DRAW(labels) : SCENES[L.scene](t, L.dur, L); ctx.restore();
+  if (window.GRADE) GRADE(T);
   captions(L, t);
 }

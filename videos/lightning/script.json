@@ -1,17 +1,196 @@
 {
-  "title": "Lightning strikes UP", "cast": ["yoru"],
-  "voice": "am_fenrir", "speed": 1.12, "fps": 24, "mood": "dark",
-  "lines": [
-    {"scene": "intro", "text": "You think lightning strikes down? How naive.", "sfx": [[0, "boom"], [1.9, "whoosh"]]},
-    {"scene": "hook", "text": "The flash you see strikes up.", "sfx": [[1.25, "zap"], [1.3, "boom"]]},
-    {"scene": "cloud", "text": "First, the storm gathers a massive negative charge.", "sfx": [[0, "whoosh"], [1.4, "zap"]]},
-    {"scene": "leader", "text": "Then a faint branch crawls down, in jumps of about fifty meters.", "sfx": [[0.6, "tick"], [1.1, "tick"], [1.6, "tick"], [2.1, "tick"], [2.6, "tick"]]},
-    {"scene": "reach", "text": "And the ground reaches back. Sparks rise from trees, towers,", "sfx": [[0.6, "zap"], [1.9, "ping"], [2.6, "ping2"]]},
-    {"scene": "people", "text": "even people like you.", "sfx": [[0, "thud"], [0.3, "zap"]]},
-    {"scene": "connect", "text": "The first one to touch it wins.", "sfx": [[0, "whoosh"], [1.3, "thud"]]},
-    {"scene": "flash", "text": "And a blinding flash races up the path, at a third of the speed of light.", "sfx": [[0, "zap"], [0.1, "boom"]]},
-    {"scene": "heat", "text": "That air gets five times hotter than the surface of the sun.", "sfx": [[0.1, "whoosh"], [1.3, "thud"]]},
-    {"scene": "thunder", "text": "So it explodes outward. That is thunder.", "sfx": [[0.3, "boom"], [1.5, "boom"]]},
-    {"scene": "end", "text": "If your hair ever stands up in a storm, get inside. It may have already chosen you.", "pause": 0.3, "sfx": [[0.2, "whoosh"], [3.0, "zap"], [4.3, "boom"]]}
-  ]
+ "title": "Lightning strikes UP",
+ "cast": [
+  "yoru"
+ ],
+ "voice": "am_fenrir",
+ "speed": 1.12,
+ "fps": 24,
+ "mood": "dark",
+ "lines": [
+  {
+   "scene": "intro",
+   "text": "You think lightning strikes *down?* How *naive.*",
+   "sfx": [
+    [
+     0,
+     "boom"
+    ],
+    [
+     "how",
+     "whoosh"
+    ],
+    [
+     "naive",
+     "zap"
+    ]
+   ]
+  },
+  {
+   "scene": "hook",
+   "text": "The flash you see... strikes *up.*",
+   "sfx": [
+    [
+     "up",
+     "zap"
+    ],
+    [
+     "up",
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "cloud",
+   "text": "First, the storm gathers a massive negative *charge.*",
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ],
+    [
+     "charge",
+     "zap"
+    ]
+   ]
+  },
+  {
+   "scene": "leader",
+   "text": "Then a faint branch crawls down, in jumps of about *fifty* *meters.*",
+   "sfx": [
+    [
+     "branch",
+     "tick"
+    ],
+    [
+     "crawls",
+     "tick"
+    ],
+    [
+     "down",
+     "tick"
+    ],
+    [
+     "jumps",
+     "tick"
+    ],
+    [
+     "fifty",
+     "thud"
+    ]
+   ]
+  },
+  {
+   "scene": "reach",
+   "text": "And the ground... reaches *back.* Sparks rise from trees, towers,",
+   "sfx": [
+    [
+     "reaches",
+     "whoosh"
+    ],
+    [
+     "trees",
+     "zap"
+    ],
+    [
+     "towers",
+     "zap"
+    ]
+   ]
+  },
+  {
+   "scene": "people",
+   "text": "even people like *you.*",
+   "sfx": [
+    [
+     0,
+     "thud"
+    ],
+    [
+     "you",
+     "zap"
+    ]
+   ]
+  },
+  {
+   "scene": "connect",
+   "text": "The first one to touch it *wins.*",
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ],
+    [
+     "wins",
+     "thud"
+    ]
+   ]
+  },
+  {
+   "scene": "flash",
+   "text": "And a blinding flash races up the path, at a third of the speed of *light.*",
+   "sfx": [
+    [
+     "flash",
+     "zap"
+    ],
+    [
+     "flash",
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "heat",
+   "text": "That air gets five times hotter than the surface of the *sun.*",
+   "sfx": [
+    [
+     "five",
+     "thud"
+    ],
+    [
+     "sun",
+     "thud"
+    ]
+   ]
+  },
+  {
+   "scene": "thunder",
+   "text": "So it explodes outward. That... is *thunder.*",
+   "sfx": [
+    [
+     "explodes",
+     "boom"
+    ],
+    [
+     "thunder",
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "end",
+   "text": "If your hair ever stands up in a storm, get *inside.* It may have already chosen *you.*",
+   "sfx": [
+    [
+     "hair",
+     "whoosh"
+    ],
+    [
+     "inside",
+     "thud"
+    ],
+    [
+     "chosen",
+     "zap"
+    ],
+    [
+     "you",
+     "boom"
+    ]
+   ]
+  }
+ ],
+ "voice_design": "A young adult man with a deep, smooth, low voice. Calm, mysterious and quietly arrogant, like an anime anti-hero revealing a secret. Intimate and close to the microphone, with natural breaths and real human emotion. Speaks at a brisk, engaging pace, building intensity on the dramatic words.",
+ "max_pause": 0.2
 }

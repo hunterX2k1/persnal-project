@@ -139,7 +139,22 @@ def main(name, stills=False, voice_only=False):
         return np.load(f)
 
     chunks, lines, cues, pos = [], [], [], 0
-    for ln in script["lines"]:
+    human = vdir / "voice.wav"  # recorded by voice.py, with real word timings
+    if human.exists():
+        take, sr = sf.read(human, dtype="float32")
+        assert sr == SR
+        timing = json.loads((vdir / "words.json").read_text())
+        starts = [0.0] + [max(0, min(s for k, s, _ in timing if k == i) - 0.06) for i in range(1, len(script["lines"]))] + [len(take) / SR]
+        for i, ln in enumerate(script["lines"]):
+            words = [{"w": w.replace("*", ""), "s": s - starts[i], "e": e - starts[i], "key": "*" in w}
+                     for w, (_, s, e) in zip(ln["text"].split(), [t for t in timing if t[0] == i])]
+            lines.append({"scene": ln["scene"], "start": starts[i], "dur": starts[i+1] - starts[i], "words": words})
+            for at, kind in ln.get("sfx", []):  # a cue can name the word it lands on
+                if isinstance(at, str):
+                    at = next(w["s"] for w in words if w["w"].strip(".,?!").lower() == at)
+                cues.append((starts[i] + at, kind))
+        chunks = [take]
+    for ln in script["lines"] if not human.exists() else []:
         audio = speak(ln.get("say", ln["text"]))
         speech = len(audio) / SR
         # The engine gives no word timings, so spread words by length within each line.
@@ -157,7 +172,7 @@ def main(name, stills=False, voice_only=False):
 
     voice = np.concatenate(chunks)
     total = len(voice) / SR  # the timeline stays in untightened time; the maps convert
-    voice, new_t, old_t = tighten(voice)
+    voice, new_t, old_t = tighten(voice, script.get("max_pause", 0.2))
     mix = voice / np.abs(voice).max() * 0.8 + music(len(voice), script.get("mood"))
     for at, kind in cues:
         s, a = SFX[kind](), int(np.interp(at, old_t, new_t) * SR)
