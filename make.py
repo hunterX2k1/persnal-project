@@ -3,14 +3,15 @@ Quick look:     .venv/bin/python make.py <video> --stills  ->  build/<video>/sti
 
 videos/<video>/script.json  what is said, line by line
 videos/<video>/scene.js     what is drawn for each line (custom per video)
+videos/<video>/scene3d.py   optional: Blender scene behind it. Slow, but it resumes if stopped.
 """
-import hashlib, json, subprocess, sys
+import hashlib, json, os, shutil, subprocess, sys
 from pathlib import Path
 import numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
 
 ROOT = Path(__file__).parent
-SR, FPS = 24000, 30
+SR = 24000
 
 
 def ping(f, d=0.5, amp=0.16):
@@ -50,11 +51,33 @@ def music(n):
     return out
 
 
-def main(name, stills=False):
+def render3d(vdir, build, timeline, stills):
+    """Blender frames, split over the CPU cores. Kept between runs until the scene or timing changes."""
+    n = max(1, os.cpu_count() // 2)  # two threads each was fastest
+    out, extra = build / ("stills3d" if stills else "frames3d"), []
+    if stills:
+        extra = ["--frames", ",".join(str(int((l["start"] + f * l["dur"]) * timeline["fps"])) for l in timeline["lines"] for f in (.3, .88))]
+    src = (vdir / "scene3d.py").read_bytes() + (ROOT / "engine/blender_kit.py").read_bytes() + (build / "timeline.json").read_bytes()
+    stamp, h = out / "stamp", hashlib.sha1(src).hexdigest()
+    if not stamp.exists() or stamp.read_text() != h:
+        shutil.rmtree(out, ignore_errors=True)
+        out.mkdir()
+        stamp.write_text(h)
+    ps = []
+    for i in range(n):
+        log = open(build / f"blender{i}.log", "w")
+        ps.append(subprocess.Popen([sys.executable, vdir / "scene3d.py", build, "--worker", str(i), str(n), "--out", out, *extra],
+                                   stdout=log, stderr=log))
+    if any([p.wait() for p in ps]):
+        sys.exit(f"Blender failed: see {build}/blender*.log")
+
+
+def main(name, stills=False, voice_only=False):
     vdir, build = ROOT / "videos" / name, ROOT / "build" / name
     build.mkdir(parents=True, exist_ok=True)
     (ROOT / "output").mkdir(exist_ok=True)
     script = json.loads((vdir / "script.json").read_text())
+    fps = script.get("fps", 30)
     tts = None
 
     def speak(text):  # cached, so only changed lines are spoken again
@@ -94,8 +117,13 @@ def main(name, stills=False):
             mix[a:b] += s[:b-a]
     sf.write(build / "audio.wav", np.clip(mix, -1, 1), SR)
     total = len(mix) / SR
-    (build / "timeline.json").write_text(json.dumps({"fps": FPS, "total": total, "lines": lines}))
-    print(f"voice done: {total:.1f}s")
+    timeline = {"fps": fps, "total": total, "lines": lines}
+    (build / "timeline.json").write_text(json.dumps(timeline))
+    print(f"voice done: {total:.1f}s", flush=True)
+    if voice_only:
+        return
+    if (vdir / "scene3d.py").exists():
+        render3d(vdir, build, timeline, stills)
 
     subprocess.run(["node", ROOT / "engine/render.js", vdir, build] + ["stills"] * stills, check=True)
     if stills:
@@ -103,7 +131,7 @@ def main(name, stills=False):
                         "-vf", f"scale=380:-1,tile=5x{-(-len(lines) * 2 // 5)}", "-frames:v", "1", build / "stills.jpg"], check=True)
         return print("wrote", build / "stills.jpg")
     out = ROOT / "output" / f"{name}.mp4"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS),
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(fps),
                     "-i", build / "frames/%05d.jpg", "-i", build / "audio.wav",
                     "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000",
                     "-c:v", "libx264", "-crf", "17", "-preset", "fast", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
@@ -113,7 +141,7 @@ def main(name, stills=False):
 
 
 if __name__ == "__main__":
-    args = [a for a in sys.argv[1:] if a != "--stills"]
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if len(args) != 1:
         sys.exit(__doc__)
-    main(args[0], "--stills" in sys.argv)
+    main(args[0], "--stills" in sys.argv, "--voice" in sys.argv)

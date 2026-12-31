@@ -1,0 +1,18 @@
+{
+  "title": "How to build a drone, simplified",
+  "voice": "am_michael", "speed": 1.12, "fps": 24,
+  "lines": [
+    {"scene": "hook", "text": "Put a propeller on a motor, and you've got a drone.", "sfx": [[0.5, "tick"], [1.5, "whoosh"]]},
+    {"scene": "almost", "text": "Well, almost.", "pause": 0.2, "sfx": [[0.1, "whoosh"]]},
+    {"scene": "twist", "text": "The blades spin one way, so the body spins the other.", "sfx": [[0.1, "whoosh"], [1.5, "whoosh"]]},
+    {"scene": "second", "text": "So add a second one, spinning the opposite way.", "sfx": [[0.75, "thud"], [0.75, "tick"]]},
+    {"scene": "tips", "text": "Now the twist cancels out, but it tips right over.", "pause": 0.3, "sfx": [[2.0, "whoosh"], [2.75, "thud"]]},
+    {"scene": "four", "text": "So add two more, one for every corner.", "sfx": [[0.6, "thud"], [0.9, "thud"]]},
+    {"scene": "blind", "text": "Now it can balance, but it can't feel itself falling.", "pause": 0.25, "sfx": [[1.9, "whoosh"], [2.7, "thud"]]},
+    {"scene": "gyro", "text": "So add a gyroscope. It senses every tilt, hundreds of times a second.", "sfx": [[0.7, "ping"], [1.8, "tick"], [2.4, "tick"], [3.0, "tick"]]},
+    {"scene": "control", "text": "Then add a flight controller. If one side drops, those motors speed up.", "sfx": [[0.8, "ping2"], [2.1, "whoosh"], [3.1, "ping3"]]},
+    {"scene": "forward", "text": "Now it hovers by itself. To go forward, the back motors speed up, and it leans.", "sfx": [[2.9, "whoosh"]]},
+    {"scene": "build", "text": "Add a battery, and snap on the shell.", "sfx": [[0.6, "thud"], [1.6, "thud"], [1.9, "ping3"]]},
+    {"scene": "end", "text": "Congratulations. You've got a drone.", "pause": 0.7, "sfx": [[0.1, "ping"], [0.3, "ping2"], [0.5, "ping3"], [1.6, "tick"]]}
+  ]
+}

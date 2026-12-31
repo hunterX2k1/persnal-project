@@ -17,6 +17,8 @@ Create `videos/<name>/` with two files:
 - `script.json`: the spoken lines, the voice, and sound cues. Use `say` when a word needs a different spelling for the voice.
 - `scene.js`: the animation for each line. **Draw this fresh for every video.** Do not just swap the text in an old one.
 
+For a 3D video (like `drone`), add `scene3d.py`: a Blender scene built from code, using the helpers in `engine/blender_kit.py`. `scene.js` then only styles the labels. Always check `--stills` first: a full 3D render takes roughly 40 minutes on 4 CPU cores, and carries on where it stopped if you run it again.
+
 Or ask Claude: "Make a new Short about <topic>, in a new visual style, and fact-check the script."
 
 Voices include `am_michael`, `af_heart`, `bm_george` (English) and `hf_alpha`, `hm_omega` (Hindi, with `"lang": "hi"`; not tested yet).

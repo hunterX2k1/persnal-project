@@ -25,7 +25,12 @@ const [vdir, build, stills] = process.argv.slice(2); // stills: only 2 frames pe
     await page.evaluate(t => { window.TL = t; }, tl);
     while (next < todo.length) {
       const i = todo[next++];
-      const d = await page.evaluate(t => { drawFrame(t); return document.getElementById('c').toDataURL('image/jpeg', 0.95); }, i / tl.fps);
+      const b3 = path.join(build, stills ? 'stills3d' : 'frames3d', String(i).padStart(5, '0'));
+      const is3d = fs.existsSync(path.join(vdir, 'scene3d.py'));
+      const d = await page.evaluate(async ([t, b64, labels]) => {
+        let img; if (b64) { img = new Image(); img.src = 'data:image/jpeg;base64,' + b64; await img.decode(); }
+        drawFrame(t, img, labels); return document.getElementById('c').toDataURL('image/jpeg', 0.95);
+      }, [i / tl.fps, is3d ? fs.readFileSync(b3 + '.jpg').toString('base64') : null, is3d ? JSON.parse(fs.readFileSync(b3 + '.json')) : null]);
       fs.writeFileSync(path.join(dir, String(i).padStart(5, '0') + '.jpg'), Buffer.from(d.split(',')[1], 'base64'));
       if (i % 200 === 0) console.log(`frame ${i}/${n}`);
     }

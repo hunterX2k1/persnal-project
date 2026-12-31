@@ -54,17 +54,19 @@ function captions(L, t) {
     let px = -(r.reduce((a, b) => a + b[1] + sp, -sp)) / 2; const y = ri * 98;
     for (const [w, cw] of r) {
       const on = t >= w.s && t < w.e;
-      if (on) box(px - 13, y - 50, cw + 26, 98, 16, THEME.accent);
-      text(w.w, px, y, size, on ? THEME.bg : THEME.ink, { weight: 900, align: 'left' });
+      if (THEME.outline) { ctx.save(); ctx.font = font(size, 900); ctx.lineJoin = 'round'; ctx.lineWidth = 16; ctx.strokeStyle = THEME.bg; ctx.textBaseline = 'middle'; ctx.strokeText(w.w, px, y); ctx.restore(); }
+      else if (on) box(px - 13, y - 50, cw + 26, 98, 16, THEME.accent);
+      text(w.w, px, y, size, on ? (THEME.outline ? THEME.accent : THEME.bg) : THEME.ink, { weight: 900, align: 'left' });
       px += cw + sp;
     }
   }));
 }
-function drawFrame(T) {
+function drawFrame(T, img, labels) { // img + labels come from Blender in 3D videos
   let i = TL.lines.findIndex(l => T < l.start + l.dur); if (i < 0) i = TL.lines.length - 1;
   const L = TL.lines[i], t = T - L.start;
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
   ctx.fillStyle = THEME.bg; ctx.fillRect(0, 0, W, H);
-  ctx.save(); SCENES[L.scene](t, L.dur, L); ctx.restore();
+  if (img) { ctx.imageSmoothingQuality = 'high'; ctx.drawImage(img, 0, 0, W, H); }
+  ctx.save(); img ? DRAW(labels) : SCENES[L.scene](t, L.dur, L); ctx.restore();
   captions(L, t);
 }
