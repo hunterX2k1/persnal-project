@@ -104,7 +104,7 @@ def render3d(vdir, build, timeline, stills, needed):
     out, extra = build / ("stills3d" if stills else "frames3d"), ["--frames", ",".join(map(str, needed))]
     if stills:
         extra = ["--frames", ",".join(str(int((l["start"] + f * l["dur"]) * timeline["fps"])) for l in timeline["lines"] for f in (.3, .88))]
-    src = (vdir / "scene3d.py").read_bytes() + (ROOT / "engine/blender_kit.py").read_bytes() + (build / "timeline.json").read_bytes()
+    src = (vdir / "scene3d.py").read_bytes() + b"".join((ROOT / "engine" / f).read_bytes() for f in ("blender_kit.py", "puppet.py")) + (build / "timeline.json").read_bytes()
     stamp, h = out / "stamp", hashlib.sha1(src).hexdigest()
     if not stamp.exists() or stamp.read_text() != h:
         shutil.rmtree(out, ignore_errors=True)

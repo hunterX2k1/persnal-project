@@ -1,0 +1,48 @@
+{
+ "title": "Yoru talks (art test)",
+ "cast": [],
+ "voice": "-",
+ "fps": 24,
+ "mood": "dark",
+ "max_pause": 0.25,
+ "lines": [
+  {
+   "scene": "a",
+   "text": "You think lightning strikes *down?*",
+   "sfx": [
+    [
+     0,
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "b",
+   "text": "How *naive.*",
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ],
+    [
+     "naive",
+     "zap"
+    ]
+   ]
+  },
+  {
+   "scene": "c",
+   "text": "The flash you see... strikes *up.*",
+   "sfx": [
+    [
+     "up",
+     "zap"
+    ],
+    [
+     "up",
+     "boom"
+    ]
+   ]
+  }
+ ]
+}
