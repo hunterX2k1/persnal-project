@@ -6,7 +6,7 @@ B = "warship,warship engine,navy,engineering,how ships work,ship engine,marine e
 PLAN = [
  ep("2027-01-02", "Trailer", "warship-trailer", "Series trailer", "What's Really Inside a Modern Warship?",
     "We're taking a modern warship apart, one part at a time: engines, radar, sonar, missiles and the 300 or so people who live inside.\n\nPart 1 is the engines, and it starts tomorrow. Which part do you want to see most?",
-    B + ",inside a warship,warship explained,new series,radar,sonar", "We're taking a whole warship apart, one part at a time.\n\nEngines come first, starting tomorrow. Which part do you want to see most?", "#warship #navy #engineering #ships #explained", "Which part should we open after the engines: radar, sonar or missiles?"),
+    B + ",inside a warship,warship explained,new series,radar,sonar", "We're taking a whole warship apart, one part at a time.\n\nPart 1, the jet engine, is already on my page. Which part do you want to see after the engines?", "#warship #navy #engineering #ships #explained", "Which part should we open after the engines: radar, sonar or missiles?"),
  ep("2027-01-03", "Ep1_Jet-Engine", "warship-01-jet", "Episode 1: The jet engine", "Why Is There a Jet Engine Inside a Warship?",
     "Many warships run on a jet engine, and it never pushes the ship like a plane. This is how it works: squeeze the air, burn the fuel, spin the propeller.\n\nIncluded: the GE LM2500, the Rolls-Royce MT30 and the Ukrainian-built engines in India's destroyers.\n\nWould you have guessed there was a jet engine in there?",
     B + ",gas turbine,LM2500,MT30,jet engine,jet engine in a ship,how gas turbine works", "There's a jet engine inside this warship, and it never pushes the ship.\n\nIt spins the propeller instead. Send this to someone who loves planes.\n\nDid you know this before today?", "#warship #jetengine #navy #engineering #ships", "Did you know warships used jet engines before this video? Yes or no?"),
@@ -33,3 +33,4 @@ PLAN = [
     B + ",diesel vs gas turbine,diesel vs jet engine,mtu 8000,MT30,gas turbine,engine comparison", "Diesel against jet, four rounds, one warship.\n\nPick your side before the end. Then send it to the friend who will argue with you.\n\nTeam diesel or team jet?", "#dieselengine #jetengine #warship #engineering #navy", "Team diesel or team jet? Reply with one word."),
 ]
 PLAN[-1]["desc"] = PLAN[-1]["desc"].replace(SUB, "That was the last part about engines. Propellers are next.")
+PLAN[1]["ig_done"] = True  # posted on Instagram on 1 January
