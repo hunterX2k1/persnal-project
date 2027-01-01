@@ -34,3 +34,4 @@ PLAN = [
 ]
 PLAN[-1]["desc"] = PLAN[-1]["desc"].replace(SUB, "That was the last part about engines. Propellers are next.")
 PLAN[1]["ig_done"] = True  # posted on Instagram on 1 January
+PLAN[0]["thumb"] = 32
