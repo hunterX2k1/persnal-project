@@ -1,0 +1,135 @@
+{
+ "title": "Inside a Modern Warship: trailer",
+ "voice": "-",
+ "fps": 30,
+ "puppets": "friends",
+ "max_pause": 0.6,
+ "mood": "trailer",
+ "voice_design": "A young man in his twenties narrating a film trailer about engineering. Low, calm, confident and intriguing, close to the microphone. Natural and human, slow deliberate pace, lets each sentence land with a short pause after it. Not shouting, not an announcer.",
+ "lines": [
+  {
+   "scene": "weight",
+   "text": "This ship weighs nine thousand tons.",
+   "sfx": [
+    [
+     0,
+     "boom"
+    ],
+    [
+     "tons",
+     "thud"
+    ]
+   ]
+  },
+  {
+   "scene": "speed",
+   "text": "And it can still do over fifty kilometers an hour.",
+   "sfx": [
+    [
+     "and",
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "scene": "jet",
+   "text": "Because deep inside, there are jet engines.",
+   "sfx": [
+    [
+     "jet",
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "sub",
+   "text": "It can hear a submarine it will never see.",
+   "sfx": [
+    [
+     "hear",
+     "sonar"
+    ],
+    [
+     "submarine",
+     "sonar"
+    ]
+   ]
+  },
+  {
+   "scene": "missile",
+   "text": "It can hit a missile, with another missile.",
+   "sfx": [
+    [
+     "hit",
+     "whoosh"
+    ],
+    [
+     "another",
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "crew",
+   "text": "And three hundred people call it home.",
+   "sfx": [
+    [
+     "three",
+     "ping"
+    ],
+    [
+     "home",
+     "ping3"
+    ]
+   ]
+  },
+  {
+   "scene": "apart",
+   "text": "So how does any of it work? We're taking it apart. One piece at a time.",
+   "sfx": [
+    [
+     "taking",
+     "whoosh"
+    ],
+    [
+     "apart",
+     "thud"
+    ],
+    [
+     "one",
+     "tick"
+    ],
+    [
+     "piece",
+     "tick"
+    ],
+    [
+     "time",
+     "tick"
+    ]
+   ]
+  },
+  {
+   "scene": "title",
+   "text": "Inside a modern warship. First up, the engines.",
+   "sfx": [
+    [
+     "inside",
+     "boom"
+    ],
+    [
+     "first",
+     "whoosh"
+    ],
+    [
+     "engines",
+     "boom"
+    ]
+   ]
+  }
+ ],
+ "include": [
+  "../warship-map/ship.js"
+ ],
+ "tail": 2.6
+}

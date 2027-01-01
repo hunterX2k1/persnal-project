@@ -33,6 +33,7 @@ const [vdir, build, stills] = process.argv.slice(2); // stills: only 2 frames pe
       await page.addScriptTag({ path: path.join(__dirname, 'friends.js') });
       await page.evaluate(({ art, rig }) => loadPuppets(art, rig), puppets);
     }
+    for (const f of script.include || []) await page.addScriptTag({ path: path.join(vdir, f) });
     await page.addScriptTag({ path: path.join(vdir, 'scene.js') });
     await page.evaluate(m => { window.MOUTH = m; }, mouth);
     await page.evaluate(t => { window.TL = t; }, tl);

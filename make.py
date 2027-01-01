@@ -44,13 +44,25 @@ def bell(d=2.2, amp=0.13):  # church bell: uneven overtones that die away at dif
     t = np.arange(int(d * SR)) / SR
     return amp * sum(a * np.sin(2 * np.pi * 392 * r * t) * np.exp(-t * k) for r, a, k in [(.5, .5, 1.2), (1, .8, 1.8), (1.19, .5, 2.4), (1.5, .35, 3), (2, .5, 4), (2.74, .2, 7)]) * np.minimum(1, t * 400)
 
-SFX = {"bell": bell, "boom": boom, "zap": zap, "ping": lambda: ping(880), "ping2": lambda: ping(1108), "ping3": lambda: ping(1318),
+def sonar(d=1.8, amp=0.16):
+    t = np.arange(int(d * SR)) / SR; x = np.sin(2 * np.pi * 1180 * t) * np.exp(-t * 5) * np.minimum(1, t * 200); k = int(.42 * SR)
+    for g in (.45, .2): x[k:] += g * x[:-k]
+    return amp * x
+
+SFX = {"sonar": sonar, "bell": bell, "boom": boom, "zap": zap, "ping": lambda: ping(880), "ping2": lambda: ping(1108), "ping3": lambda: ping(1318),
        "tick": lambda: ping(2200, 0.08, 0.10), "whoosh": whoosh, "thud": thud}
 
 
 def music(n, mood=None):
     """Quiet synthesized chord bed: original, so no copyright claims."""
     out, step = np.zeros(n), int(SR * 4)
+    if mood == "trailer":  # low drone, steady pulse that gets busier, swell into the end
+        t = np.arange(n) / SR; u = t / t[-1]
+        for f, a in ((55, .05), (82.4, .03), (110, .022), (164.8, .012)): out += a * (.45 + .55 * u) * np.sin(2 * np.pi * f * t + .7 * np.sin(2 * np.pi * .13 * t + f))
+        for k, a in enumerate(range(0, n, SR // 4)):
+            if k % 2 == 0 or a > n * .3: q = ping((110, 110, 130.8, 98)[k // 16 % 4] * (2 if k % 4 == 3 else 1), .22, .03 + .03 * a / n); b = min(n, a + len(q)); out[a:b] += q[:b - a]
+            if k % 8 == 0: q = thud(.5, .16); b = min(n, a + len(q)); out[a:b] += q[:b - a]
+        return out * np.minimum(1, t / .4) * np.clip((t[-1] - t) / 1.2, 0, 1)
     chords = [(110, 220, 261.6, 329.6), (87.3, 174.6, 220, 261.6),
               (130.8, 196, 261.6, 329.6), (98, 196, 246.9, 293.7)]
     if mood == "dark":
@@ -177,6 +189,9 @@ def main(name, stills=False, voice_only=False):
     voice = np.concatenate(chunks)
     total = len(voice) / SR  # the timeline stays in untightened time; the maps convert
     voice, new_t, old_t = tighten(voice, script.get("max_pause", 0.2))
+    if script.get("tail"):  # hold the last picture after the final word
+        x = script["tail"]; voice = np.append(voice, np.zeros(int(x * SR))); lines[-1]["dur"] += x; total += x
+        new_t, old_t = list(new_t) + [new_t[-1] + x], list(old_t) + [old_t[-1] + x]
     mix = voice / np.abs(voice).max() * 0.8 + music(len(voice), script.get("mood"))
     for at, kind in cues:
         s, a = SFX[kind](), int(np.interp(at, old_t, new_t) * SR)
