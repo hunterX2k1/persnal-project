@@ -4,7 +4,6 @@
  "fps": 30,
  "max_pause": 0.6,
  "mood": "trailer",
- "voice_design": "A young man in his twenties narrating a film trailer about engineering. Low, calm, confident and intriguing, close to the microphone. Natural and human, slow deliberate pace, lets each sentence land with a short pause after it. Not shouting, not an announcer.",
  "lines": [
   {
    "scene": "weight",
@@ -169,5 +168,7 @@
   "../warship-map/ship.js",
   "../warship-map/kit.js"
  ],
- "tail": 1.8
+ "tail": 1.8,
+ "voice_ref": "../warship-map/narrator.wav",
+ "voice_part": 3
 }

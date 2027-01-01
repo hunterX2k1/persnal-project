@@ -39,3 +39,7 @@ Every episode: open on the full ship and dive into the part; split the part into
 
 ### Season 5: Radar
 Rotating dish; PESA (SPY-1D); AESA (SPY-6, SAMPSON, MF-STAR); S-band and X-band, long and short waves; horizon and sea-skimming missiles; stealth against radar; comparison
+
+## Narrator
+
+Every video in this series uses the trailer voice: `"voice_ref": "../warship-map/narrator.wav", "voice_part": 2` in script.json. Never use voice_design here; it makes a different person each time.

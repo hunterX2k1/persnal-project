@@ -14,9 +14,13 @@ clean = lambda s: s.replace("*", "")
 lines = [clean(l["text"]) for l in script["lines"]]
 local = ROOT / "models/qwen3-tts-voicedesign"
 torch.manual_seed(script.get("voice_seed", 7))
-m = Qwen3TTSModel.from_pretrained(str(local) if local.exists() else "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign", device_map="cpu", dtype=torch.bfloat16)
+ref = script.get("voice_ref")  # a saved recording (x.wav, with its words in x.txt): keeps one narrator for a whole series. A description alone gives a new person every time
+m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base" if ref else str(local) if local.exists() else "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign", device_map="cpu", dtype=torch.bfloat16)
 def record(text, design):
     torch.manual_seed(script.get("voice_seed", 7))
+    if ref:
+        wav, sr = m.generate_voice_clone(text=text, language=script.get("language", "English"), ref_audio=str(vdir / ref), ref_text=(vdir / ref).with_suffix(".txt").read_text().strip(), max_new_tokens=1700)
+        return np.asarray(wav[0], dtype=np.float32), sr
     wav, sr = m.generate_voice_design(text=text, instruct=design, language=script.get("language", "English"), max_new_tokens=1700)
     return np.asarray(wav[0], dtype=np.float32), sr
 
@@ -49,7 +53,13 @@ if "voices" in script:  # each speaker records all their lines in one take, then
         print("recorded", who, f"{len(take) / sr:.1f}s", flush=True)
     audio = np.concatenate([np.concatenate([p, np.zeros(int(l.get("gap", .1) * sr), np.float32)]) for p, l in zip(parts, script["lines"])]).astype(np.float32); audio /= max(1, np.abs(audio).max() / .95)
 else:
-    audio, sr = record(" ".join(lines), script["voice_design"])
+    part = script.get("voice_part", 99)  # with voice_ref: lines per section. Long takes speed up; short ones keep the pace of the sample
+    texts = [" ".join(lines[i:i + part]) for i in range(0, len(lines), part)] if ref else [" ".join(lines)]
+    takes = []
+    for x in texts:
+        y, sr = record(x, script.get("voice_design")); on = np.flatnonzero(np.abs(y) > .02 * np.abs(y).max()); y = y[max(0, on[0] - sr // 50):on[-1] + sr // 10]
+        takes += [y / np.sqrt((y ** 2).mean()) * .08, np.zeros(int(.45 * sr), np.float32)]; print("section", f"{len(y) / sr:.1f}s", flush=True)
+    audio = np.concatenate(takes[:-1]) if len(texts) > 1 else takes[0]; audio = (audio / max(1, np.abs(audio).max() / .95)).astype(np.float32)
 sf.write(vdir / "voice.wav", audio, sr)
 print(f"recorded {len(audio) / sr:.1f}s", flush=True)
 
