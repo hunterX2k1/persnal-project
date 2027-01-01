@@ -9,8 +9,8 @@
   "../warship-map/kit.js",
   "../warship-map/parts.js"
  ],
- "voice_design": "A young British man in his twenties narrating a documentary film about engineering. A light, modern, neutral southern English accent, soft and easy to understand, never posh or exaggerated. Low, calm, confident and intriguing voice, close to the microphone. Natural and human, like telling a friend something fascinating, relaxed pace with varied intonation. Not shouting, not an announcer.",
- "voice_seed": 7,
+ "voice_design": "A young British man in his twenties narrating a documentary film about engineering. A light, modern, neutral southern English accent, soft and easy to understand, never posh or exaggerated. Low-pitched, deep, calm, confident and intriguing voice, close to the microphone. Natural and human, like telling a friend something fascinating, relaxed pace with varied intonation. Not shouting, not an announcer.",
+ "voice_seed": 12,
  "lines": [
   {
    "scene": "hook",
