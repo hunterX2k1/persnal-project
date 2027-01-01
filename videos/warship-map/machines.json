@@ -189,5 +189,92 @@
    "blade shapes simplified, labelled on screen"
   ],
   "checked": "2027-01-01"
+ },
+ "belaz-75710": {
+  "name": "BelAZ 75710",
+  "draw": "belaz()",
+  "photo": "https://www.mtu-solutions.com/content/dam/mtu/ReportsAssets/1062/26_MTU_Belaz_800x600.jpg",
+  "source": "https://mtu-solutions.com/eu/en/stories/mining/haul-trucks/titanic-tipper.html",
+  "specs": {
+   "engines": "two 16-cylinder mtu Series 4000, 1,715 kW each",
+   "carries": "450 t",
+   "length": "over 20 m",
+   "width": "8 m"
+  },
+  "looks": [
+   "eight tyres, four on each axle",
+   "yellow nose with blue louvred corners",
+   "eight round filters in a row",
+   "two stairs up the front",
+   "blue railings on the deck",
+   "white cab on one side",
+   "white canopy of the dump body over the cab",
+   "ribs along the dump body"
+  ],
+  "checked": "2027-01-01"
+ },
+ "br-class-43": {
+  "name": "British Rail Class 43",
+  "draw": "hst()",
+  "label": "CLASS 43",
+  "photo": "https://commons.wikimedia.org/wiki/File:St_Philip%27s_Marsh_-_GWR_43002_Sir_Kenneth_Grange.JPG",
+  "source": "https://en.wikipedia.org/wiki/British_Rail_Class_43_(HST)",
+  "specs": {
+   "engine": "mtu 16V4000 R41R (refitted)"
+  },
+  "looks": [
+   "wedge nose with one big windscreen",
+   "yellow lower side and nose, blue-green above",
+   "black light strip on the nose",
+   "driver door with two white handrails",
+   "big side grille near the back",
+   "white luggage door panels at the tail",
+   "two bogies, two axles each"
+  ],
+  "checked": "2027-01-01"
+ },
+ "uscg-sentinel": {
+  "name": "Sentinel-class cutter",
+  "draw": "cutter()",
+  "label": "SENTINEL",
+  "photo": "https://www.mtu-solutions.com/content/dam/mtu/CaseStudyAssets/47391/Seite_1_Bild_1.jpg",
+  "source": "https://www.rolls-royce.com/media/press-releases/2026/21-04-2026-rr-to-power-additional-fast-response-cutters-with-mtu-engines.aspx",
+  "specs": {
+   "engines": "two mtu 20V 4000 M93L"
+  },
+  "looks": [
+   "white hull with slanted red and blue stripe",
+   "U.S. COAST GUARD on the side",
+   "stepped white house amidships",
+   "tan lattice mast",
+   "gun on the foredeck",
+   "tan crane and frame at the stern",
+   "small boat on the stern ramp"
+  ],
+  "checked": "2027-01-01"
+ },
+ "wartsila-rtflex96c": {
+  "name": "RT-flex96C",
+  "draw": "rtflex(14)",
+  "photo": "https://newatlas.com/go/3263/",
+  "source": "https://wartsila.com/en/press-releases/worlds-most-powerful-engine-enters-service",
+  "specs": {
+   "power": "80,080 kW",
+   "speed": "102 rpm",
+   "cylinders": "14",
+   "height": "13.5 m",
+   "weight": "over 2,300 t"
+  },
+  "looks": [
+   "pale blue-green, not grey",
+   "one row of heads, one per cylinder",
+   "curved pipe over each head",
+   "one huge exhaust pipe along the top",
+   "three walkways with yellow rails and stairs",
+   "red boxes on the upper walkway",
+   "two yellow control boxes",
+   "toothed flywheel at one end with six holes"
+  ],
+  "checked": "2027-01-01"
  }
 }

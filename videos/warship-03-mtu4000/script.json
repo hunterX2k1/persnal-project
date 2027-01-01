@@ -5,7 +5,8 @@
  "mood": "trailer",
  "include": [
   "../warship-map/models.js",
-  "../warship-map/real.js"
+  "../warship-map/real.js",
+  "../warship-map/vehicles.js"
  ],
  "lines": [
   {
@@ -79,7 +80,7 @@
    "text": "On America's Sentinel patrol boats, two of them drive the boat.",
    "sfx": [
     [
-     "drives",
+     "drive",
      "whoosh"
     ]
    ]
@@ -120,5 +121,132 @@
   }
  ],
  "voice": "-",
- "voice_take": "take.flac"
+ "voice_take": "take.flac",
+ "three": true,
+ "machines": [
+  "mtu-20v4000-m93l",
+  "mtu-20v8000-m91l",
+  "belaz-75710",
+  "br-class-43",
+  "uscg-sentinel",
+  "miecznik",
+  "wartsila-rtflex96c"
+ ],
+ "simplified": {
+  "cutCylinder()": "one cylinder, colour coded to show where it rubs; not a copy of the 4000 casting",
+  "diesel4000(6)": "12V version: same family, six cylinders a side"
+ },
+ "facts": [
+  {
+   "line": 0,
+   "shown": [
+    "mtu 20V 4000 M93L",
+    "CLASS 43: mtu 16V 4000",
+    "BelAZ 75710: TWO 16V 4000"
+   ],
+   "why": "train, mining truck and frigate all use Series 4000",
+   "source": [
+    "https://www.rolls-royce.com/media/our-stories/discover/2023/series-4000-power-in-versatility.aspx",
+    "https://en.wikipedia.org/wiki/British_Rail_Class_43_(HST)",
+    "https://mtu-solutions.com/eu/en/stories/mining/haul-trucks/titanic-tipper.html",
+    "https://mtu-solutions.com/na/en/pressreleases/2024/rolls-royce-supplies-mtu-propulsion-and-on-board-power-systems-f.html"
+   ]
+  },
+  {
+   "line": 1,
+   "shown": [
+    "mtu 4000",
+    "SERIES 4000",
+    "12 t: 20V 4000 M93L",
+    "50 t: 20V 8000 M91L"
+   ],
+   "why": "12,080 kg and 49,600 kg",
+   "source": [
+    "https://www.yachtbuyer.com/en/engines/mtu/20v-4000-m93l",
+    "https://dennis-eagle.com.au/wp-content/uploads/2021/04/3051761_MTU_Flyer_8000_1504853094.pdf"
+   ]
+  },
+  {
+   "line": 2,
+   "shown": [
+    "mtu 20V 8000",
+    "mtu 20V 4000",
+    "1,150",
+    "2,100"
+   ],
+   "why": "1,150 rpm against 2,100 rpm",
+   "source": [
+    "https://dennis-eagle.com.au/wp-content/uploads/2021/04/3051761_MTU_Flyer_8000_1504853094.pdf",
+    "https://www.yachtbuyer.com/en/engines/mtu/20v-4000-m93l"
+   ]
+  },
+  {
+   "line": 3,
+   "shown": [
+    "4.3 MW",
+    "20V 4000 M93L",
+    "5,766",
+    "12 t",
+    "4 m",
+    "20"
+   ],
+   "why": "4,300 kW, 5,766 hp, 12,080 kg, 4,015 mm",
+   "source": [
+    "https://www.yachtbuyer.com/en/engines/mtu/20v-4000-m93l"
+   ]
+  },
+  {
+   "line": 4,
+   "shown": [],
+   "why": "faster engines have a shorter overhaul life",
+   "source": [
+    "https://boatmanuals.tpub.com/TB-55-1900-202-12-2/TB-55-1900-202-12-20002.htm"
+   ]
+  },
+  {
+   "line": 5,
+   "shown": [
+    "2 ENGINES",
+    "mtu 20V 4000 M93L",
+    "2 x 4.3 MW"
+   ],
+   "why": "two 20V 4000 M93L on each Fast Response Cutter",
+   "source": [
+    "https://www.rolls-royce.com/media/press-releases/2026/21-04-2026-rr-to-power-additional-fast-response-cutters-with-mtu-engines.aspx"
+   ]
+  },
+  {
+   "line": 6,
+   "shown": [
+    "4 MORE",
+    "mtu 12V 4000",
+    "4 x 1.65 MW"
+   ],
+   "why": "four 12V 4000 generator sets, 1,650 kW each",
+   "source": [
+    "https://mtu-solutions.com/na/en/pressreleases/2024/rolls-royce-supplies-mtu-propulsion-and-on-board-power-systems-f.html"
+   ]
+  },
+  {
+   "line": 7,
+   "shown": [
+    "13.5 METERS",
+    "RT-flex96C"
+   ],
+   "why": "13.5 m high, about four storeys",
+   "source": [
+    "https://wartsila.com/en/press-releases/worlds-most-powerful-engine-enters-service"
+   ]
+  },
+  {
+   "line": 8,
+   "shown": [
+    "mtu 20V 4000 M93L"
+   ],
+   "why": "most engines are bought for one job; the 4000 is in trains, trucks and ships",
+   "source": [
+    "https://www.rolls-royce.com/media/our-stories/discover/2023/series-4000-power-in-versatility.aspx"
+   ]
+  }
+ ]
 }

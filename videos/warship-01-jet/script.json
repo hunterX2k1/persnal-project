@@ -5,7 +5,8 @@
  "mood": "trailer",
  "include": [
   "../warship-map/models.js",
-  "../warship-map/real.js"
+  "../warship-map/real.js",
+  "../warship-map/vehicles.js"
  ],
  "lines": [
   {
@@ -51,11 +52,11 @@
    "text": "This jet engine weighs eighteen, with its whole housing, and makes twenty-five.",
    "sfx": [
     [
-     "seven",
+     "eighteen",
      "ping2"
     ],
     [
-     "thirty-six",
+     "twenty-five",
      "boom"
     ]
    ]
@@ -69,7 +70,7 @@
      "whoosh"
     ],
     [
-     "eighteen",
+     "sixteen",
      "ping"
     ]
    ]
@@ -311,5 +312,6 @@
     "https://navyhistory.org/2016/12/commercial-use-of-marine-gas-turbines/"
    ]
   }
- ]
+ ],
+ "three": true
 }

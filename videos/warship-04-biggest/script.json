@@ -5,7 +5,8 @@
  "mood": "trailer",
  "include": [
   "../warship-map/models.js",
-  "../warship-map/real.js"
+  "../warship-map/real.js",
+  "../warship-map/vehicles.js"
  ],
  "lines": [
   {
@@ -17,7 +18,7 @@
      "boom"
     ],
     [
-     "no",
+     "won't",
      "thud"
     ]
    ]
@@ -112,5 +113,6 @@
   }
  ],
  "voice": "-",
- "voice_take": "take.flac"
+ "voice_take": "take.flac",
+ "three": true
 }
