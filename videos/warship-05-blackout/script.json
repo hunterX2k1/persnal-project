@@ -6,12 +6,13 @@
  "include": [
   "../warship-map/models.js",
   "../warship-map/real.js",
-  "../warship-map/vehicles.js"
+  "../warship-map/vehicles.js",
+  "../warship-map/machines56.js"
  ],
  "lines": [
   {
    "scene": "hook",
-   "text": "Britain built a new destroyer, the Type forty-five. Then, in warm water, the lights went out.",
+   "text": "Britain built a brand new destroyer, the Type forty-five. Then it sailed into warm water, and the lights went out.",
    "sfx": [
     [
      "out",
@@ -21,7 +22,7 @@
   },
   {
    "scene": "dead",
-   "text": "Without electricity, there's no radar and no weapons. And on this ship, no way to move either.",
+   "text": "Without electricity, there's no radar and no weapons. And on this ship, you can't even move.",
    "sfx": [
     [
      "radar",
@@ -39,7 +40,7 @@
   },
   {
    "scene": "cooler",
-   "text": "The trouble started with a cooler attached to the jet engines. In hot seas, it couldn't keep up.",
+   "text": "The trouble started with a cooler on the jet engines. In hot seas, it just couldn't keep up.",
    "sfx": [
     [
      "cooler",
@@ -63,7 +64,7 @@
   },
   {
    "scene": "gen",
-   "text": "That's the job of a generator. It's a diesel engine that never touches the propeller. All it makes is electricity.",
+   "text": "Making that power is the job of a generator. It's a diesel engine that never touches the propeller. All it makes is electricity.",
    "sfx": [
     [
      "electricity",
@@ -87,7 +88,7 @@
   },
   {
    "scene": "now",
-   "text": "All six ships are getting the same fix, one after another.",
+   "text": "There are six ships, and they're all getting the same fix, one after another.",
    "sfx": [
     [
      "fix",
@@ -97,7 +98,7 @@
   },
   {
    "scene": "next",
-   "text": "India has a different engine problem. Most of its big ones come from other countries, so now it's building its own. That's next.",
+   "text": "India has a different engine problem. Most of its big ones come from other countries. So now, it's building its own. That's next.",
    "sfx": [
     [
      "own",
@@ -118,5 +119,115 @@
  ],
  "voice": "-",
  "voice_take": "take.flac",
- "three": true
+ "three": true,
+ "machines": [
+  "type-45",
+  "rr-wr21",
+  "mtu-genset-20v4000-m53b",
+  "visakhapatnam"
+ ],
+ "simplified": {
+  "shipMotor()": "GE advanced induction motor, drawn from the published arrangement drawing (see machines.json)",
+  "prop5(3.3)": "ordinary propeller on the motor shaft",
+  "kirloskar()": "no picture of the real engine exists; plain V12 shape, always labelled as a concept"
+ },
+ "facts": [
+  {
+   "line": 0,
+   "shown": [
+    "TYPE 45 DESTROYER"
+   ],
+   "why": "Type 45 lost power in warm seas",
+   "source": [
+    "https://en.wikipedia.org/wiki/Type_45_destroyer",
+    "https://ukdefencejournal.org.uk/half-of-britains-destroyer-fleet-now-have-power-issue-fixed/"
+   ]
+  },
+  {
+   "line": 1,
+   "shown": [],
+   "why": "electric propulsion: no electricity, no movement",
+   "source": [
+    "https://en.wikipedia.org/wiki/Type_45_destroyer",
+    "https://ukdefencejournal.org.uk/half-of-britains-destroyer-fleet-now-have-power-issue-fixed/"
+   ]
+  },
+  {
+   "line": 2,
+   "shown": [
+    "ROLLS-ROYCE WR-21",
+    "30°C"
+   ],
+   "why": "intercooler could not cope above 30 C sea water",
+   "source": [
+    "https://en.wikipedia.org/wiki/Rolls-Royce_WR-21"
+   ]
+  },
+  {
+   "line": 3,
+   "shown": [
+    "2",
+    "20 MW"
+   ],
+   "why": "two 20 MW advanced induction motors",
+   "source": [
+    "https://en.wikipedia.org/wiki/Type_45_destroyer"
+   ]
+  },
+  {
+   "line": 4,
+   "shown": [
+    "MTU 20V 4000 M53B"
+   ],
+   "why": "a generator set drives an alternator, not a propeller",
+   "source": [
+    "https://mtu-solutions.com/na/en/applications/defense/marine-defense-solutions.html",
+    "https://www.rolls-royce.com/media/press-releases/2018/26-11-2018-rr-to-supply-mtu-generator-sets-for-refurbishment-of-uk-type-45-naval-vessels.aspx"
+   ]
+  },
+  {
+   "line": 5,
+   "shown": [
+    "2 OLD ONES OUT",
+    "3 BIGGER ONES IN",
+    "mtu SERIES 4000",
+    "GENERATORS DRAWN 4x BIGGER"
+   ],
+   "why": "two original diesels replaced with three larger ones; 18 mtu Series 4000 sets for six ships",
+   "source": [
+    "https://ukdefencejournal.org.uk/half-of-britains-destroyer-fleet-now-have-power-issue-fixed/",
+    "https://www.rolls-royce.com/media/press-releases/2018/26-11-2018-rr-to-supply-mtu-generator-sets-for-refurbishment-of-uk-type-45-naval-vessels.aspx"
+   ]
+  },
+  {
+   "line": 6,
+   "shown": [
+    "6 SHIPS",
+    "3",
+    "FIXED BY DEC 2025"
+   ],
+   "why": "all six in the programme, three finished by December 2025",
+   "source": [
+    "https://ukdefencejournal.org.uk/half-of-britains-destroyer-fleet-now-have-power-issue-fixed/"
+   ]
+  },
+  {
+   "line": 7,
+   "shown": [],
+   "why": "most large diesels were imported; Kirloskar designing one in India",
+   "source": [
+    "https://www.globalsecurity.org/wmd/library/news/india/2025/india-250402-india-pib03.htm"
+   ]
+  },
+  {
+   "line": 8,
+   "shown": [
+    "TYPE 45 DESTROYER"
+   ],
+   "why": "loop back to the start",
+   "source": [
+    "https://ukdefencejournal.org.uk/half-of-britains-destroyer-fleet-now-have-power-issue-fixed/"
+   ]
+  }
+ ]
 }

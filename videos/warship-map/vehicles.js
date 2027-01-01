@@ -125,4 +125,4 @@ function man28() {
   const fw = group(put(along(rod(1.0, .28, G2, 1.0, 60), 'x')), put(along(rod(.45, .45, G1, .45, 40), 'x')), ...ringOf(14, .75, (a, b) => put(along(bolt(.06, .32), 'x'), 0, a, b))), f = group(bake(fw)); put(f, 6.75, 2.2, 0); g.add(bake(st), f); return { root: g, run(t, v = 1) { f.rotation.x = t * 9 * v; } };
 }
 
-SHIPS.type45 = ['#A3B4C2', 'D32', '#4B565F', typeTop]; SHIPS.shivalik = ['#A5B0B6', 'F48', '#FFFFFF', shivTop];
+SHIPS.type45 = ['#A3B4C2', 'D32', '#4B565F', typeTop]; SHIPS.shivalik = ['#A5B0B6', 'F47', '#FFFFFF', shivTop];
