@@ -25,7 +25,7 @@
   },
   {
    "scene": "plane",
-   "text": "They're from the same family of engines that powered the jumbo jet.",
+   "text": "And they're from the same family as the engines on a jumbo jet.",
    "sfx": [
     [
      "jumbo",
@@ -49,7 +49,7 @@
   },
   {
    "scene": "light",
-   "text": "This jet engine weighs eighteen, with its whole housing, and makes twenty-five megawatts.",
+   "text": "This jet engine weighs eighteen, housing and all. And it makes twenty-five megawatts.",
    "sfx": [
     [
      "eighteen",
@@ -63,7 +63,7 @@
   },
   {
    "scene": "squeeze",
-   "text": "It sucks in air, and sixteen rows of blades squeeze it tighter and tighter.",
+   "text": "It sucks in air, and then sixteen rows of blades squeeze it, tighter and tighter.",
    "sfx": [
     [
      "sucks",
@@ -77,7 +77,7 @@
   },
   {
    "scene": "burn",
-   "text": "Then you add fuel, light it, and the hot gas blasts out through the turbines.",
+   "text": "Add fuel, light it, and the hot gas blasts out through the turbines.",
    "sfx": [
     [
      "light",
@@ -87,7 +87,7 @@
   },
   {
    "scene": "share",
-   "text": "About two thirds of that energy never reaches the ship, though. It goes into keeping the engine itself running.",
+   "text": "But about two thirds of that energy never even reaches the ship. It goes into keeping the engine itself running.",
    "sfx": [
     [
      "two",
@@ -101,7 +101,7 @@
   },
   {
    "scene": "gears",
-   "text": "What's left spins a shaft at three thousand six hundred turns a minute. Put a propeller on that, and it would just tear the water into bubbles. So giant gears slow it right down first.",
+   "text": "What's left spins a shaft at three thousand six hundred turns a minute. Now, put a propeller on that, and you'd mostly be making bubbles. So giant gears have to slow it right down first.",
    "sfx": [
     [
      "three",
@@ -119,7 +119,7 @@
   },
   {
    "scene": "types",
-   "text": "Navies pick different ones. America uses this one, the LM twenty-five hundred. Britain has the MT thirty, a cousin of the engine on the Boeing triple seven. And India's big destroyers use Ukrainian ones that can even run backwards.",
+   "text": "So who uses what? America uses this one, the LM twenty-five hundred. Britain has the MT thirty, a cousin of the engine on the Boeing triple seven. And India's big destroyers use Ukrainian ones that can even run backwards.",
    "sfx": [
     [
      "america",
@@ -137,7 +137,7 @@
   },
   {
    "scene": "thirsty",
-   "text": "The trouble is, they're all thirsty, and it gets worse when the ship slows down.",
+   "text": "The trouble is, they're thirsty. Really thirsty. And it actually gets worse when the ship slows down.",
    "sfx": [
     [
      "thirsty",
@@ -147,10 +147,10 @@
   },
   {
    "scene": "next",
-   "text": "So for long, slow trips, a lot of warships also carry a twenty cylinder giant. That's the next episode.",
+   "text": "So for the long, slow trips, a lot of warships also carry a big diesel. This one has twenty cylinders, and it weighs fifty tons. That's next.",
    "sfx": [
     [
-     "giant",
+     "twenty",
      "boom"
     ]
    ]

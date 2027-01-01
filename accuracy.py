@@ -42,6 +42,11 @@ def check(name):
     for t in sorted(texts):
         if t.upper() in names or re.match(r"M-?\d+ -?\d+ L", t): continue  # an exact model name, or a drawn outline
         if re.search(r"\d", t) and t not in shown: bad.append(f"number on screen with no source: '{t}'")
+    bodies = re.split(r"\n  (\w+)\(t, dur, L\)", scene)  # every picture cue must be a word that is really spoken in its line
+    for l in script["lines"]:
+        said_ = {re.sub(r"[^a-z0-9]", "", w.lower()) for w in l["text"].split()}
+        for c in re.findall(r"""cue\(L, ['"]([^'"]+)['"]""", dict(zip(bodies[1::2], bodies[2::2])).get(l["scene"], "")):
+            if re.sub(r"[^a-z0-9]", "", c.lower()) not in said_: bad.append(f"scene '{l['scene']}' waits for the word '{c}', which is not spoken")
     flat = scene + " ".join(shown)
     for n in mine.values():
         label = next((e.get("label") for e in known.values() if isinstance(e, dict) and e.get("name") == n), None)

@@ -54,6 +54,14 @@ Rotating dish; PESA (SPY-1D); AESA (SPY-6, SAMPSON, MF-STAR); S-band and X-band,
 
 Known mistakes to fix in the remakes: Episode 1 says one jet weighs under 7 tons and makes 36 MW (Rolls-Royce MT30) but has 16 blade rows and turns at 3,600 (GE LM2500). Two engines, so the line must be split.
 
+## Narration rule (hard rule, every video)
+It must hold attention and must not sound like AI. Before a video is rendered:
+1. Said aloud, every line sounds like a person telling a friend. No fact-sheet lines, no list of three for effect, no stock phrases.
+2. Each video opens on something surprising, asks at least one question the viewer also has, and ends by pulling into the next one.
+3. Lines that belong together are recorded in one breath (`breaths` in narrate.py). Pauses are not equal.
+4. Every take is listened back to: wrong, missing or unclear words, a flat melody or a rushed pace get it recorded again. "CHECK BY EAR" in the log means it may not be used yet.
+5. One narrator: the trailer's voice.
+
 ## Narrator
 
 One narrator for everything: the trailer's recording (`narrator.wav`), copied line by line with `narrate.py`.

@@ -29,7 +29,7 @@
   },
   {
    "scene": "brother",
-   "text": "It's the MTU four thousand, little brother of the fifty ton giant.",
+   "text": "It's the MTU four thousand. Think of it as the little brother of that fifty ton giant.",
    "sfx": [
     [
      "little",
@@ -39,7 +39,7 @@
   },
   {
    "scene": "speed",
-   "text": "The giant turns about eleven hundred times a minute. This one goes past two thousand.",
+   "text": "The giant turns about eleven hundred times a minute. This one? Past two thousand.",
    "sfx": [
     [
      "eleven",
@@ -53,7 +53,7 @@
   },
   {
    "scene": "power",
-   "text": "Spinning faster lets a small engine do a lot of work. The biggest version makes more than four megawatts. That's close to six thousand horsepower.",
+   "text": "And when you spin faster, a small engine can do a lot of work. The biggest version makes more than four megawatts. That's almost six thousand horsepower.",
    "sfx": [
     [
      "four",
@@ -67,7 +67,7 @@
   },
   {
    "scene": "wear",
-   "text": "So why not use it for everything? Because fast engines usually wear out sooner. More turns means more rubbing, and more repairs.",
+   "text": "So why not use it for everything? Well, fast engines usually wear out sooner. More turns means more rubbing, and more repairs.",
    "sfx": [
     [
      "wear",
@@ -77,17 +77,17 @@
   },
   {
    "scene": "boats",
-   "text": "On America's Sentinel patrol boats, two of them drive the boat.",
+   "text": "On America's Sentinel patrol boats, two of these do all the driving.",
    "sfx": [
     [
-     "drive",
+     "driving",
      "whoosh"
     ]
    ]
   },
   {
    "scene": "power2",
-   "text": "But on Poland's new frigates, four of them never touch the propeller. They only make electricity.",
+   "text": "But on Poland's new frigates, there are four, and they never touch the propeller. All they make is electricity.",
    "sfx": [
     [
      "four",
@@ -101,7 +101,7 @@
   },
   {
    "scene": "next",
-   "text": "And both of these engines are tiny next to what's coming. It's as tall as a four storey house. That's the next episode.",
+   "text": "Now, both of these engines are tiny next to what's coming. It's as tall as a four storey house. That's the next episode.",
    "sfx": [
     [
      "tall",

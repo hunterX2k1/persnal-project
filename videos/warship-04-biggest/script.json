@@ -11,21 +11,21 @@
  "lines": [
   {
    "scene": "hook",
-   "text": "This is the biggest diesel engine in the world. And you won't find it in a warship.",
+   "text": "This is the biggest diesel engine in the world. And you'll never find it in a warship.",
    "sfx": [
     [
      0,
      "boom"
     ],
     [
-     "won't",
+     "find",
      "thud"
     ]
    ]
   },
   {
    "scene": "size",
-   "text": "It weighs two thousand three hundred tons, and it's as tall as a four storey house.",
+   "text": "It weighs two thousand three hundred tons. And it's as tall as a four storey house.",
    "sfx": [
     [
      "two",
@@ -39,7 +39,7 @@
   },
   {
    "scene": "power",
-   "text": "It makes eighty megawatts. You'd need more than three of a destroyer's jet engines to match that.",
+   "text": "It makes eighty megawatts. To match that, you'd need more than three of a destroyer's jet engines.",
    "sfx": [
     [
      "eighty",
@@ -53,7 +53,7 @@
   },
   {
    "scene": "slow",
-   "text": "And it only turns a hundred and two times a minute. You could count every turn.",
+   "text": "And yet it only turns a hundred and two times a minute. You could stand there and count.",
    "sfx": [
     [
      "turns",
@@ -63,7 +63,7 @@
   },
   {
    "scene": "cargo",
-   "text": "That's perfect for a cargo ship. The engine turns the propeller directly, so it doesn't need gears.",
+   "text": "For a cargo ship, that's perfect. The engine turns the propeller directly, so there are no gears at all.",
    "sfx": [
     [
      "directly",
@@ -73,7 +73,7 @@
   },
   {
    "scene": "quarter",
-   "text": "But put it in a destroyer, and the engine alone would be a quarter of the whole ship's weight.",
+   "text": "But put it in a destroyer, and the engine alone would be a quarter of the ship's weight.",
    "sfx": [
     [
      "quarter",
@@ -83,7 +83,7 @@
   },
   {
    "scene": "middle",
-   "text": "So navies meet in the middle. Medium speed diesels, from makers like MAN and Pielstick. They're heavy enough to last, and small enough to fit.",
+   "text": "So navies meet in the middle, with medium speed diesels from makers like MAN and Pielstick. They're heavy enough to last, and small enough to fit.",
    "sfx": [
     [
      "middle",
@@ -93,7 +93,7 @@
   },
   {
    "scene": "next",
-   "text": "There's one more kind of engine on board. It never moves the ship, and when it fails, everything goes dark. That's next.",
+   "text": "There's one more engine on board, and it never moves the ship. But when it fails, everything goes dark. That's next.",
    "sfx": [
     [
      "dark",
