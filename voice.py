@@ -15,7 +15,8 @@ lines = [clean(l["text"]) for l in script["lines"]]
 local = ROOT / "models/qwen3-tts-voicedesign"
 torch.manual_seed(script.get("voice_seed", 7))
 ref = script.get("voice_ref")  # a saved recording (x.wav, with its words in x.txt): keeps one narrator for a whole series. A description alone gives a new person every time
-m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base" if ref else str(local) if local.exists() else "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign", device_map="cpu", dtype=torch.bfloat16)
+take = script.get("voice_take")  # a recording that is already chosen: only work out when each word is said
+m = None if take else Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base" if ref else str(local) if local.exists() else "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign", device_map="cpu", dtype=torch.bfloat16)
 def record(text, design):
     torch.manual_seed(script.get("voice_seed", 7))
     if ref:
@@ -52,6 +53,8 @@ if "voices" in script:  # each speaker records all their lines in one take, then
             f = sr // 100; x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f); parts[i] = x / np.sqrt((x ** 2).mean()) * .08
         print("recorded", who, f"{len(take) / sr:.1f}s", flush=True)
     audio = np.concatenate([np.concatenate([p, np.zeros(int(l.get("gap", .1) * sr), np.float32)]) for p, l in zip(parts, script["lines"])]).astype(np.float32); audio /= max(1, np.abs(audio).max() / .95)
+elif take:
+    audio, sr = sf.read(vdir / take, dtype="float32")
 else:
     part = script.get("voice_part", 99)  # with voice_ref: lines per section. Long takes speed up; short ones keep the pace of the sample
     texts = [" ".join(lines[i:i + part]) for i in range(0, len(lines), part)] if ref else [" ".join(lines)]

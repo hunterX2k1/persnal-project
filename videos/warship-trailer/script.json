@@ -139,7 +139,7 @@
   },
   {
    "scene": "title",
-   "text": "Inside a Modern Warship. A new series. Fourteen parts, and we start with the engines. Subscribe, so you don't miss what's inside.",
+   "text": "Inside a Modern Warship. A new series, fourteen parts, and we start with the engines. Subscribe, so you don't miss what's inside.",
    "sfx": [
     [
      "inside",
@@ -169,6 +169,6 @@
   "../warship-map/kit.js"
  ],
  "tail": 1.8,
- "voice_ref": "../warship-map/narrator.wav",
- "voice_part": 3
+ "voice_design": "A young British man in his twenties narrating a documentary film about engineering. A light, modern, neutral southern English accent, soft and easy to understand, never posh or exaggerated. Low, calm, confident and intriguing voice, close to the microphone. Natural and human, like telling a friend something fascinating, relaxed pace with varied intonation. Not shouting, not an announcer.",
+ "voice_seed": 31
 }

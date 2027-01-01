@@ -42,4 +42,4 @@ Rotating dish; PESA (SPY-1D); AESA (SPY-6, SAMPSON, MF-STAR); S-band and X-band,
 
 ## Narrator
 
-Every video in this series uses the trailer voice: `"voice_ref": "../warship-map/narrator.wav", "voice_part": 2` in script.json. Never use voice_design here; it makes a different person each time.
+Chosen voice: take C2, a light British accent. Use the same `voice_design` text as warship-01-jet with `voice_seed` 31. Do not clone a recording (`voice_ref`): it sounded like AI. Each take is a slightly different person, so record a few, compare with `warship-01-jet/takes/C2.flac`, and set the best one as `voice_take`.

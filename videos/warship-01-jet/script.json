@@ -166,6 +166,7 @@
    ]
   }
  ],
- "voice_ref": "../warship-map/narrator.wav",
- "voice_part": 2
+ "voice_design": "A young British man in his twenties narrating a documentary film about engineering. A light, modern, neutral southern English accent, soft and easy to understand, never posh or exaggerated. Low, calm, confident and intriguing voice, close to the microphone. Natural and human, like telling a friend something fascinating, relaxed pace with varied intonation. Not shouting, not an announcer.",
+ "voice_seed": 31,
+ "voice_take": "takes/C2.flac"
 }

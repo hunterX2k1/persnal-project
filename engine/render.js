@@ -14,12 +14,13 @@ const [vdir, build, stills] = process.argv.slice(2); // stills: only 2 frames pe
   const pdir = script.puppets && path.join(__dirname, '../cast', script.puppets), puppets = pdir && {
     rig: JSON.parse(fs.readFileSync(path.join(pdir, 'rig.json'))),
     art: Object.fromEntries(fs.readdirSync(pdir).filter(f => /\.(webp|png)$/.test(f)).map(f => [f.replace(/\.\w+$/, ''), `data:image/${f.split('.').pop()};base64,` + fs.readFileSync(path.join(pdir, f)).toString('base64')])) };
-  const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const flat = !script.puppets && !fs.existsSync(path.join(vdir, 'scene3d.py')); // plain drawings: one browser per worker and no software GPU is much faster
+  const browsers = [], start = async () => { const b = await chromium.launch({ args: flat ? ['--disable-gpu', '--disable-accelerated-2d-canvas'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); browsers.push(b); return b; }; const shared = flat ? null : await start();
   const todo = stills ? tl.lines.flatMap(l => [.3, .88].map(f => Math.floor((l.start + f * l.dur) * tl.fps)))
     : times.map((_, i) => i);
   let next = 0;
   await Promise.all(Array.from({ length: Math.min(4, os.cpus().length) }, async () => {
-    const page = await browser.newPage();
+    const page = await (shared || await start()).newPage();
     page.on('pageerror', e => { console.error(e); process.exit(1); });
     await page.setContent('<canvas id=c width=1080 height=1920></canvas>');
     await page.evaluate(async fs => {
@@ -49,5 +50,5 @@ const [vdir, build, stills] = process.argv.slice(2); // stills: only 2 frames pe
       if (i % 200 === 0) console.log(`frame ${i}/${n}`);
     }
   }));
-  await browser.close();
+  await Promise.all(browsers.map(b => b.close()));
 })().catch(e => { console.error(e); process.exit(1); });
