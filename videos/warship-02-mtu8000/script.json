@@ -5,12 +5,8 @@
  "max_pause": 0.5,
  "mood": "trailer",
  "include": [
-  "../warship-map/ship.js",
-  "../warship-map/kit.js",
-  "../warship-map/parts.js"
+  "../warship-map/models.js"
  ],
- "voice_design": "A young British man in his twenties narrating a documentary film about engineering. A light, modern, neutral southern English accent, soft and easy to understand, never posh or exaggerated. Low, calm, confident and intriguing voice, close to the microphone. Natural and human, like telling a friend something fascinating, relaxed pace with varied intonation. Not shouting, not an announcer.",
- "voice_seed": 31,
  "lines": [
   {
    "scene": "hook",
@@ -100,7 +96,7 @@
   },
   {
    "scene": "next",
-   "text": "But moving is only half the job. The same company makes a smaller engine, and it's in far more places than you'd think. That's next.",
+   "text": "But moving is only half the job. The same company makes a smaller engine, and it's in far more places than you'd think. That's the next episode.",
    "sfx": [
     [
      "smaller",
@@ -118,5 +114,7 @@
     ]
    ]
   }
- ]
+ ],
+ "three": true,
+ "voice_take": "take.flac"
 }
