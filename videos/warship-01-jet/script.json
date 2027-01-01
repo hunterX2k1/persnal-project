@@ -166,5 +166,150 @@
   }
  ],
  "voice": "-",
- "voice_take": "take.flac"
+ "voice_take": "take.flac",
+ "machines": [
+  "ge-lm2500",
+  "ge-lm2500-cut",
+  "arleigh-burke",
+  "mtu-20v8000-m91l",
+  "rr-mt30",
+  "boeing-747-400"
+ ],
+ "simplified": {
+  "prop5(3.0)": "plain five-blade propeller",
+  "gearwheel(.9, 14, .8, C.coral)": "plain gear, labelled 'idea only' on screen",
+  "gearwheel(2.9, 46, .8, C.amber)": "plain gear, labelled 'idea only' on screen",
+  "prop5(2.2)": "plain five-blade propeller"
+ },
+ "facts": [
+  {
+   "line": 0,
+   "shown": [
+    "4 JET ENGINES"
+   ],
+   "why": "an Arleigh Burke has four LM2500",
+   "source": [
+    "https://www.geaerospace.com/news/press-releases/marine-industrial-engines/ge-delivers-lm2500-gas-turbines-us-navys-ddg-80-arleigh"
+   ]
+  },
+  {
+   "line": 1,
+   "shown": [
+    "BOEING 747-400, GE CF6 ENGINES"
+   ],
+   "why": "LM2500 comes from the CF6/TF39 family; CF6 flew on the 747",
+   "source": [
+    "https://man.fas.org/dod-101/sys/ship/eng/lm2500.htm",
+    "https://en.wikipedia.org/wiki/General_Electric_CF6"
+   ]
+  },
+  {
+   "line": 2,
+   "shown": [
+    "50 t",
+    "10 MW"
+   ],
+   "why": "49.6 t, 10,000 kW",
+   "source": [
+    "https://dennis-eagle.com.au/wp-content/uploads/2021/04/3051761_MTU_Flyer_8000_1504853094.pdf"
+   ]
+  },
+  {
+   "line": 3,
+   "shown": [
+    "18 t, 25 MW",
+    "50 t, 10 MW"
+   ],
+   "why": "18.4 t complete unit, 25.06 MW",
+   "source": [
+    "https://www.geaerospace.com/sites/default/files/datasheet-lm2500.pdf",
+    "https://dennis-eagle.com.au/wp-content/uploads/2021/04/3051761_MTU_Flyer_8000_1504853094.pdf"
+   ]
+  },
+  {
+   "line": 4,
+   "shown": [
+    "16 ROWS OF BLADES",
+    "GE LM2500, SIMPLIFIED INSIDE"
+   ],
+   "why": "16-stage compressor",
+   "source": [
+    "https://www.geaerospace.com/sites/default/files/datasheet-lm2500.pdf"
+   ]
+  },
+  {
+   "line": 5,
+   "why": "how a gas turbine works",
+   "source": [
+    "https://man.fas.org/dod-101/sys/ship/eng/lm2500.htm"
+   ]
+  },
+  {
+   "line": 6,
+   "shown": [
+    "2 OF 3 PARTS",
+    "~65% ENGINE"
+   ],
+   "why": "the first turbine takes about 65% of the energy to drive the compressor and accessories",
+   "source": [
+    "https://man.fas.org/dod-101/sys/ship/eng/lm2500.htm"
+   ]
+  },
+  {
+   "line": 7,
+   "shown": [
+    "3,600"
+   ],
+   "why": "power turbine speed, then a reduction gear",
+   "source": [
+    "https://www.geaerospace.com/sites/default/files/datasheet-lm2500.pdf",
+    "https://man.fas.org/dod-101/sys/ship/eng/lm2500.htm"
+   ]
+  },
+  {
+   "line": 8,
+   "shown": [
+    "25 MW",
+    "16",
+    "36 to 40 MW",
+    "TRENT 800",
+    "ITS 777 COUSIN",
+    "4 ZORYA"
+   ],
+   "why": "MT30 comes from the Trent 800 (Boeing 777); INS Visakhapatnam has four reversible Ukrainian gas turbines",
+   "source": [
+    "https://www.geaerospace.com/sites/default/files/datasheet-lm2500.pdf",
+    "https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/defence-aerospace/VCOMB3258-MT30-Marine-Gas-Turbine-Brochure.pdf",
+    "https://armyrecognition.com/news/navy-news/2021/indian-navy-has-commissioned-the-ins-visakhapatnam-p15b-stealth-guided-missile-destroyer",
+    "https://www.deccanherald.com/amp/story/india%2Frajnath-singh-commissions-warship-ins-visakhapatnam-to-make-navy-aatmanirbhar-1053042.html"
+   ]
+  },
+  {
+   "line": 9,
+   "shown": [
+    "2 to 3 TIMES"
+   ],
+   "why": "fuel per unit of work at a third of full power or less",
+   "source": [
+    "https://navyhistory.org/2016/12/commercial-use-of-marine-gas-turbines/"
+   ]
+  },
+  {
+   "line": 10,
+   "shown": [
+    "20 CYLINDERS"
+   ],
+   "why": "mtu 20V 8000",
+   "source": [
+    "https://dennis-eagle.com.au/wp-content/uploads/2021/04/3051761_MTU_Flyer_8000_1504853094.pdf"
+   ]
+  },
+  {
+   "line": 11,
+   "why": "jets are used for the sprint",
+   "source": [
+    "https://navyhistory.org/2016/12/commercial-use-of-marine-gas-turbines/"
+   ]
+  }
+ ]
 }

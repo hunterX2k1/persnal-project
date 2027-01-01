@@ -126,5 +126,68 @@
    "number 80 on the bow"
   ],
   "checked": "2027-01-01"
+ },
+ "rr-mt30": {
+  "name": "Rolls-Royce MT30",
+  "label": "MT30",
+  "draw": "mt30()",
+  "photo": "https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/defence-aerospace/VCOMB3258-MT30-Marine-Gas-Turbine-Brochure.pdf#page=2",
+  "source": "https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/defence-aerospace/VCOMB3258-MT30-Marine-Gas-Turbine-Brochure.pdf",
+  "specs": {
+   "power": "36 or 40 MW",
+   "weight": "6,500 kg engine with power turbine, about 30,000 kg complete",
+   "compressor": "8 + 6 stages",
+   "power turbine": "4 stages",
+   "output speed": "3,300 rpm mechanical, 3,600 rpm generator"
+  },
+  "looks": [
+   "wide smooth front casing with lever rows",
+   "ring of big round black holes behind it",
+   "slim middle full of pipes and cables",
+   "long straight silver struts to the turbine",
+   "finned box on top, gearbox below",
+   "olive ring at the front of the turbine",
+   "big bright turbine drum, wider than the front",
+   "open rear with curved vanes round a wide hub"
+  ],
+  "checked": "2027-01-01"
+ },
+ "boeing-747-400": {
+  "name": "Boeing 747-400",
+  "draw": "jumbo()",
+  "photo": "https://commons.wikimedia.org/wiki/File:Frankfurt_Airport_Lufthansa_Boeing_747-430_D-ABVY_(DSC09727).jpg",
+  "source": "https://en.wikipedia.org/wiki/General_Electric_CF6",
+  "specs": {
+   "engines": "4, GE CF6-80C2 on some airlines",
+   "length": "70.7 m"
+  },
+  "looks": [
+   "hump over the front third with its own window row",
+   "four engines hung ahead of the wing",
+   "swept wings with turned-up tips",
+   "tall swept tail",
+   "cockpit windows high up in the hump",
+   "long main window row with five doors",
+   "no airline logo, on purpose"
+  ],
+  "checked": "2027-01-01"
+ },
+ "ge-lm2500-cut": {
+  "name": "GE LM2500",
+  "draw": "lm2500cut()",
+  "photo": "https://www.geaerospace.com/sites/default/files/datasheet-lm2500.pdf#page=2",
+  "source": "https://www.geaerospace.com/sites/default/files/datasheet-lm2500.pdf",
+  "specs": {
+   "inside": "16 compressor rows, 2 + 6 turbine rows"
+  },
+  "looks": [
+   "same outside as the LM2500 entry",
+   "16 rows of blades getting smaller",
+   "burner ring between compressor and turbines",
+   "2 small turbine rows",
+   "6 bigger turbine rows, separate shaft",
+   "blade shapes simplified, labelled on screen"
+  ],
+  "checked": "2027-01-01"
  }
 }
