@@ -25,7 +25,7 @@
   },
   {
    "scene": "plane",
-   "text": "And they come from the same family of engines that powered the jumbo jet.",
+   "text": "They're from the same family of engines that powered the jumbo jet.",
    "sfx": [
     [
      "jumbo",
@@ -35,7 +35,7 @@
   },
   {
    "scene": "weight",
-   "text": "So why not just use a big diesel? Look at the weight. This ship diesel weighs fifty tons, and makes ten megawatts.",
+   "text": "So why not use a big diesel? Well, this one weighs fifty tons, and makes ten megawatts.",
    "sfx": [
     [
      "fifty",
@@ -49,7 +49,7 @@
   },
   {
    "scene": "light",
-   "text": "This jet engine weighs under seven tons. And it makes thirty-six.",
+   "text": "This jet engine weighs less than seven, and makes thirty-six.",
    "sfx": [
     [
      "seven",
@@ -63,7 +63,7 @@
   },
   {
    "scene": "squeeze",
-   "text": "Here's how. It sucks in air, and sixteen rows of blades squeeze it eighteen times tighter.",
+   "text": "It sucks in air, and sixteen rows of blades squeeze it eighteen times tighter.",
    "sfx": [
     [
      "sucks",
@@ -77,7 +77,7 @@
   },
   {
    "scene": "burn",
-   "text": "Add fuel, light it, and the hot gas blasts out through the turbines.",
+   "text": "Then you add fuel, light it, and the hot gas blasts out through the turbines.",
    "sfx": [
     [
      "light",
@@ -87,7 +87,7 @@
   },
   {
    "scene": "share",
-   "text": "But here's the strange part. About two thirds of that energy never reaches the ship. It just keeps the engine itself running.",
+   "text": "About two thirds of that energy never reaches the ship, though. It goes into keeping the engine itself running.",
    "sfx": [
     [
      "two",
@@ -101,7 +101,7 @@
   },
   {
    "scene": "gears",
-   "text": "The rest spins a shaft, at three thousand six hundred turns a minute. But a propeller that fast would just tear the water into bubbles. So giant gears slow it down, to under two hundred.",
+   "text": "What's left spins a shaft at three thousand six hundred turns a minute. Put a propeller on that, and it would just tear the water into bubbles. So giant gears slow it down to under two hundred.",
    "sfx": [
     [
      "three",
@@ -119,7 +119,7 @@
   },
   {
    "scene": "types",
-   "text": "And not every navy uses the same one. America has the LM twenty-five hundred. Britain has the MT thirty, from the Boeing triple seven. And India's big destroyers use a Ukrainian one, that can even run backwards.",
+   "text": "Navies pick different ones. America has the LM twenty-five hundred. Britain has the MT thirty, from the Boeing triple seven. And India's big destroyers use a Ukrainian one that can even run backwards.",
    "sfx": [
     [
      "america",
@@ -137,7 +137,7 @@
   },
   {
    "scene": "thirsty",
-   "text": "But they all share one weakness. They're thirsty, and it gets worse when the ship goes slow.",
+   "text": "The trouble is, they're all thirsty, and it gets worse when the ship slows down.",
    "sfx": [
     [
      "thirsty",
@@ -147,7 +147,7 @@
   },
   {
    "scene": "next",
-   "text": "So for long, slow trips, many warships carry something else. A twenty cylinder giant. That's the next episode.",
+   "text": "So for long, slow trips, a lot of warships also carry a twenty cylinder giant. That's the next episode.",
    "sfx": [
     [
      "giant",
@@ -157,7 +157,7 @@
   },
   {
    "scene": "loop",
-   "text": "Because you only need this, when it's time to run.",
+   "text": "Because you only need this when it's time to run.",
    "sfx": [
     [
      "this",
