@@ -7,7 +7,7 @@ float el(vec2 p, vec4 e, float k) { vec2 d = (p - e.xy) / (e.zw * k); return cla
 vec2 disp(vec2 p) {
   vec3 m = texture2D(M, p / S).rgb; float hair = m.r, cloth = m.g, head = m.b; vec2 d = vec2(0.);
   vec2 q = (p - hc) / hr; float dome = exp(-dot(q, q) * 1.5);                      // the face is nearer than the hood, so it travels further
-  d += head * vec2(turn, nod) * (.35 + .95 * dome);
+  d += head * vec2(turn, nod) * mix(.35 + .95 * dome, .6, squash);   // flat hosts: the head is one solid piece
   vec2 r = p - neck; d += head * tilt * vec2(-r.y, r.x);
   float g = .7 + .3 * sin(t * 1.1) + .2 * sin(t * 2.7 + 1.);                       // gusts
   d.x += hair * (lag + wind * g * (13. * sin(p.y * .011 - t * 3.1 + p.x * .004) + 6. * sin(p.y * .026 - t * 4.7 + p.x * .01)));
@@ -46,7 +46,7 @@ window.loadPuppets = async (art, rig) => {
 const loud = (T, w) => { let a = 0, b = 0; for (let k = -3 * w; k <= 3 * w; k += .02) { const g = Math.exp(-(k * k) / (2 * w * w)); a += g * (MOUTH[Math.max(0, Math.round((T + k) * 50))] || 0); b += g; } return a / b; }; // smoothed voice level
 const speak = T => clamp(1.25 * loud(T + .02, .032) - .08);
 const lid = t => { const p = 3.1, u = ((t + .9) % p) - (p - .32); return u < 0 ? 0 : u < .1 ? ease(u / .1) : u < .15 ? 1 : 1 - ease((u - .15) / .17); };
-const sway = (T, live) => ({ turn: 9 * Math.sin(T * .83) + 5 * Math.sin(T * 1.9 + 1), nod: 3 * Math.sin(T * 1.13 + 2) + live * 13 * (loud(T, .13) - .3), tilt: .012 * Math.sin(T * .7) + .014 * Math.sin(T * 1.47 + 2) });
+const sway = (T, live) => ({ turn: 9 * Math.sin(T * .83) + 5 * Math.sin(T * 1.9 + 1), nod: 3 * Math.sin(T * 1.13 + 2) + live * (loud(T, .22) - .3) * 9, tilt: .012 * Math.sin(T * .7) + .014 * Math.sin(T * 1.47 + 2) });
 // turn and nod in picture pixels, tilt in radians; may be functions of time, so hair can trail behind the head
 function puppet(name, x, y, width, t, { turn = 0, nod = 0, tilt = 0, wind = 1, lift = 0, mouth = null, blink = null, glowEyes = .4, flash = 0, lit = [1, 1, 1], alpha = 1, res = 1.4, live = 1 } = {}) {
   const { gl, u, cv, pr, tex } = PUP, r = PUP.rig[name], T = NOW, val = (q, d = 0) => typeof q === 'function' ? q(t - d) : q;
@@ -55,12 +55,12 @@ function puppet(name, x, y, width, t, { turn = 0, nod = 0, tilt = 0, wind = 1, l
   const U = n => u[n] ??= gl.getUniformLocation(pr, n), f = (n, ...a) => gl[`uniform${a.length}f`](U(n), ...a), none = [-999, -999, 1, 1];
   [['B', ''], ['HA', '_half'], ['OP', '_open'], ['BL', '_blink'], ['M', '_map']].forEach(([n, s], i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, tex[name + s] || tex[name]); gl.uniform1i(U(n), i); });
   const talkf = r.faces.includes('open'), m = talkf ? (mouth ?? speak(T)) : r.flat ? mouth ?? 0 : 0, head = r.head || none, neck = r.neck || [r.w / 2, r.h / 2], eyes = r.eyes || [none, none];
-  f('S', r.w, r.h); f('neck', ...neck); f('hc', head[0], head[1]); f('hr', head[2], head[3]); f('jaw', 0, r.flat ? 5 : 7); f('squash', +!!r.flat); f('skin', ...(r.flat ? [1, 3, 5].map(i => parseInt(r.skin.slice(i, i + 2), 16) / 255) : [0, 0, 0])); f('rim', r.flat ? 0 : 1); f('crisp', r.flat ? 0 : 1); f('e0', ...eyes[0]); f('e1', ...(eyes[1] || none)); f('mo', ...(r.mouth || none));
+  f('S', r.w, r.h); f('neck', ...neck); f('hc', head[0], head[1]); f('hr', head[2], head[3]); f('jaw', 0, r.flat ? 0 : 7); f('squash', +!!r.flat); f('skin', ...(r.flat ? [1, 3, 5].map(i => parseInt(r.skin.slice(i, i + 2), 16) / 255) : [0, 0, 0])); f('rim', r.flat ? 0 : 1); f('crisp', r.flat ? 0 : 1); f('e0', ...eyes[0]); f('e1', ...(eyes[1] || none)); f('mo', ...(r.mouth || none));
   f('t', T); f('turn', p.turn); f('nod', p.nod); f('tilt', p.tilt); f('lag', clamp((q.turn - p.turn) * 1.6 + (q.tilt - p.tilt) * -500, -45, 45)); f('wind', wind); f('breath', 5 * Math.sin(T * 1.9)); f('mouth', m); f('blink', blink ?? lid(T)); f('lift', lift); f('glow', glowEyes);
   f('faces', +talkf); f('blinks', +r.faces.includes('blink')); f('lit', ...lit); f('flash', flash);
   gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   const s = width / r.w; ctx.save(); ctx.globalAlpha *= alpha; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(cv, x - width / 2, y, width, r.h * s); ctx.restore();
   // where a point of the picture is on screen now, for glints, mouths and hands
-  const pt = (ex, ey) => { const a = (ex - head[0]) / head[2], b = (ey - head[1]) / head[3], d = Math.hypot(a, b), h = 1 / (1 + Math.exp((d - 1) * 9)), k = h * (.35 + .95 * Math.exp(-d * d * 1.5)); return [x - width / 2 + s * (ex + p.turn * k - h * p.tilt * (ey - neck[1])), y + s * (ey + p.nod * k + h * p.tilt * (ex - neck[0]) - 5 * Math.sin(T * 1.9))]; };
+  const pt = (ex, ey) => { if (r.flat) return [x - width / 2 + s * (ex + .6 * p.turn - p.tilt * (ey - neck[1])), y + s * (ey + .6 * p.nod + p.tilt * (ex - neck[0]) - 5 * Math.sin(T * 1.9))]; const a = (ex - head[0]) / head[2], b = (ey - head[1]) / head[3], d = Math.hypot(a, b), h = 1 / (1 + Math.exp((d - 1) * 9)), k = h * (.35 + .95 * Math.exp(-d * d * 1.5)); return [x - width / 2 + s * (ex + p.turn * k - h * p.tilt * (ey - neck[1])), y + s * (ey + p.nod * k + h * p.tilt * (ex - neck[0]) - 5 * Math.sin(T * 1.9))]; };
   return { eye: i => pt(...eyes[i]), pt, s, tilt: p.tilt };
 }

@@ -1,0 +1,168 @@
+{
+ "title": "How does your phone know where you are?",
+ "voice": "-",
+ "fps": 30,
+ "puppets": "friends",
+ "max_pause": 0.75,
+ "voice_design": "A young man in his twenties, friendly and bright but calm, explaining something clever he just figured out to a friend. Natural conversational delivery, varied intonation, unhurried, real human warmth, small natural pauses before the surprising word. Not an announcer.",
+ "lines": [
+  {
+   "scene": "fog",
+   "text": "You're lost in thick fog. No map. No signs. Then, at exactly noon, a church bell rings.",
+   "sfx": [
+    [
+     "bell",
+     "bell"
+    ]
+   ]
+  },
+  {
+   "scene": "late",
+   "text": "But your watch says it's three seconds past.",
+   "sfx": [
+    [
+     "three",
+     "tick"
+    ],
+    [
+     "seconds",
+     "tick"
+    ],
+    [
+     "past",
+     "tick"
+    ]
+   ]
+  },
+  {
+   "scene": "sound",
+   "text": "Sound takes about three seconds to travel one kilometer. So that bell is one kilometer away.",
+   "sfx": [
+    [
+     "sound",
+     "whoosh"
+    ],
+    [
+     "away",
+     "ping"
+    ]
+   ]
+  },
+  {
+   "scene": "ring",
+   "text": "But in which direction? You could be anywhere on this circle.",
+   "sfx": [
+    [
+     "circle",
+     "ping"
+    ]
+   ]
+  },
+  {
+   "scene": "two",
+   "text": "So you listen for a second bell. Now two circles cross, and you're down to two spots.",
+   "sfx": [
+    [
+     "second",
+     "bell"
+    ],
+    [
+     "two",
+     "ping2"
+    ]
+   ]
+  },
+  {
+   "scene": "three",
+   "text": "So you add a third. And only one spot fits all three. Found you.",
+   "sfx": [
+    [
+     "third",
+     "bell"
+    ],
+    [
+     "found",
+     "ping3"
+    ]
+   ]
+  },
+  {
+   "scene": "swap",
+   "text": "Now swap the bells for satellites, and swap the sound for radio. That's GPS.",
+   "sfx": [
+    [
+     "swap",
+     "whoosh"
+    ],
+    [
+     "satellites",
+     "ping"
+    ],
+    [
+     "gps",
+     "ping3"
+    ]
+   ]
+  },
+  {
+   "scene": "light",
+   "text": "But radio moves at the speed of light. So if your phone's clock is off by just a millionth of a second, you land three hundred meters away.",
+   "sfx": [
+    [
+     "light",
+     "zap"
+    ],
+    [
+     "millionth",
+     "tick"
+    ],
+    [
+     "land",
+     "thud"
+    ]
+   ]
+  },
+  {
+   "scene": "cheap",
+   "text": "Satellites carry atomic clocks. Your phone has a cheap one.",
+   "sfx": [
+    [
+     "atomic",
+     "ping"
+    ],
+    [
+     "cheap",
+     "thud"
+    ]
+   ]
+  },
+  {
+   "scene": "four",
+   "text": "So you add a fourth satellite. Now all four circles only meet if the clock is right. So your phone nudges its clock until they do.",
+   "sfx": [
+    [
+     "fourth",
+     "ping"
+    ],
+    [
+     "nudges",
+     "tick"
+    ],
+    [
+     "do",
+     "ping3"
+    ]
+   ]
+  },
+  {
+   "scene": "payoff",
+   "text": "So no satellite is tracking you. They're just bells in the fog. And your phone is the one listening.",
+   "sfx": [
+    [
+     "bells",
+     "bell"
+    ]
+   ]
+  }
+ ]
+}

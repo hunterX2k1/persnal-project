@@ -40,7 +40,11 @@ def zap(d=0.45, amp=0.16):
     gate = np.repeat(r.random(n // 240 + 1) > 0.45, 240)[:n]
     return amp * r.uniform(-1, 1, n) * gate * np.exp(-np.arange(n) / SR * 7)
 
-SFX = {"boom": boom, "zap": zap, "ping": lambda: ping(880), "ping2": lambda: ping(1108), "ping3": lambda: ping(1318),
+def bell(d=2.2, amp=0.13):  # church bell: uneven overtones that die away at different speeds
+    t = np.arange(int(d * SR)) / SR
+    return amp * sum(a * np.sin(2 * np.pi * 392 * r * t) * np.exp(-t * k) for r, a, k in [(.5, .5, 1.2), (1, .8, 1.8), (1.19, .5, 2.4), (1.5, .35, 3), (2, .5, 4), (2.74, .2, 7)]) * np.minimum(1, t * 400)
+
+SFX = {"bell": bell, "boom": boom, "zap": zap, "ping": lambda: ping(880), "ping2": lambda: ping(1108), "ping3": lambda: ping(1318),
        "tick": lambda: ping(2200, 0.08, 0.10), "whoosh": whoosh, "thud": thud}
 
 

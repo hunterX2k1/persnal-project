@@ -21,9 +21,9 @@ for name, o in R["hosts"].items():
     fill = cv2.inpaint(cv2.resize(big, None, fx=.5, fy=.5), cv2.resize(hole, None, fx=.5, fy=.5, interpolation=cv2.INTER_NEAREST), 5, cv2.INPAINT_TELEA)
     soft = cv2.GaussianBlur(hole.astype(np.float32) / 255, (0, 0), 2)[..., None]; big = (big * (1 - soft) + cv2.GaussianBlur(cv2.resize(fill, big.shape[1::-1]), (0, 0), 6) * soft).astype(np.uint8)
     cv2.imwrite(str(out / f"{name}.webp"), np.dstack([big, (al * 255).astype(np.uint8)]), [cv2.IMWRITE_WEBP_QUALITY, 97])
-    yy, xx = np.mgrid[0:H, 0:w].astype(np.float32); cx, cy, ax, ay = o["head"]; d = np.sqrt(((xx - cx) / ax) ** 2 + ((yy - cy) / ay) ** 2); head = 1 / (1 + np.exp((d - 1) * 9))
+    yy, xx = np.mgrid[0:H, 0:w].astype(np.float32); cx, cy, ax, ay = o["head"]; d = np.sqrt(((xx - cx) / ax) ** 2 + ((yy - cy) / ay) ** 2); c = o["chin"]; v = np.clip((c + 62 - yy) / 52, 0, 1); head = v * v * (3 - 2 * v)   # everything above the chin moves together; only the neck bends
     fx, fy, fr = o["face"]; f = np.hypot((xx - fx) / fr, (yy - fy) / (fr * 1.25)); hair = np.clip((f - 1) * 1.6, 0, 1) * (yy < o["hair_to"]) * head   # only the outer hair swings
-    cv2.imwrite(str(out / f"{name}_map.png"), (np.dstack([head, np.zeros_like(head), cv2.GaussianBlur(hair, (0, 0), 8) * .55]) * 255).astype(np.uint8))
+    cv2.imwrite(str(out / f"{name}_map.png"), (np.dstack([head, np.zeros_like(head), cv2.GaussianBlur(hair, (0, 0), 8) * .22]) * 255).astype(np.uint8))
     sl = np.median(sm[o["cloth"][1] - 6:o["cloth"][1] + 6, o["cloth"][0] - 6:o["cloth"][0] + 6].reshape(-1, 3), 0)
     meta[name] = dict(w=w, h=H, head=o["head"], neck=o["neck"], eyes=o["eyes"], mouth=[x, y, hw, 12], lean=an, faces=[], flat=1, skin=hexc(skin), sleeve=hexc(sl), bare=o.get("bare", 0))
 (out / "rig.json").write_text(json.dumps(meta)); print(json.dumps(meta))
