@@ -2,7 +2,6 @@
  "title": "Inside a Modern Warship: trailer",
  "voice": "-",
  "fps": 30,
- "puppets": "friends",
  "max_pause": 0.6,
  "mood": "trailer",
  "voice_design": "A young man in his twenties narrating a film trailer about engineering. Low, calm, confident and intriguing, close to the microphone. Natural and human, slow deliberate pace, lets each sentence land with a short pause after it. Not shouting, not an announcer.",
@@ -110,20 +109,58 @@
    ]
   },
   {
+   "scene": "sleeps",
+   "text": "One of them never sleeps.",
+   "sfx": [
+    [
+     0,
+     "sonar"
+    ]
+   ]
+  },
+  {
+   "scene": "lies",
+   "text": "One of them lies to missiles.",
+   "sfx": [
+    [
+     "lies",
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "scene": "hole",
+   "text": "And one keeps this ship alive, with a hole in its side.",
+   "sfx": [
+    [
+     "hole",
+     "boom"
+    ]
+   ]
+  },
+  {
    "scene": "title",
-   "text": "Inside a modern warship. First up, the engines.",
+   "text": "Inside a Modern Warship. A new series. Fourteen parts, and we start with the engines. Subscribe, so you don't miss what's inside.",
    "sfx": [
     [
      "inside",
      "boom"
     ],
     [
-     "first",
-     "whoosh"
+     "fourteen",
+     "ping"
     ],
     [
      "engines",
      "boom"
+    ],
+    [
+     "subscribe",
+     "whoosh"
+    ],
+    [
+     "miss",
+     "ping3"
     ]
    ]
   }
@@ -131,5 +168,5 @@
  "include": [
   "../warship-map/ship.js"
  ],
- "tail": 2.6
+ "tail": 1.8
 }
