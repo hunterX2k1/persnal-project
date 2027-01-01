@@ -5,7 +5,8 @@
  "max_pause": 0.5,
  "mood": "trailer",
  "include": [
-  "../warship-map/models.js"
+  "../warship-map/models.js",
+  "../warship-map/real.js"
  ],
  "lines": [
   {
@@ -116,5 +117,135 @@
   }
  ],
  "three": true,
- "voice_take": "take.flac"
+ "voice_take": "take.flac",
+ "machines": [
+  "mtu-20v8000-m91l",
+  "mtu-20v4000-m93l",
+  "ge-lm2500",
+  "miecznik"
+ ],
+ "simplified": {
+  "cutCylinder()": "one cylinder, colour coded to show the parts; not a copy of the 8000's own casting",
+  "plate()": "ordinary plate"
+ },
+ "facts": [
+  {
+   "line": 0,
+   "shown": [
+    "50 TONS",
+    "4 ENGINES",
+    "200 TONS IN ONE SHIP",
+    "80",
+    "4",
+    "200 t",
+    "20 CYLINDERS"
+   ],
+   "why": "49,600 kg each; four on a Miecznik frigate; 4 x 20 cylinders",
+   "source": [
+    "https://dennis-eagle.com.au/wp-content/uploads/2021/04/3051761_MTU_Flyer_8000_1504853094.pdf",
+    "https://mtu-solutions.com/na/en/pressreleases/2024/rolls-royce-supplies-mtu-propulsion-and-on-board-power-systems-f.html"
+   ]
+  },
+  {
+   "line": 1,
+   "shown": [
+    "mtu 8000",
+    "20V 8000 M91L",
+    "6.6 METERS",
+    "3.4 m",
+    "347 L",
+    "10 MW",
+    "1,150"
+   ],
+   "why": "6,645 x 3,375 mm, 347.4 l, 10,000 kW, 1,150 rpm; a 1.75 m man x 1.93",
+   "source": [
+    "https://dennis-eagle.com.au/wp-content/uploads/2021/04/3051761_MTU_Flyer_8000_1504853094.pdf"
+   ]
+  },
+  {
+   "line": 2,
+   "shown": [
+    "2 x 10",
+    "17.4 L",
+    "26.5 cm"
+   ],
+   "why": "bore 265 mm; 347.4 / 20 = 17.37 l",
+   "source": [
+    "https://dennis-eagle.com.au/wp-content/uploads/2021/04/3051761_MTU_Flyer_8000_1504853094.pdf",
+    "https://pdf.nauticexpo.com/pdf/mtu/db-20v8000m71rl/31379-68275.html"
+   ]
+  },
+  {
+   "line": 3,
+   "why": "compression ignition: every diesel works like this",
+   "source": [
+    "https://www.energy.gov/eere/vehicles/articles/internal-combustion-engine-basics"
+   ]
+  },
+  {
+   "line": 4,
+   "shown": [
+    "1,150",
+    "575",
+    "~10 TIMES"
+   ],
+   "why": "four-stroke fires every second turn: 1,150 / 2 = 575 a minute = 9.6 a second",
+   "source": [
+    "https://pdf.nauticexpo.com/pdf/mtu/db-20v8000m71rl/31379-68275.html"
+   ]
+  },
+  {
+   "line": 5,
+   "shown": [
+    "GE LM2500 JET",
+    "mtu 20V 8000",
+    "18 t, 25 MW",
+    "LM2500, COMPLETE UNIT",
+    "50 t, 10 MW",
+    "20V 8000 M91L"
+   ],
+   "why": "25.06 MW and 18.4 t against 10 MW and 49.6 t; turbines burn 2 to 3 times as much per unit of work at a third of full power",
+   "source": [
+    "https://www.geaerospace.com/sites/default/files/datasheet-lm2500.pdf",
+    "https://dennis-eagle.com.au/wp-content/uploads/2021/04/3051761_MTU_Flyer_8000_1504853094.pdf",
+    "https://navyhistory.org/2016/12/commercial-use-of-marine-gas-turbines/"
+   ]
+  },
+  {
+   "line": 6,
+   "shown": [
+    "4 DIESELS",
+    "4 x 8.2 MW",
+    "mtu 20V 8000, TO MOVE",
+    "4 x 1.65 MW",
+    "mtu 12V 4000, FOR POWER"
+   ],
+   "why": "mtu's own press release; the exact sub-version on these ships isn't published, so we don't name one",
+   "source": [
+    "https://mtu-solutions.com/na/en/pressreleases/2024/rolls-royce-supplies-mtu-propulsion-and-on-board-power-systems-f.html"
+   ]
+  },
+  {
+   "line": 7,
+   "shown": [
+    "mtu 20V 4000 M93L",
+    "mtu SERIES 4000",
+    "12 t",
+    "4.3 MW",
+    "4 m"
+   ],
+   "why": "12,080 kg, 4,300 kW, 4,015 mm; used in trains, mining trucks, yachts, power plants",
+   "source": [
+    "https://www.yachtbuyer.com/en/engines/mtu/20v-4000-m93l",
+    "https://www.rolls-royce.com/media/our-stories/discover/2023/series-4000-power-in-versatility.aspx"
+   ]
+  },
+  {
+   "line": 8,
+   "why": "same maker",
+   "source": [
+    "https://www.rolls-royce.com/media/our-stories/discover/2023/series-4000-power-in-versatility.aspx"
+   ]
+  }
+ ]
 }

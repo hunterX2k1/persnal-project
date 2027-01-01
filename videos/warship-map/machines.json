@@ -1,0 +1,104 @@
+{
+ "about": "Every real machine we may draw. 'looks' is ticked off against the photo, by eye, side by side. No entry here = it can't be in a video.",
+ "mtu-20v8000-m91l": {
+  "name": "mtu 20V 8000 M91L",
+  "draw": "diesel20()",
+  "photo": "https://www.mtu-solutions.com/content/dam/mtu/application/defense/marine-defense-solutions/images/20V8000_M91L_Naval_2022_M_CMYK.jpg",
+  "source": "https://dennis-eagle.com.au/wp-content/uploads/2021/04/3051761_MTU_Flyer_8000_1504853094.pdf",
+  "specs": {
+   "weight": "49,600 kg",
+   "power": "10,000 kW",
+   "speed": "1,150 rpm",
+   "size": "347.4 l",
+   "length": "6,645 mm",
+   "height": "3,375 mm",
+   "cylinders": "20, 48 degree V",
+   "bore x stroke": "265 x 315 mm"
+  },
+  "looks": [
+   "silver, not coloured",
+   "10 head covers a side, marked mtu",
+   "4 tan air filters on turbos at one end",
+   "boat-shaped oil pan",
+   "10 round side doors, some plain",
+   "black rubber mounts under a rail",
+   "bronze water pipes at the front",
+   "ribbed cooler below the turbos",
+   "black cables between cylinders"
+  ],
+  "checked": "2027-01-01"
+ },
+ "mtu-20v4000-m93l": {
+  "name": "mtu 20V 4000 M93L",
+  "draw": "diesel4000(10)",
+  "photo": "https://image.yachtbuyer.com/w800/h600/qh/ca/m1/k076139dc/motor/model/images/1399891.jpg",
+  "source": "https://www.yachtbuyer.com/en/engines/mtu/20v-4000-m93l",
+  "specs": {
+   "weight": "12,080 kg",
+   "power": "4,300 kW",
+   "speed": "2,100 rpm",
+   "size": "86.2 l",
+   "length": "4,015 mm",
+   "width": "1,470 mm",
+   "height": "2,440 mm"
+  },
+  "looks": [
+   "tall ribbed plate cooler at the free end",
+   "turbos on top in the middle, black-rimmed mouths",
+   "long pipe low along the side with 10 scoops",
+   "slanted flat rocker covers, small red label",
+   "two round oil canisters",
+   "round mtu cover at the front",
+   "deep square oil pan",
+   "box cooler at the flywheel end",
+   "NOT a short 8000: different ends, pan and turbos"
+  ],
+  "checked": "2027-01-01"
+ },
+ "ge-lm2500": {
+  "name": "GE LM2500",
+  "draw": "lm2500()",
+  "photo": "https://www.geaerospace.com/sites/default/files/datasheet-lm2500.pdf#page=2",
+  "source": "https://www.geaerospace.com/sites/default/files/datasheet-lm2500.pdf",
+  "specs": {
+   "power": "25 MW (ISO)",
+   "weight": "18.4 t complete unit",
+   "compressor": "16 stages",
+   "turbine": "2-stage high pressure, 6-stage power turbine",
+   "output speed": "3,600 rpm"
+  },
+  "looks": [
+   "white bell mouth with bullet nose and 5 struts",
+   "narrow compressor with rows of small levers",
+   "pipes looped around the burner section",
+   "bronze middle, wide brown power turbine",
+   "dark exhaust ring",
+   "blue-grey gearbox hung below the front",
+   "gold cylinder on the gearbox"
+  ],
+  "checked": "2027-01-01"
+ },
+ "miecznik": {
+  "name": "Miecznik-class frigate (Poland)",
+  "draw": "warship('miecznik')",
+  "photo": "https://mtu-solutions.com/na/en/pressreleases/2024/rolls-royce-supplies-mtu-propulsion-and-on-board-power-systems-f.html",
+  "source": "https://mtu-solutions.com/na/en/pressreleases/2024/rolls-royce-supplies-mtu-propulsion-and-on-board-power-systems-f.html",
+  "specs": {
+   "engines": "4 x mtu 20V8000, 8,200 kW each",
+   "generators": "4 x mtu 12V4000, 1,650 kW each",
+   "layout": "CODAD, two engines per propeller"
+  },
+  "looks": [
+   "plain grey, walls rise straight from the hull",
+   "tall faceted mast, flat panels, white dome",
+   "two tapered funnels with black tops, black pole mast",
+   "missile tubes amidships",
+   "wide bridge with dark window band",
+   "two guns forward, small one higher",
+   "helicopter pad aft",
+   "two big pale panels on the side",
+   "name on the bow"
+  ],
+  "checked": "2027-01-01"
+ }
+}

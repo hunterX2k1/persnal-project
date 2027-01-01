@@ -140,6 +140,11 @@ def main(name, stills=False, voice_only=False):
     build.mkdir(parents=True, exist_ok=True)
     (ROOT / "output").mkdir(exist_ok=True)
     script = json.loads((vdir / "script.json").read_text())
+    if name.startswith("warship") and not stills and not voice_only:  # real machines: nothing is rendered until the checklist passes
+        import accuracy
+        _, bad = accuracy.check(name)
+        if bad:
+            sys.exit("Accuracy checklist failed:\n  " + "\n  ".join(bad))
     fps = script.get("fps", 30)
     tts = None
 

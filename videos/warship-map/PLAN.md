@@ -40,6 +40,20 @@ Every episode: open on the full ship and dive into the part; split the part into
 ### Season 5: Radar
 Rotating dish; PESA (SPY-1D); AESA (SPY-6, SAMPSON, MF-STAR); S-band and X-band, long and short waves; horizon and sea-skimming missiles; stealth against radar; comparison
 
+## Accuracy checklist (every video, no exceptions)
+
+`python3 accuracy.py <video>` checks these, and `make.py` refuses to render a warship video until they all pass.
+
+1. Exact model on screen: "mtu 20V 4000 M93L", never just "a diesel". If the exact version isn't public, say only what is.
+2. A real photo of that model first, then the drawing. Tick at least 6 look-alike points against the photo in `machines.json`.
+3. Never shrink, stretch or recolour one machine to stand in for another.
+4. True size when two machines are shown together. If not, say so on screen.
+5. Every number and comparison, spoken or on screen, has a source (the maker first). Don't mix numbers from two models.
+6. Teasers count too: the machine shown for the next episode is the real one.
+7. Anything simplified is listed, and labelled on screen if a viewer could mistake it for the real thing.
+
+Known mistakes to fix in the remakes: Episode 1 says one jet weighs under 7 tons and makes 36 MW (Rolls-Royce MT30) but has 16 blade rows and turns at 3,600 (GE LM2500). Two engines, so the line must be split.
+
 ## Narrator
 
-Chosen voice: take C2, a light British accent. Use the same `voice_design` text as warship-01-jet with `voice_seed` 31. Do not clone a recording (`voice_ref`): it sounded like AI. Each take is a slightly different person, so record a few, compare with `warship-01-jet/takes/C2.flac`, and set the best one as `voice_take`.
+One narrator for everything: the trailer's recording (`narrator.wav`), copied line by line with `narrate.py`.
