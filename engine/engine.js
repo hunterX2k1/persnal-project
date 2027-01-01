@@ -68,7 +68,7 @@ function captions(L, t) {
   }
   const k = lerp(.9, 1, pop(prog(t, cur[0].s, .15)));
   let night = false; // on a dark picture the words turn white with a dark edge
-  if (THEME.outline) { const q = ctx.getTransform(), y = Math.round((THEME.capY ?? 1370) * q.d + q.f), d = ctx.getImageData(Math.round(W * .1 * q.a), y, Math.round(W * .8 * q.a), 1).data; let m = 0, n = 0; for (let i = 0; i < d.length; i += 40) { m += .3 * d[i] + .59 * d[i + 1] + .11 * d[i + 2]; n++; } night = m / n < 100; }
+  if (THEME.outline) { const q = ctx.getTransform(), y = Math.round((THEME.capY ?? 1370) * q.d + q.f), d = ctx.getImageData(Math.round(W * .1 * q.a), y, Math.round(W * .8 * q.a), 1).data; let m = 0, n = 0; for (let i = 0; i < d.length; i += 40) { m += .3 * d[i] + .59 * d[i + 1] + .11 * d[i + 2]; n++; } night = m / n < 126; }
   at(W / 2, THEME.capY ?? 1370, k, 0, () => rows.forEach((r, ri) => {
     let px = -(r.reduce((a, b) => a + b[1] + sp, -sp)) / 2; const y = ri * 98;
     for (const [w, cw] of r) {
