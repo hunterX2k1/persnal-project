@@ -1,0 +1,136 @@
+{
+ "title": "Why are ships painted red at the bottom?",
+ "voice": "-",
+ "fps": 30,
+ "puppets": "friends",
+ "max_pause": 0.6,
+ "voice_design": "A young man in his twenties, friendly and bright but calm, explaining something clever he just figured out to a friend. Natural conversational delivery, varied intonation, unhurried, real human warmth, small natural pauses before the surprising word. Not an announcer.",
+ "lines": [
+  {
+   "scene": "hook",
+   "text": "Leave a wooden ship in warm sea water for a year, and its bottom turns into Swiss cheese. That's shipworm. It's a clam that eats wood.",
+   "sfx": [
+    [
+     "cheese",
+     "thud"
+    ],
+    [
+     "shipworm",
+     "ping"
+    ]
+   ]
+  },
+  {
+   "scene": "grow",
+   "text": "And if the worms don't get you, the barnacles will. They pile on, and your ship slows to a crawl.",
+   "sfx": [
+    [
+     "pile",
+     "thud"
+    ],
+    [
+     "crawl",
+     "ping"
+    ]
+   ]
+  },
+  {
+   "scene": "copper",
+   "text": "So in 1761, the British navy wraps a ship in copper. Copper is toxic to almost anything that tries to settle, so the bottom stays clean.",
+   "sfx": [
+    [
+     "wraps",
+     "whoosh"
+    ],
+    [
+     "clean",
+     "ping3"
+    ]
+   ]
+  },
+  {
+   "scene": "nails",
+   "text": "But the copper touches iron nails. Add salt water, and you've built a battery. The iron rots, and the copper starts falling off.",
+   "sfx": [
+    [
+     "battery",
+     "zap"
+    ],
+    [
+     "falling",
+     "thud"
+    ]
+   ]
+  },
+  {
+   "scene": "iron",
+   "text": "Then it gets worse. Now the whole ship is made of iron. Wrap that in copper, and you dissolve your own ship.",
+   "sfx": [
+    [
+     "iron",
+     "thud"
+    ],
+    [
+     "dissolve",
+     "zap"
+    ]
+   ]
+  },
+  {
+   "scene": "paint",
+   "text": "So you grind the copper into a paint, and put a protective layer underneath, so it never touches the iron. Now it leaks out slowly, just enough to keep the barnacles away.",
+   "sfx": [
+    [
+     "paint",
+     "whoosh"
+    ],
+    [
+     "layer",
+     "ping"
+    ],
+    [
+     "away",
+     "ping3"
+    ]
+   ]
+  },
+  {
+   "scene": "red",
+   "text": "And that copper compound just happens to be red. Nobody picked the color. It came with the chemistry.",
+   "sfx": [
+    [
+     "red",
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "today",
+   "text": "Today, that paint comes in almost any color. But plenty of ships stay red anyway. And it's handy, because the more red you can see, the lighter the ship is loaded.",
+   "sfx": [
+    [
+     "any",
+     "ping"
+    ],
+    [
+     "stay",
+     "ping2"
+    ],
+    [
+     "lighter",
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "scene": "payoff",
+   "text": "So that red bottom isn't decoration. It's what's left of a very long fight with a clam that eats wood.",
+   "sfx": [
+    [
+     "clam",
+     "ping3"
+    ]
+   ]
+  }
+ ]
+}
