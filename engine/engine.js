@@ -67,13 +67,15 @@ function captions(L, t) {
     rows[rows.length - 1].push([w, cw]); x += cw + sp;
   }
   const k = lerp(.9, 1, pop(prog(t, cur[0].s, .15)));
+  let night = false; // on a dark picture the words turn white with a dark edge
+  if (THEME.outline) { const q = ctx.getTransform(), y = Math.round((THEME.capY ?? 1370) * q.d + q.f), d = ctx.getImageData(Math.round(W * .1 * q.a), y, Math.round(W * .8 * q.a), 1).data; let m = 0, n = 0; for (let i = 0; i < d.length; i += 40) { m += .3 * d[i] + .59 * d[i + 1] + .11 * d[i + 2]; n++; } night = m / n < 100; }
   at(W / 2, THEME.capY ?? 1370, k, 0, () => rows.forEach((r, ri) => {
     let px = -(r.reduce((a, b) => a + b[1] + sp, -sp)) / 2; const y = ri * 98;
     for (const [w, cw] of r) {
       const on = t >= w.s && t < w.e;
-      if (THEME.outline) { ctx.save(); ctx.font = font(size, 900); ctx.lineJoin = 'round'; ctx.lineWidth = 16; ctx.strokeStyle = THEME.bg; ctx.textBaseline = 'middle'; ctx.strokeText(w.w, px, y); ctx.restore(); }
+      if (THEME.outline) { ctx.save(); ctx.font = font(size, 900); ctx.lineJoin = 'round'; ctx.lineWidth = 16; ctx.strokeStyle = night ? '#1E1512' : THEME.bg; ctx.textBaseline = 'middle'; ctx.strokeText(w.w, px, y); ctx.restore(); }
       else if (on) box(px - 13, y - 50, cw + 26, 98, 16, THEME.accent);
-      text(w.w, px, y, size, on ? (THEME.outline ? THEME.accent : THEME.bg) : THEME.ink, { weight: 900, align: 'left' });
+      text(w.w, px, y, size, on ? (night ? '#FFB53D' : THEME.outline ? THEME.accent : THEME.bg) : night ? '#FFFFFF' : THEME.ink, { weight: 900, align: 'left' });
       px += cw + sp;
     }
   }));
