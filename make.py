@@ -208,7 +208,7 @@ def main(name, stills=False, voice_only=False):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(fps),
                     "-i", build / "frames/%05d.jpg", "-i", build / "audio.wav",
                     "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000",
-                    "-c:v", "libx264", "-crf", "17", "-preset", "fast", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
+                    "-c:v", "libx264", "-crf", "20", "-preset", "fast", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
                     "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
                     "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], check=True)
     print("wrote", out)

@@ -79,7 +79,7 @@ window.SCENES = {
   open(t, dur, L) { const a = said(L, 'why'), b = said(L, 'started'), d = ease(prog(t, .5, .9)), back = prog(t, b - .15, .9), red = said(L, 'red'); THEME.capY = lerp(895, 930, d);
     const z = lerp(1, 1.16, ease(prog(t, .4, 2.6)) * (1 - ease(back))); zoom(540, 520, z, () => { if (back < .5) scene(t, MODERN); else scene(t); });
     if (t > red - .15 && t < b - .2) { const q = pop(prog(t, red - .15, .35)); at(540, 560, q, 0, () => text(t < a ? 'RED' : 'WHY?', 0, 10, 220, C.pale, { weight: 900 })); }
-    if (back > 0 && back < 1) { const f = Math.sin(Math.PI * back); ctx.fillStyle = `rgba(244,235,218,${f})`; ctx.fillRect(0, 0, W, 1020); } if (back > 0) tag(String(Math.round(lerp(2027, 1750, ease(back)))), 540, 215, C.ink, prog(t, b - .15, .2), 110);
+    if (back > 0 && back < 1) { const f = Math.sin(Math.PI * back); ctx.fillStyle = `rgba(244,235,218,${f})`; ctx.fillRect(0, 0, W, H); } if (back > 0) tag(String(Math.round(lerp(2027, 1750, ease(back)))), 540, 215, C.ink, prog(t, b - .15, .2), 110);
     crew(t, d); },
   hook(t, dur, L) { const a = said(L, 'swiss'), b = said(L, 'shipworm'), h = ease(prog(t, 1.2, a + .2 - 1.2));
     const z = lerp(1.0, 1.28, ease(prog(t, .8, a))) ; zoom(540, lerp(520, 560, ease(prog(t, .8, a))), z, () => scene(t, { holes: h }));
