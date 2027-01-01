@@ -11,11 +11,11 @@ const PLACES = {}, plates = {}, TAN = .25; // TAN: half the picture's width as a
 const flatEye = eye, deepEye = new THREE.PerspectiveCamera(); deepEye.matrixAutoUpdate = true;
 const world2d = world; // studio.js
 world = function (name, build, o = {}) {
-  if (worlds[name]) return worlds[name]; const P = PLACES[o.env]; if (!P) return world2d(name, build, o);
+  if (worlds[name]) return worlds[name]; const P = PLACES[o.env]; if (!P) { const q = world2d(name, build, { ...o, floor: o.floor ?? o.level ?? 0 }); q.bare = !!o.env; return q; }
   const level = o.level ?? 0, w = world2d(name, build, { ...o, floor: P.water ? null : level + .01, shade: o.shade ?? .3 }); w.place = P; w.level = level; w.kind = o.env;
   const s = new THREE.Scene(), e = P.build(w, o); e.root.position.y = level; s.add(e.root); s.environment = env(); s.environmentIntensity = P.env ?? .5; if (P.fog) s.fog = new THREE.Fog(P.fog[0], P.fog[1] * (o.zoom ?? 1), P.fog[2] * (o.zoom ?? 1));
   const L = P.light || {}; s.add(new THREE.HemisphereLight(L.sky || '#FFFFFF', L.ground || '#E8C9A0', L.fill ?? .9)); const k = new THREE.DirectionalLight(L.sun || '#FFF1DE', L.power ?? 1.8); k.position.set(-14, 26, 17); s.add(k); w.far = s; w.env = e;
-  w.scene.traverse(q => { if (q.userData.slab) q.visible = false; }); return w; };
+  w.scene.traverse(q => { if (q.userData.slab) q.scale.setScalar(1e-5); }); return w; };
 const CUT = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
 function aim({ az = 35, el = 26, wide = 14, look = [0, 0, 0], cx = 540, cy = 830 }) { // same words as the flat camera, real perspective
   const a = az * Math.PI / 180, e = el * Math.PI / 180, t = new THREE.Vector3(...look), D = wide / 2 / TAN, n = Math.max(.1, D * .05), f = 4000, k = 2 * TAN * n / W;
@@ -23,7 +23,7 @@ function aim({ az = 35, el = 26, wide = 14, look = [0, 0, 0], cx = 540, cy = 830
   eye.projectionMatrix.makePerspective(-cx * k, (W - cx) * k, cy * k, -(H - cy) * k, n, f); eye.projectionMatrixInverse.copy(eye.projectionMatrix).invert(); return { az, el, wide, look, cx, cy, horizon: cy - Math.tan(e) / (2 * TAN) * W }; }
 const shot2d = shot, soft = document.createElement('canvas'); let kept = '';
 shot = function (w, c = {}) {
-  if (!w.place) { eye = flatEye; return shot2d(w, c); }
+  if (!w.place) { if (w.bare) paper(); eye = flatEye; return shot2d(w, c); }
   const P = w.place, cam = aim(c), T = w.time ?? window.NOW ?? 0;
   // 1 sky: twice as wide as the picture, slides when the camera turns
   const sky = plates[w.kind] ||= (() => { const q = document.createElement('canvas'); q.width = 2160; q.height = 1920; P.sky(q.getContext('2d'), 2160, 1920); return q; })();

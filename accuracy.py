@@ -37,7 +37,7 @@ def check(name):
         if not f.get("source") or not all(x.startswith("http") for x in f["source"]): bad.append(f"fact for line {f['line'] + 1} has no source")
     for i, l in enumerate(script["lines"]):
         if re.search(CLAIM, l["text"], re.I) and i not in by: bad.append(f"line {i + 1} makes a claim with no source: \"{l['text'][:70]}\"")
-    texts = {a for a in re.findall(r"'([^'\n]*)'", re.sub(r"//.*", "", scene)) if not re.match(r"#|rgba?\(", a)}  # every piece of text in the scene
+    texts = {a for a in re.findall(r"'([^'\n]*)'", re.sub(MAKES, "", re.sub(r"//.*", "", scene))) if not re.match(r"#|rgba?\(", a)}  # every piece of text in the scene
     names = " ".join(mine.values()).upper()
     for t in sorted(texts):
         if t.upper() in names or re.match(r"M-?\d+ -?\d+ L", t): continue  # an exact model name, or a drawn outline
