@@ -3,12 +3,12 @@
  "voice": "-",
  "fps": 30,
  "puppets": "friends",
- "max_pause": 0.22,
+ "max_pause": 1.2,
  "voices": {
-  "leo": "A friendly young man in his twenties with a warm, bright, casual voice, cheerful and curious. Sounds like a real person chatting with friends, relaxed and natural, not like an announcer. Clear, brisk pace.",
-  "mina": "A young woman in her twenties with a light, playful, confident voice, a little cheeky. Sounds like a real person chatting with friends, relaxed and natural, not like an announcer. Clear, brisk pace.",
-  "anya": "A woman in her late twenties with a warm, calm, clear voice, like a kind teacher who enjoys explaining. Sounds like a real person chatting with friends, relaxed and natural, not like an announcer. Clear, brisk pace.",
-  "sam": "A young man in his twenties with a relaxed, slightly deep, easygoing voice, genuinely surprised and amused. Sounds like a real person chatting with friends, relaxed and natural, not like an announcer. Clear, brisk pace."
+  "leo": "A friendly young man in his twenties with a warm, bright, casual voice, cheerful and curious. Sounds like a real person chatting with friends, relaxed and natural, not like an announcer. Relaxed, unhurried pace, easy to follow.",
+  "mina": "A young woman in her twenties with a light, playful, confident voice, a little cheeky. Sounds like a real person chatting with friends, relaxed and natural, not like an announcer. Relaxed, unhurried pace, easy to follow.",
+  "anya": "A woman in her late twenties with a warm, calm, clear voice, like a kind teacher who enjoys explaining. Sounds like a real person chatting with friends, relaxed and natural, not like an announcer. Relaxed, unhurried pace, easy to follow.",
+  "sam": "A young man in his twenties with a relaxed, slightly deep, easygoing voice, genuinely surprised and amused. Sounds like a real person chatting with friends, relaxed and natural, not like an announcer. Relaxed, unhurried pace, easy to follow."
  },
  "lines": [
   {
@@ -20,7 +20,8 @@
      0,
      "whoosh"
     ]
-   ]
+   ],
+   "gap": 0.75
   },
   {
    "scene": "guess",
@@ -31,7 +32,8 @@
      "satellite",
      "ping"
     ]
-   ]
+   ],
+   "gap": 0.4
   },
   {
    "scene": "nope",
@@ -42,7 +44,8 @@
      "no",
      "thud"
     ]
-   ]
+   ],
+   "gap": 0.45
   },
   {
    "scene": "you",
@@ -53,7 +56,8 @@
      0,
      "whoosh"
     ]
-   ]
+   ],
+   "gap": 0.95
   },
   {
    "scene": "shout",
@@ -68,7 +72,8 @@
      "time",
      "ping"
     ]
-   ]
+   ],
+   "gap": 0.45
   },
   {
    "scene": "delay",
@@ -79,22 +84,28 @@
      "late",
      "ping"
     ]
-   ]
+   ],
+   "gap": 0.45
   },
   {
    "scene": "distance",
    "who": "leo",
-   "text": "And that delay tells you how far away it is.",
+   "text": "And that delay tells you how far away it is, because the signal travels at the speed of light.",
    "sfx": [
     [
      "delay",
      "tick"
     ],
     [
-     "far",
+     "speed",
+     "tick"
+    ],
+    [
+     "light",
      "ping2"
     ]
-   ]
+   ],
+   "gap": 0.55
   },
   {
    "scene": "one",
@@ -109,7 +120,8 @@
      "circle",
      "ping"
     ]
-   ]
+   ],
+   "gap": 0.45
   },
   {
    "scene": "two",
@@ -124,7 +136,8 @@
      "two",
      "ping2"
     ]
-   ]
+   ],
+   "gap": 0.5
   },
   {
    "scene": "three",
@@ -139,7 +152,8 @@
      "one",
      "ping3"
     ]
-   ]
+   ],
+   "gap": 0.5
   },
   {
    "scene": "almost",
@@ -150,7 +164,8 @@
      0,
      "thud"
     ]
-   ]
+   ],
+   "gap": 0.35
   },
   {
    "scene": "catch",
@@ -165,7 +180,8 @@
      "three",
      "thud"
     ]
-   ]
+   ],
+   "gap": 0.55
   },
   {
    "scene": "four",
@@ -180,7 +196,24 @@
      "clock",
      "ping3"
     ]
-   ]
+   ],
+   "gap": 0.4
+  },
+  {
+   "scene": "payoff",
+   "who": "anya",
+   "text": "Exactly. So the satellites aren't tracking you. Your phone just listens, and works it out by itself.",
+   "sfx": [
+    [
+     "listens",
+     "ping"
+    ],
+    [
+     "itself",
+     "ping3"
+    ]
+   ],
+   "gap": 0.5
   },
   {
    "scene": "end",
@@ -195,7 +228,8 @@
      "phone",
      "ping2"
     ]
-   ]
+   ],
+   "gap": 0.9
   }
  ]
 }

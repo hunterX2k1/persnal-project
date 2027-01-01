@@ -20,11 +20,21 @@ def record(text, design):
     wav, sr = m.generate_voice_design(text=text, instruct=design, language=script.get("language", "English"), max_new_tokens=1100)
     return np.asarray(wav[0], dtype=np.float32), sr
 
+def trim_pauses(x, sr, most=.3):  # no long silences inside a line; pauses belong between lines ("gap")
+    h = sr // 100; n = len(x) // h; loud = np.sqrt((x[:n * h].reshape(n, h) ** 2).mean(1)) > .02 * np.abs(x).max(); out, run = [], 0
+    for i in range(n):
+        run = 0 if loud[i] else run + 1
+        if not loud[i] and run > most * 100: continue
+        out.append(x[i * h:(i + 1) * h])
+    return np.concatenate(out + [x[n * h:]])
+
 if "voices" in script:  # each speaker records all their lines in one take, then the takes are cut together
     asr = WhisperModel("small.en", compute_type="int8"); plain = lambda s: re.sub(r"[^\w]", "", s.lower()); parts = [None] * len(lines)
     for who, design in script["voices"].items():
         mine = [i for i, l in enumerate(script["lines"]) if l["who"] == who]
-        take, sr = record(" ".join(lines[i] for i in mine), design); sf.write(vdir / f"take-{who}.wav", take, sr)
+        text = " ".join(lines[i] for i in mine); wf, tf = vdir / f"take-{who}.wav", vdir / f"take-{who}.txt"  # unchanged takes are reused
+        if wf.exists() and tf.exists() and tf.read_text() == design + "\n" + text: take, sr = sf.read(wf, dtype="float32")
+        else: take, sr = record(text, design); sf.write(wf, take, sr); tf.write_text(design + "\n" + text)
         heard = [w for s in asr.transcribe(np.interp(np.arange(0, len(take) / sr, 1 / 16000), np.arange(len(take)) / sr, take).astype(np.float32), word_timestamps=True)[0] for w in s.words]
         want = [(i, plain(w)) for i in mine for w in lines[i].split()]; hit = {}
         for a, b, n in difflib.SequenceMatcher(None, [w for _, w in want], [plain(h.word) for h in heard], autojunk=False).get_matching_blocks():
@@ -34,10 +44,10 @@ if "voices" in script:  # each speaker records all their lines in one take, then
             lo, hi = int(hit[a][-1].end * sr - .08 * sr), int(hit[b][0].start * sr + .08 * sr); lo, hi = min(lo, hi - sr // 20), max(hi, lo + sr // 20)
             e = np.convolve(take[lo:hi] ** 2, np.ones(sr // 50), "same"); cuts.append(lo + int(e.argmin()))
         for i, a, b in zip(mine, cuts, cuts[1:] + [len(take)]):
-            x = take[a:b].copy(); on = np.flatnonzero(np.abs(x) > .02 * np.abs(take).max()); x = x[max(0, on[0] - sr // 25):on[-1] + sr // 8]
+            x = take[a:b].copy(); on = np.flatnonzero(np.abs(x) > .02 * np.abs(take).max()); x = trim_pauses(x[max(0, on[0] - sr // 25):on[-1] + sr // 8], sr)
             f = sr // 100; x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f); parts[i] = x / np.sqrt((x ** 2).mean()) * .08
         print("recorded", who, f"{len(take) / sr:.1f}s", flush=True)
-    audio = np.concatenate([np.concatenate([p, np.zeros(int(.1 * sr), np.float32)]) for p in parts]).astype(np.float32); audio /= max(1, np.abs(audio).max() / .95)
+    audio = np.concatenate([np.concatenate([p, np.zeros(int(l.get("gap", .1) * sr), np.float32)]) for p, l in zip(parts, script["lines"])]).astype(np.float32); audio /= max(1, np.abs(audio).max() / .95)
 else:
     audio, sr = record(" ".join(lines), script["voice_design"])
 sf.write(vdir / "voice.wav", audio, sr)
