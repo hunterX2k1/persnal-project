@@ -16,6 +16,10 @@ def loud(x):  # level of the spoken parts only
 P, _ = traits(ref); LV = loud(ref)
 from faster_whisper import WhisperModel
 ears = WhisperModel("small.en", cpu_threads=2, compute_type="int8"); NUM = r"^(\d.*|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|sixteen|eighteen|twenty.*|thirty|forty.*|fifty|seventy|eighty|ninety|hundred|thousand|lm|mt|mtu)$"
+SAY = {'Sachsen': 'Zaksen'}  # names the voice gets wrong, spelled the way they sound. Captions keep the real spelling
+def say(t):
+    for a, b in SAY.items(): t = t.replace(a, b)
+    return t
 def words(t): return [w for w in re.sub(r"[^a-z0-9' ]", " ", t.lower().replace("-", " ")).split() if not re.match(NUM, w)]
 def garbled(x, t):  # listen back: 0 is perfect. Words that are missing, wrong or unclear count against the take
     y = librosa.resample(x, orig_sr=sr, target_sr=16000); W = [w for s in ears.transcribe(y, word_timestamps=True)[0] for w in s.words]; heard = " ".join(w.word for w in W)
@@ -30,12 +34,12 @@ def breaths(lines):  # lines that belong together are spoken in one go, so the v
 for v in sys.argv[1:]:
     vdir = ROOT / "videos" / v; lines = breaths([l["text"].replace("*", "") for l in json.loads((vdir / "script.json").read_text())["lines"]]); out = []; keep = ROOT / "build/lines"; keep.mkdir(parents=True, exist_ok=True)
     for i, t in enumerate(lines):
-        gap = np.zeros(int(sr * (.26 + .22 * ((i * 7 + len(t)) % 10) / 10)), np.float32); saved = keep / (hashlib.md5(t.encode()).hexdigest() + ".npy")  # pauses differ; finished takes are kept, so a stop costs nothing
+        gap = np.zeros(int(sr * (.26 + .22 * ((i * 7 + len(t)) % 10) / 10)), np.float32); saved = keep / (hashlib.md5(say(t).encode()).hexdigest() + ".npy")  # pauses differ; finished takes are kept, so a stop costs nothing
         if saved.exists(): out += [np.load(saved), gap]; continue
         best = None
         for seed in range(31, 36):
-            torch.manual_seed(seed); w, _ = m.generate_voice_clone(text=t, language="English", voice_clone_prompt=who, max_new_tokens=int(60 + len(t) * 1.6)); x = np.asarray(w[0], dtype=np.float32)
-            on = np.flatnonzero(np.abs(x) > .02 * np.abs(x).max()); x = x[max(0, on[0] - sr // 50):on[-1] + sr // 12]; p, mel = traits(x); pace = len(t) / (len(x) / sr); g, heard = garbled(x, t)
+            torch.manual_seed(seed); w, _ = m.generate_voice_clone(text=say(t), language="English", voice_clone_prompt=who, max_new_tokens=int(60 + len(t) * 1.6)); x = np.asarray(w[0], dtype=np.float32)
+            on = np.flatnonzero(np.abs(x) > .02 * np.abs(x).max()); x = x[max(0, on[0] - sr // 50):on[-1] + sr // 12]; p, mel = traits(x); pace = len(t) / (len(x) / sr); g, heard = garbled(x, say(t))
             bad = g + abs(12 * np.log2(p / P)) / 1.3 + max(0, 6.5 - mel) / 1.5 + max(0, mel - 12) / 3 + max(0, abs(pace - 16.8) - 2.2) / 1.5  # flat reading counts against it
             print(f"   {v} {i} seed {seed} score {bad:.2f} garble {g:.1f} pitch {p:.0f} melody {mel:.1f} pace {pace:.1f} | {heard}", flush=True)
             if best is None or bad < best[0]: best = (bad, x)
