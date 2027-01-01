@@ -366,5 +366,141 @@
    "open flight deck aft"
   ],
   "checked": "2027-01-01"
+ },
+ "ins-vikrant": {
+  "name": "INS Vikrant",
+  "draw": "vikrant()",
+  "label": "INS VIKRANT",
+  "photo": "https://commons.wikimedia.org/wiki/File:IAC1_Vikrant_at_Cochin.jpg",
+  "source": "https://en.wikipedia.org/wiki/INS_Vikrant_(2013)",
+  "specs": {
+   "length": "262.5 m",
+   "beam": "62 m",
+   "engines": "four GE LM2500, COGAG"
+  },
+  "looks": [
+   "ski-jump bow curving up, flared and undercut",
+   "island on the right side, stepped, with two rows of bridge windows",
+   "white pyramid with flat radar panels on the island",
+   "two mast groups, green radar box on the rear one",
+   "two square funnels behind the bridge",
+   "angled landing strip in white, yellow take-off lines up the ramp",
+   "row of boat bays and life rafts along the side",
+   "open square windows in the stern",
+   "twin-tail jets parked beside the island"
+  ],
+  "checked": "2027-01-01"
+ },
+ "sachsen": {
+  "name": "Sachsen-class frigate (F124)",
+  "draw": "warship('sachsen')",
+  "label": "SACHSEN",
+  "photo": "https://commons.wikimedia.org/wiki/File:F221_FGS_Hessen_(8640310899).jpg",
+  "source": "https://www.naval-technology.com/projects/f124/",
+  "specs": {
+   "engines": "one GE LM2500 (23,500 kW) and two mtu diesels (7,400 kW each), CODAG"
+  },
+  "looks": [
+   "light grey, house as wide as the hull",
+   "tall sloped tower with an angled head",
+   "round flat radar faces on the head",
+   "thin black mast behind the tower",
+   "black funnel block",
+   "very wide black radar on the aft tower",
+   "orange boat in a dark side opening",
+   "round gun house, box launcher, launch cells on the foredeck",
+   "F219 on the side"
+  ],
+  "checked": "2027-01-01"
+ },
+ "rr-wr21": {
+  "name": "Rolls-Royce WR-21",
+  "draw": "wr21()",
+  "label": "ROLLS-ROYCE WR-21",
+  "photo": "https://www.navylookout.com/app/uploads/2020/12/Type-45-destroyer-propulsion-arrangement.jpg",
+  "source": "https://en.wikipedia.org/wiki/Rolls-Royce_WR-21",
+  "specs": {
+   "rated power": "25.2 MW",
+   "module weight": "45,974 kg wet",
+   "cycle": "intercooled and recuperated"
+  },
+  "looks": [
+   "grey box module on a black-footed base",
+   "low half with the air intake, tall half with the exhaust",
+   "black rubber collars round both openings, grid inside",
+   "rounded doors with small dark windows",
+   "pale alternator block with bevelled roof on the output side",
+   "inside: cooler ring between the two compressors",
+   "inside: heat block (recuperator) up in the exhaust",
+   "inside: burners standing round the engine"
+  ],
+  "note": "outside from the arrangement drawing, inside from the cutaway drawings at nippon.zaidan.info (seikabutsu 2000/00429, page 088) and navylookout.com; no clear colour photo of the bare engine found",
+  "checked": "2027-01-01"
+ },
+ "mtu-genset-20v4000-m53b": {
+  "name": "mtu 20V 4000 M53B",
+  "draw": "genset4000()",
+  "label": "MTU 20V 4000 M53B",
+  "photo": "https://www.mtu-solutions.com/content/dam/mtu/service/images/Genset_20V4000M53B_Naval_M_50mm_CMYK.jpg/_jcr_content/renditions/original./Genset_20V4000M53B_Naval_M_50mm_CMYK.jpg",
+  "source": "https://mtu-solutions.com/na/en/applications/defense/marine-defense-solutions.html",
+  "specs": {
+   "cylinders": "20, V",
+   "use": "naval generator set"
+  },
+  "looks": [
+   "light grey open frame, seven bays and a middle rail",
+   "deep base beam with big lifting eyes on rubber feet",
+   "alternator drum at one end with two sloping hoods and a white box",
+   "ten white rocker covers marked mtu on each side",
+   "four ribbed exhaust stacks through the roof",
+   "bronze water pipes at the cooler end",
+   "air elbow on a stand in the last bay",
+   "small fan on the roof and a white cabinet on the end wall"
+  ],
+  "checked": "2027-01-01"
+ },
+ "ge-type45-motor": {
+  "name": "GE advanced induction motor",
+  "draw": "shipMotor()",
+  "label": "ELECTRIC MOTOR",
+  "photo": "https://www.navylookout.com/app/uploads/2020/12/Type-45-destroyer-propulsion-arrangement.jpg",
+  "source": "https://en.wikipedia.org/wiki/Type_45_destroyer",
+  "specs": {
+   "power": "20 MW each",
+   "number": "2 per ship"
+  },
+  "looks": [
+   "short fat drum lying down",
+   "white hoops round the drum",
+   "white bars along it, grey gaps between",
+   "flat white end plates",
+   "blue coupling on the shaft",
+   "blue bearing block",
+   "long grey shaft to the propeller"
+  ],
+  "note": "drawn from the arrangement drawing, not a photo",
+  "checked": "2027-01-01"
+ },
+ "visakhapatnam": {
+  "name": "INS Visakhapatnam",
+  "draw": "warship('visakh')",
+  "label": "INS VISAKHAPATNAM",
+  "photo": "https://commons.wikimedia.org/wiki/File:Visakhapatnam_(D66)_-_P15B_destroyer_of_Indian_Navy_during_sea_trials.jpg",
+  "source": "https://en.wikipedia.org/wiki/Visakhapatnam-class_destroyer",
+  "specs": {
+   "length": "163 m",
+   "side number": "D66"
+  },
+  "looks": [
+   "grey faceted tower with round radar faces on its slanted head",
+   "big dark oval radar on the second mast",
+   "two drum rocket launchers in front of the bridge",
+   "missile hatches and an angular gun on the foredeck",
+   "row of bridge windows",
+   "two funnel blocks with dark tops",
+   "white domes on the hangar roof",
+   "D66 in white on the bow"
+  ],
+  "checked": "2027-01-01"
  }
 }

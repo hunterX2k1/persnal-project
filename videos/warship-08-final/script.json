@@ -6,7 +6,8 @@
  "include": [
   "../warship-map/models.js",
   "../warship-map/real.js",
-  "../warship-map/vehicles.js"
+  "../warship-map/vehicles.js",
+  "../warship-map/machines78.js"
  ],
  "lines": [
   {
@@ -29,7 +30,7 @@
   },
   {
    "scene": "weight",
-   "text": "Round one is weight. The diesel is fifty tons for ten megawatts. The jet is eighteen, for twenty-five. Jet wins.",
+   "text": "Round one is weight. The diesel is fifty tons for ten megawatts. The jet is eighteen, and it makes twenty-five megawatts. Jet wins.",
    "sfx": [
     [
      "one",
@@ -43,7 +44,7 @@
   },
   {
    "scene": "fuel",
-   "text": "Round two is fuel. At low power, a jet can burn two or three times as much for the same work. Diesel wins.",
+   "text": "Round two is fuel. At low power, a jet can burn two or three times as much for the same work as it does flat out. Diesel wins.",
    "sfx": [
     [
      "two",
@@ -57,7 +58,7 @@
   },
   {
    "scene": "daily",
-   "text": "Round three is daily life. By one estimate, ships spend more than ninety percent of their time well below full power. Diesel wins again.",
+   "text": "Round three is daily life. One study found America's destroyers spend almost half their time at eight knots or less. That's about as fast as you'd ride a bicycle. Diesel wins again.",
    "sfx": [
     [
      "three",
@@ -124,5 +125,104 @@
  ],
  "voice": "-",
  "voice_take": "take.flac",
- "three": true
+ "three": true,
+ "machines": [
+  "mtu-20v8000-m91l",
+  "ge-lm2500",
+  "arleigh-burke",
+  "shivalik"
+ ],
+ "simplified": {
+  "prop5(3)": "generic five-blade propeller, said on screen; real naval shapes come in the propeller episode"
+ },
+ "facts": [
+  {
+   "line": 0,
+   "shown": [
+    "mtu 20V 8000 M91L",
+    "GE LM2500"
+   ],
+   "why": "the two engines compared",
+   "source": [
+    "https://dennis-eagle.com.au/wp-content/uploads/2021/04/3051761_MTU_Flyer_8000_1504853094.pdf",
+    "https://www.geaerospace.com/sites/default/files/datasheet-lm2500.pdf"
+   ]
+  },
+  {
+   "line": 1,
+   "shown": [
+    "ROUND 1",
+    "50 t",
+    "10 MW",
+    "18 t",
+    "25 MW"
+   ],
+   "why": "49,600 kg and 10,000 kW against an 18.4 t complete unit and 25.06 MW; bare engine against packaged unit",
+   "source": [
+    "https://dennis-eagle.com.au/wp-content/uploads/2021/04/3051761_MTU_Flyer_8000_1504853094.pdf",
+    "https://www.geaerospace.com/sites/default/files/datasheet-lm2500.pdf"
+   ]
+  },
+  {
+   "line": 2,
+   "shown": [
+    "ROUND 2",
+    "2 TO 3x FUEL"
+   ],
+   "why": "jet at 33% power or less burns two to three times the fuel per unit of work that it burns at full power (compared with itself, not with the diesel)",
+   "source": [
+    "https://navyhistory.org/2016/12/commercial-use-of-marine-gas-turbines/"
+   ]
+  },
+  {
+   "line": 3,
+   "shown": [
+    "ROUND 3",
+    "46%",
+    "8 KNOTS"
+   ],
+   "why": "MIT study of DDG 51 operations: 46% of the time at 8 knots and below. 8 knots is 15 km/h",
+   "source": [
+    "https://dspace.mit.edu/handle/1721.1/81582"
+   ]
+  },
+  {
+   "line": 4,
+   "shown": [
+    "ROUND 4",
+    "25 MW FROM 18 t"
+   ],
+   "why": "25.06 MW from an 18.4 t unit",
+   "source": [
+    "https://www.geaerospace.com/sites/default/files/datasheet-lm2500.pdf"
+   ]
+  },
+  {
+   "line": 5,
+   "shown": [
+    "2 : 2"
+   ],
+   "why": "two rounds each; CODOG and CODAG ships carry both",
+   "source": [
+    "https://www.geaerospace.com/news/press-releases/marine-industrial-engines/indian-navy-commissions-ins-shivalik-stealth-frigate",
+    "https://www.naval-technology.com/projects/f124/"
+   ]
+  },
+  {
+   "line": 6,
+   "shown": [],
+   "why": "both engines drive propellers; propeller noise carries under water",
+   "source": [
+    "https://www.naval-technology.com/projects/f124/"
+   ]
+  },
+  {
+   "line": 7,
+   "shown": [],
+   "why": "question to viewers",
+   "source": [
+    "https://dennis-eagle.com.au/wp-content/uploads/2021/04/3051761_MTU_Flyer_8000_1504853094.pdf"
+   ]
+  }
+ ]
 }

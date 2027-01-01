@@ -6,12 +6,13 @@
  "include": [
   "../warship-map/models.js",
   "../warship-map/real.js",
-  "../warship-map/vehicles.js"
+  "../warship-map/vehicles.js",
+  "../warship-map/machines78.js"
  ],
  "lines": [
   {
    "scene": "hook",
-   "text": "Some warships put a diesel and a jet engine on the same propeller.",
+   "text": "Some warships put a diesel and a jet engine on the same propeller. Why both?",
    "sfx": [
     [
      "diesel",
@@ -29,7 +30,7 @@
   },
   {
    "scene": "why",
-   "text": "Each one is bad at what the other does well. Diesels save fuel, but they're heavy. Jets are light and strong, but they drink.",
+   "text": "Because each one is bad at what the other does well. Diesels save fuel, but they're heavy. Jets are light and strong, but they drink.",
    "sfx": [
     [
      "save",
@@ -86,8 +87,8 @@
    ]
   },
   {
-   "scene": "gearbox",
-   "text": "The hard part is the gearbox. It has to join a slow engine and a very fast one, without tearing itself apart.",
+   "scene": "gears",
+   "text": "The hard part is the gearbox. It has to join a slow engine to a very fast one, without tearing itself apart.",
    "sfx": [
     [
      "gearbox",
@@ -122,5 +123,127 @@
  ],
  "voice": "-",
  "voice_take": "take.flac",
- "three": true
+ "three": true,
+ "machines": [
+  "ge-lm2500",
+  "mtu-20v8000-m91l",
+  "shivalik",
+  "sachsen",
+  "ins-vikrant"
+ ],
+ "simplified": {
+  "gearwheel(R, 45, 1.3, C.amber)": "gears simplified to show the idea, said on screen; not a real ship gearbox",
+  "gearwheel(r, 15, 1.3, C.coral)": "gears simplified to show the idea, said on screen; not a real ship gearbox"
+ },
+ "facts": [
+  {
+   "line": 0,
+   "shown": [],
+   "why": "CODOG and CODAG ships; the yellow diesel in the demonstrator is a symbol, not a model",
+   "source": [
+    "https://www.geaerospace.com/news/press-releases/marine-industrial-engines/indian-navy-commissions-ins-shivalik-stealth-frigate",
+    "https://www.naval-technology.com/projects/f124/"
+   ]
+  },
+  {
+   "line": 1,
+   "shown": [
+    "HEAVY: 50 t",
+    "LIGHT: 18 t",
+    "mtu 20V 8000 M91L",
+    "GE LM2500"
+   ],
+   "why": "49,600 kg against an 18.4 t complete unit; gas turbine fuel use two to three times as high at 33% power or less",
+   "source": [
+    "https://dennis-eagle.com.au/wp-content/uploads/2021/04/3051761_MTU_Flyer_8000_1504853094.pdf",
+    "https://www.geaerospace.com/sites/default/files/datasheet-lm2500.pdf",
+    "https://navyhistory.org/2016/12/commercial-use-of-marine-gas-turbines/"
+   ]
+  },
+  {
+   "line": 2,
+   "shown": [
+    "ON DIESEL, UP TO 41 KM/H",
+    "ON JETS, UP TO 59 KM/H"
+   ],
+   "why": "Shivalik: 22 knots on diesels, 32 knots on gas turbines",
+   "source": [
+    "https://en.wikipedia.org/wiki/Shivalik-class_frigate"
+   ]
+  },
+  {
+   "line": 3,
+   "shown": [
+    "2",
+    "GE LM2500 JETS",
+    "PIELSTICK PA6 DIESELS"
+   ],
+   "why": "CODOG, two LM2500 and two Pielstick 16PA6 STC",
+   "source": [
+    "https://www.geaerospace.com/news/press-releases/marine-industrial-engines/indian-navy-commissions-ins-shivalik-stealth-frigate",
+    "https://en.wikipedia.org/wiki/Shivalik-class_frigate"
+   ]
+  },
+  {
+   "line": 4,
+   "shown": [
+    "1",
+    "2",
+    "GE LM2500 JET"
+   ],
+   "why": "CODAG, one LM2500 and two mtu 20V 1163",
+   "source": [
+    "https://www.naval-technology.com/projects/f124/"
+   ]
+  },
+  {
+   "line": 5,
+   "shown": [
+    "4 JET ENGINES",
+    "262 m",
+    "88 MW",
+    "GE LM2500",
+    "JET 1",
+    "JET 2"
+   ],
+   "why": "four LM2500, 88 MW, COGAG gearboxes, 262.5 m",
+   "source": [
+    "https://www.geaerospace.com/news/press-releases/marine-industrial-engines/ge-provide-digital-solutions-lm2500-gas-turbines-indian",
+    "https://en.wikipedia.org/wiki/INS_Vikrant_(2013)"
+   ]
+  },
+  {
+   "line": 6,
+   "shown": [
+    "1,150",
+    "3,600",
+    "mtu 20V 8000, TURNS A MINUTE",
+    "GE LM2500, TURNS A MINUTE"
+   ],
+   "why": "1,150 rpm against 3,600 rpm",
+   "source": [
+    "https://dennis-eagle.com.au/wp-content/uploads/2021/04/3051761_MTU_Flyer_8000_1504853094.pdf",
+    "https://www.geaerospace.com/sites/default/files/datasheet-lm2500.pdf"
+   ]
+  },
+  {
+   "line": 7,
+   "shown": [
+    "4 ROUNDS"
+   ],
+   "why": "number of rounds in the next episode",
+   "source": [
+    "https://navyhistory.org/2016/12/commercial-use-of-marine-gas-turbines/"
+   ]
+  },
+  {
+   "line": 8,
+   "shown": [],
+   "why": "these navies fit both",
+   "source": [
+    "https://www.geaerospace.com/news/press-releases/marine-industrial-engines/indian-navy-commissions-ins-shivalik-stealth-frigate",
+    "https://www.naval-technology.com/projects/f124/"
+   ]
+  }
+ ]
 }
