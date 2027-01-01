@@ -1,20 +1,16 @@
 {
  "title": "The warship that lost its power",
- "voice": "-",
  "fps": 30,
  "max_pause": 0.5,
  "mood": "trailer",
  "include": [
-  "../warship-map/ship.js",
-  "../warship-map/kit.js",
-  "../warship-map/parts.js"
+  "../warship-map/models.js",
+  "../warship-map/real.js"
  ],
- "voice_design": "A young British man in his twenties narrating a documentary film about engineering. A light, modern, neutral southern English accent, soft and easy to understand, never posh or exaggerated. Low, calm, confident and intriguing voice, close to the microphone. Natural and human, like telling a friend something fascinating, relaxed pace with varied intonation. Not shouting, not an announcer.",
- "voice_seed": 31,
  "lines": [
   {
    "scene": "hook",
-   "text": "Britain built a destroyer for about a billion pounds. Then, in warm water, the lights went out.",
+   "text": "Britain built a new destroyer, the Type forty-five. Then, in warm water, the lights went out.",
    "sfx": [
     [
      "out",
@@ -42,7 +38,7 @@
   },
   {
    "scene": "cooler",
-   "text": "The jet engines themselves were fine. The trouble was the cooler attached to them. In hot seas, it couldn't keep up.",
+   "text": "The trouble started with a cooler attached to the jet engines. In hot seas, it couldn't keep up.",
    "sfx": [
     [
      "cooler",
@@ -90,7 +86,7 @@
   },
   {
    "scene": "now",
-   "text": "Now the diesels can carry the ship by themselves, and the jets join in when it needs to go fast.",
+   "text": "All six ships are getting the same fix, one after another.",
    "sfx": [
     [
      "jets",
@@ -118,5 +114,7 @@
     ]
    ]
   }
- ]
+ ],
+ "voice": "-",
+ "voice_take": "take.flac"
 }

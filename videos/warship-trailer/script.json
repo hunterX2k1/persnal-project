@@ -165,10 +165,116 @@
   }
  ],
  "include": [
-  "../warship-map/ship.js",
-  "../warship-map/kit.js"
+  "../warship-map/models.js",
+  "../warship-map/real.js"
  ],
  "tail": 1.8,
- "voice_design": "A young British man in his twenties narrating a documentary film about engineering. A light, modern, neutral southern English accent, soft and easy to understand, never posh or exaggerated. Low, calm, confident and intriguing voice, close to the microphone. Natural and human, like telling a friend something fascinating, relaxed pace with varied intonation. Not shouting, not an announcer.",
- "voice_seed": 31
+ "three": true,
+ "machines": [
+  "arleigh-burke",
+  "ge-lm2500"
+ ],
+ "simplified": {
+  "plainSub()": "a plain submarine, no real class",
+  "dart(C.coral)": "a plain missile, no real type",
+  "dart('#FFFFFF')": "a plain missile, no real type"
+ },
+ "facts": [
+  {
+   "line": 0,
+   "shown": [
+    "9,000 TONS"
+   ],
+   "why": "8,230 to 9,700 long tons",
+   "source": [
+    "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169871/destroyers-ddg-51/"
+   ]
+  },
+  {
+   "line": 1,
+   "shown": [
+    " KM/H",
+    "30+ KNOTS",
+    "2"
+   ],
+   "why": "over 30 knots = over 55.6 km/h; two propeller shafts",
+   "source": [
+    "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169871/destroyers-ddg-51/",
+    "https://www.geaerospace.com/news/press-releases/marine-industrial-engines/ge-delivers-lm2500-gas-turbines-us-navys-ddg-80-arleigh"
+   ]
+  },
+  {
+   "line": 2,
+   "shown": [
+    "4 JET ENGINES"
+   ],
+   "why": "four GE LM2500",
+   "source": [
+    "https://www.geaerospace.com/news/press-releases/marine-industrial-engines/ge-delivers-lm2500-gas-turbines-us-navys-ddg-80-arleigh"
+   ]
+  },
+  {
+   "line": 3,
+   "why": "hull-mounted and towed sonar",
+   "source": [
+    "https://en.wikipedia.org/wiki/Arleigh_Burke-class_destroyer"
+   ]
+  },
+  {
+   "line": 4,
+   "why": "Standard missiles against missiles",
+   "source": [
+    "https://en.wikipedia.org/wiki/Arleigh_Burke-class_destroyer"
+   ]
+  },
+  {
+   "line": 5,
+   "why": "329 crew",
+   "source": [
+    "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169871/destroyers-ddg-51/"
+   ]
+  },
+  {
+   "line": 6,
+   "shown": [
+    "14 PARTS"
+   ],
+   "why": "our own series plan",
+   "source": [
+    "https://github.com/hunterX2k1/persnal-project"
+   ]
+  },
+  {
+   "line": 7,
+   "why": "radar watches all the time; the flat panels don't turn",
+   "source": [
+    "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169871/destroyers-ddg-51/"
+   ]
+  },
+  {
+   "line": 10,
+   "shown": [
+    "NEW SERIES, 14 PARTS",
+    "PART 1: THE ENGINES"
+   ],
+   "why": "our own series plan",
+   "source": [
+    "https://github.com/hunterX2k1/persnal-project"
+   ]
+  },
+  {
+   "line": 8,
+   "why": "decoys: chaff launchers and floating decoys lure missiles away",
+   "source": [
+    "https://en.wikipedia.org/wiki/Arleigh_Burke-class_destroyer"
+   ]
+  },
+  {
+   "line": 9,
+   "why": "USS Cole, same class, stayed afloat in 2000 with a 40 by 60 foot hole in its side",
+   "source": [
+    "https://en.wikipedia.org/wiki/USS_Cole_bombing"
+   ]
+  }
+ ]
 }

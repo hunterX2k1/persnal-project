@@ -100,5 +100,31 @@
    "name on the bow"
   ],
   "checked": "2027-01-01"
+ },
+ "arleigh-burke": {
+  "name": "Arleigh Burke-class destroyer (Flight IIA, USS Roosevelt DDG 80)",
+  "label": "ARLEIGH BURKE",
+  "draw": "warship('burke')",
+  "photo": "https://commons.wikimedia.org/wiki/File:US_Navy_080906-N-1082Z-067_The_guided-missile_destroyer_USS_Roosevelt_(DDG_80)_transits_the_Atlantic_Ocean.jpg",
+  "source": "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169871/destroyers-ddg-51/",
+  "specs": {
+   "engines": "4 x GE LM2500, two per propeller",
+   "displacement": "8,230 to 9,700 long tons",
+   "speed": "30+ knots",
+   "crew": "329",
+   "length": "155.3 m"
+  },
+  "looks": [
+   "single mast leaning back, three cross arms, two legs behind",
+   "eight-sided bridge block with flat eight-sided radar faces",
+   "dark window band all round the bridge",
+   "pale domes around the bridge roof",
+   "two slanted funnel blocks, black round pipes on top, dark louvres",
+   "5-inch gun on a long empty foredeck",
+   "launch cells ahead of the bridge and on the hangar roof",
+   "two hangar doors and a landing pad aft",
+   "number 80 on the bow"
+  ],
+  "checked": "2027-01-01"
  }
 }

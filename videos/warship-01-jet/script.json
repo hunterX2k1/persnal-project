@@ -1,13 +1,11 @@
 {
  "title": "Why is there a jet engine inside a warship?",
- "voice": "-",
  "fps": 30,
- "max_pause": 0.6,
+ "max_pause": 0.5,
  "mood": "trailer",
  "include": [
-  "../warship-map/ship.js",
-  "../warship-map/kit.js",
-  "../warship-map/parts.js"
+  "../warship-map/models.js",
+  "../warship-map/real.js"
  ],
  "lines": [
   {
@@ -50,7 +48,7 @@
   },
   {
    "scene": "light",
-   "text": "This jet engine weighs less than seven, and makes thirty-six.",
+   "text": "This jet engine weighs eighteen, with its whole housing, and makes twenty-five.",
    "sfx": [
     [
      "seven",
@@ -64,7 +62,7 @@
   },
   {
    "scene": "squeeze",
-   "text": "It sucks in air, and sixteen rows of blades squeeze it eighteen times tighter.",
+   "text": "It sucks in air, and sixteen rows of blades squeeze it tighter and tighter.",
    "sfx": [
     [
      "sucks",
@@ -102,7 +100,7 @@
   },
   {
    "scene": "gears",
-   "text": "What's left spins a shaft at three thousand six hundred turns a minute. Put a propeller on that, and it would just tear the water into bubbles. So giant gears slow it down to under two hundred.",
+   "text": "What's left spins a shaft at three thousand six hundred turns a minute. Put a propeller on that, and it would just tear the water into bubbles. So giant gears slow it right down first.",
    "sfx": [
     [
      "three",
@@ -120,7 +118,7 @@
   },
   {
    "scene": "types",
-   "text": "Navies pick different ones. America has the LM twenty-five hundred. Britain has the MT thirty, from the Boeing triple seven. And India's big destroyers use a Ukrainian one that can even run backwards.",
+   "text": "Navies pick different ones. America uses this one, the LM twenty-five hundred. Britain has the MT thirty, a cousin of the engine on the Boeing triple seven. And India's big destroyers use Ukrainian ones that can even run backwards.",
    "sfx": [
     [
      "america",
@@ -167,7 +165,6 @@
    ]
   }
  ],
- "voice_design": "A young British man in his twenties narrating a documentary film about engineering. A light, modern, neutral southern English accent, soft and easy to understand, never posh or exaggerated. Low, calm, confident and intriguing voice, close to the microphone. Natural and human, like telling a friend something fascinating, relaxed pace with varied intonation. Not shouting, not an announcer.",
- "voice_seed": 31,
- "voice_take": "takes/C2.flac"
+ "voice": "-",
+ "voice_take": "take.flac"
 }

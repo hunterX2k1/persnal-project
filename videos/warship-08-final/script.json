@@ -1,16 +1,12 @@
 {
  "title": "Diesel vs jet",
- "voice": "-",
  "fps": 30,
  "max_pause": 0.5,
  "mood": "trailer",
  "include": [
-  "../warship-map/ship.js",
-  "../warship-map/kit.js",
-  "../warship-map/parts.js"
+  "../warship-map/models.js",
+  "../warship-map/real.js"
  ],
- "voice_design": "A young British man in his twenties narrating a documentary film about engineering. A light, modern, neutral southern English accent, soft and easy to understand, never posh or exaggerated. Low, calm, confident and intriguing voice, close to the microphone. Natural and human, like telling a friend something fascinating, relaxed pace with varied intonation. Not shouting, not an announcer.",
- "voice_seed": 31,
  "lines": [
   {
    "scene": "hook",
@@ -32,7 +28,7 @@
   },
   {
    "scene": "weight",
-   "text": "Round one is weight. The diesel is fifty tons for ten megawatts. The jet is under seven, for thirty-six. Jet wins.",
+   "text": "Round one is weight. The diesel is fifty tons for ten megawatts. The jet is eighteen, for twenty-five. Jet wins.",
    "sfx": [
     [
      "one",
@@ -124,5 +120,7 @@
     ]
    ]
   }
- ]
+ ],
+ "voice": "-",
+ "voice_take": "take.flac"
 }
