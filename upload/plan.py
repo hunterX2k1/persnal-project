@@ -30,7 +30,7 @@ PLAN = [
     B + ",CODOG,CODAG,COGAG,INS Vikrant,aircraft carrier,gearbox,combined diesel and gas,indian navy", "One ship, two completely different engines, one propeller.\n\nThe diesel saves fuel on patrol. The jet takes over in a chase.\n\nWhich setup would you pick: CODOG, CODAG or COGAG?", "#insvikrant #warship #indiannavy #engineering #navy", "CODOG, CODAG or COGAG: which one would you choose for your ship?"),
  ep("2027-01-10", "Ep8_Diesel-vs-Jet", "warship-08-final", "Episode 8: Diesel vs jet", "Diesel vs Jet Engine: Which One Wins in a Warship?",
     "Four rounds: weight, fuel, daily life and the sprint. One 50-ton diesel against one jet engine.\n\nThe score might annoy you, and it explains why so many warships carry both.\n\nTeam diesel or team jet?",
-    B + ",diesel vs gas turbine,diesel vs jet engine,mtu 8000,MT30,gas turbine,engine comparison", "Diesel against jet, four rounds, one warship.\n\nPick your side before the end. Then send it to the friend who will argue with you.\n\nTeam diesel or team jet?", "#dieselengine #jetengine #warship #engineering #navy", "Team diesel or team jet? Reply with one word."),
+    B + ",diesel vs gas turbine,diesel vs jet engine,mtu 8000,LM2500,gas turbine,engine comparison", "Diesel against jet, four rounds, one warship.\n\nPick your side before the end. Then send it to the friend who will argue with you.\n\nTeam diesel or team jet?", "#dieselengine #jetengine #warship #engineering #navy", "Team diesel or team jet? Reply with one word."),
 ]
 PLAN[-1]["desc"] = PLAN[-1]["desc"].replace(SUB, "That was the last part about engines. Propellers are next.")
 # Episode 1 was posted on Instagram on 1 January in its old design; the new version goes up on its planned date
