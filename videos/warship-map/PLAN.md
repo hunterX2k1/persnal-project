@@ -1,4 +1,4 @@
-# Inside a Modern Warship: 14 Shorts
+# Inside a Modern Warship: 14 parts, each its own mini-series
 
 Picture of every part: `designs/warship-parts.png` (drawn by `ship.js`). A made-up modern destroyer, based on public facts only.
 
@@ -20,3 +20,22 @@ Every episode: open on the full ship and dive into the part; split the part into
 | 12 | Helicopter | How do you land on a moving deck? | and if something still hits? |
 | 13 | Damage control | How does it survive a hole? | the people who do it |
 | 14 | Life on board | How do 300 people live in there? | and what moves their home? (back to 1) |
+
+## Direction (from the channel owner)
+
+- The 14 rows above are seasons, not single videos. Each one covers the real types and machines in depth and compares them; never just one setup.
+- No characters on screen. Same voice, infographic animation.
+- Each season: how it works -> the types -> real machines -> who uses what -> which wins. Seasons can later be joined into wide-screen long videos.
+
+### Season 1: Engines (checked figures, maker's maximum ratings)
+1. Jet engine in a ship: gas turbine (GE LM2500; Ukrainian Zorya)
+2. The giant diesel: mtu Series 8000, 20 cylinders, up to 10,000 kW, about 1,150 rpm (20V 8000 M91)
+3. The fast diesel: mtu Series 4000, up to 4,300 kW, about 2,000 rpm; both on Poland's Miecznik frigates (4x 20V8000 to move, 4x 12V4000 for electricity)
+4. Medium-speed diesels: MAN, Pielstick (figures still to check)
+5. Generator sets: who makes the lights work
+6. Kirloskar: 6 MW marine diesel for the Indian Navy, Rs 270 crore, signed 2 April 2025, due April 2028 (in development)
+7. Mixing them: CODAG, CODOG, COGAG, electric drive
+8. Diesel or gas turbine: which wins?
+
+### Season 5: Radar
+Rotating dish; PESA (SPY-1D); AESA (SPY-6, SAMPSON, MF-STAR); S-band and X-band, long and short waves; horizon and sea-skimming missiles; stealth against radar; comparison
