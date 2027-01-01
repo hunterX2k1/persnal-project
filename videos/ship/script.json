@@ -3,12 +3,26 @@
  "voice": "-",
  "fps": 30,
  "puppets": "friends",
- "max_pause": 0.6,
+ "max_pause": 0.38,
  "voice_design": "A young man in his twenties, friendly and bright but calm, explaining something clever he just figured out to a friend. Natural conversational delivery, varied intonation, unhurried, real human warmth, small natural pauses before the surprising word. Not an announcer.",
  "lines": [
   {
+   "scene": "open",
+   "text": "Look at the bottom of almost any big ship, and there's a good chance it's red. Why red? Well, it all started with a clam that eats wood.",
+   "sfx": [
+    [
+     "red",
+     "boom"
+    ],
+    [
+     "started",
+     "whoosh"
+    ]
+   ]
+  },
+  {
    "scene": "hook",
-   "text": "Leave a wooden ship in warm sea water for a year, and its bottom turns into Swiss cheese. That's shipworm. It's a clam that eats wood.",
+   "text": "Now leave a wooden ship in warm seawater for a year, and that clam turns the bottom into Swiss cheese. It's called shipworm.",
    "sfx": [
     [
      "cheese",
@@ -124,7 +138,7 @@
   },
   {
    "scene": "payoff",
-   "text": "So that red bottom isn't decoration. It's what's left of a very long fight with a clam that eats wood.",
+   "text": "So that red isn't decoration. It's what's left of a very long fight with one hungry little clam. So next time you're near the sea,",
    "sfx": [
     [
      "clam",

@@ -72,10 +72,18 @@ function tell(friend, t, dur, { arm = [], fresh = 0, nod = 0, smile = 1, fs = .8
 }
 const WOODCUT = () => { ctx.fillStyle = C.wood; ctx.fillRect(-400, -400, 1900, 2400); for (let i = 0; i < 16; i++) { ctx.beginPath(); ctx.moveTo(-50, 60 + i * 70); ctx.bezierCurveTo(300, 20 + i * 70, 700, 110 + i * 70, 1130, 50 + i * 70); ctx.strokeStyle = C.woodD; ctx.lineWidth = 6; ctx.stroke(); } };
 
+const MODERN = { body: 'steel', bottom: C.red, y: -55, k: .96, load: .8, flow: 220 };
+const crew = (t, drop = 0) => [['mina', 165, 1085, 1.28, 1], ['sam', 915, 1085, 1.28, -1], ['anya', 735, 1215, 1.28, -1], ['leo', 385, 1215, 1.33, 1]].forEach(([n, x, y, k, d], i) => { const go = n === 'leo' ? 0 : ease(clamp(drop * 1.5 - i * .15)), q = ease(drop); if (go < 1) host(n, n === 'leo' ? lerp(x, 440, q) : x, (n === 'leo' ? lerp(y, 1075, q) : y) + go * 900, n === 'leo' ? lerp(k, 1.4, q) : k, t, { talking: n === 'leo', turn: v => d * 4 * Math.sin(v * 1.3 + i), tilt: v => .02 * Math.sin(v * 1.7 + i) }); });
+
 window.SCENES = {
-  hook(t, dur, L) { const a = said(L, 'swiss'), b = said(L, 'shipworm'), h = ease(prog(t, .7, a + .2 - .7));
+  open(t, dur, L) { const a = said(L, 'why'), b = said(L, 'started'), d = ease(prog(t, .5, .9)), back = prog(t, b - .15, .9), red = said(L, 'red'); THEME.capY = lerp(895, 930, d);
+    const z = lerp(1, 1.16, ease(prog(t, .4, 2.6)) * (1 - ease(back))); zoom(540, 520, z, () => { if (back < .5) scene(t, MODERN); else scene(t); });
+    if (t > red - .15 && t < b - .2) { const q = pop(prog(t, red - .15, .35)); at(540, 560, q, 0, () => text(t < a ? 'RED' : 'WHY?', 0, 10, 220, C.pale, { weight: 900 })); }
+    if (back > 0 && back < 1) { const f = Math.sin(Math.PI * back); ctx.fillStyle = `rgba(244,235,218,${f})`; ctx.fillRect(0, 0, W, 1020); } if (back > 0) tag(String(Math.round(lerp(2027, 1750, ease(back)))), 540, 215, C.ink, prog(t, b - .15, .2), 110);
+    crew(t, d); },
+  hook(t, dur, L) { const a = said(L, 'swiss'), b = said(L, 'shipworm'), h = ease(prog(t, 1.2, a + .2 - 1.2));
     const z = lerp(1.0, 1.28, ease(prog(t, .8, a))) ; zoom(540, lerp(520, 560, ease(prog(t, .8, a))), z, () => scene(t, { holes: h }));
-    const q = prog(t, b - .1, .35); if (q) lens(540, 500, 335, q, () => { ctx.save(); ctx.translate(-540, -500); WOODCUT(); ctx.restore(); ctx.beginPath(); ctx.moveTo(-60, 0); ctx.quadraticCurveTo(150, 30, 400, 0); ctx.strokeStyle = '#3A2414'; ctx.lineWidth = 128; ctx.lineCap = 'round'; ctx.stroke(); worm(-70 - 14 * (t - b), 0, 1.25, t); for (let i = 0; i < 6; i++) { const p = (t * 1.1 + i / 6) % 1; circle(-130 - 70 * p, (rnd(i) - .5) * 190 * p, 9, { fill: '#E6BE8D', alpha: 1 - p }); } }); tag('shipworm', 540, 205, C.red, prog(t, b, .3), 66); tag('actually a clam', 540, 800, C.ink, prog(t, said(L, 'clam') - .1, .3), 56);
+    const q = prog(t, b - .1, .35); if (q) lens(540, 500, 335, q, () => { ctx.save(); ctx.translate(-540, -500); WOODCUT(); ctx.restore(); ctx.beginPath(); ctx.moveTo(-60, 0); ctx.quadraticCurveTo(150, 30, 400, 0); ctx.strokeStyle = '#3A2414'; ctx.lineWidth = 128; ctx.lineCap = 'round'; ctx.stroke(); worm(-70 - 14 * (t - b), 0, 1.25, t); for (let i = 0; i < 6; i++) { const p = (t * 1.1 + i / 6) % 1; circle(-130 - 70 * p, (rnd(i) - .5) * 190 * p, 9, { fill: '#E6BE8D', alpha: 1 - p }); } }); tag('shipworm', 540, 205, C.red, prog(t, b, .3), 66); tag('yes, it is a clam', 540, 800, C.ink, prog(t, b + .35, .3), 56);
     tell(null, t, dur, { smile: .6, arm: [talkHand(t, .3, b - .4, 1), pointUp(t, b - .1, dur + 1, 1)] }); },
   grow(t, dur, L) { const a = said(L, 'barnacles'), c = said(L, 'slows'), k = ease(prog(t, a - .1, 2.4)), slow = 1 - ease(prog(t, c - .5, 1.2)); scene(t, { holes: .35, crust: k, flow: 420 * slow * (t < c + .7 ? 1 : 0), x: -4 * t }); if (t > c - .1) fish(-150 + (t - c) * 620, 815, .9, C.gold, t);
     tell('mina', t, dur, { fresh: 1, smile: .5, fs: .3, arm: [talkHand(t, .2, dur - .2, 1)] }); },
@@ -104,6 +112,5 @@ window.SCENES = {
     const o = back > 0 ? { bottom: C.red, old: cols[4], wipe: ease(back) } : i >= 0 ? { bottom: col(i), old: col(i - 1), wipe: ease(f) } : { bottom: C.red }; scene(t, { body: 'steel', ...o, load: 1 - .78 * rise, y: lerp(52, -85, rise), line: 440, flow: 200 });
     tag('lighter = more red', 540, 770, C.red, prog(t, said(L, 'lighter') - .1, .3), 60);
     tell('sam', t, dur, { arm: [talkHand(t, .2, r - .2, 1), talkHand(t, m, said(L, 'lighter') - .4, 1), pointUp(t, said(L, 'lighter') - .2, dur + 1, 1)] }); },
-  payoff(t, dur, L) { const a = said(L, 'very') || said(L, 'long'), b = said(L, 'clam'); THEME.capY = 895; scene(t, { body: 'steel', bottom: C.red, y: -55, k: .96, load: .8, flow: 220 }); const q = prog(t, b - .15, .35); if (q) lens(540, 590, 205, q, () => { ctx.save(); ctx.translate(-540, -500); WOODCUT(); ctx.restore(); worm(-90, 0, .95, t); });
-    [['mina', 165, 1085, 1.28, 1], ['sam', 915, 1085, 1.28, -1], ['anya', 735, 1215, 1.28, -1], ['leo', 385, 1215, 1.33, 1]].forEach(([n, x, y, k, d], i) => host(n, x, y + (1 - pop(prog(t, .03 * i, .32))) * 800, k, t, { talking: n === 'leo', turn: v => d * 5 * Math.sin(v * 1.3 + i), tilt: v => .02 * Math.sin(v * 1.7 + i) })); },
+  payoff(t, dur, L) { const a = said(L, 'left'), b = said(L, 'hungry'), e = said(L, 'next'); THEME.capY = 895; scene(t, MODERN); const q = prog(t, b - .15, .35) * (1 - prog(t, e - .1, .25)); if (q) lens(540, 590, 205, q, () => { ctx.save(); ctx.translate(-540, -500); WOODCUT(); ctx.restore(); worm(-90, 0, .95, t); }); const up = 1 - pop(prog(t, 0, .4)); ctx.save(); ctx.translate(0, up * 800); crew(t); ctx.restore(); },
 };

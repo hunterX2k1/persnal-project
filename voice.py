@@ -17,7 +17,7 @@ torch.manual_seed(script.get("voice_seed", 7))
 m = Qwen3TTSModel.from_pretrained(str(local) if local.exists() else "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign", device_map="cpu", dtype=torch.bfloat16)
 def record(text, design):
     torch.manual_seed(script.get("voice_seed", 7))
-    wav, sr = m.generate_voice_design(text=text, instruct=design, language=script.get("language", "English"), max_new_tokens=1100)
+    wav, sr = m.generate_voice_design(text=text, instruct=design, language=script.get("language", "English"), max_new_tokens=1700)
     return np.asarray(wav[0], dtype=np.float32), sr
 
 def trim_pauses(x, sr, most=.3):  # no long silences inside a line; pauses belong between lines ("gap")
