@@ -166,7 +166,8 @@
   }
  ],
  "include": [
-  "../warship-map/ship.js"
+  "../warship-map/ship.js",
+  "../warship-map/kit.js"
  ],
  "tail": 1.8
 }

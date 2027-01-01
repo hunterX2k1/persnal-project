@@ -1,0 +1,170 @@
+{
+ "title": "Why is there a jet engine inside a warship?",
+ "voice": "-",
+ "fps": 30,
+ "max_pause": 0.5,
+ "mood": "trailer",
+ "include": [
+  "../warship-map/ship.js",
+  "../warship-map/kit.js"
+ ],
+ "voice_design": "A young man in his twenties narrating a film trailer about engineering. Low, calm, confident and intriguing, close to the microphone. Natural and human, slow deliberate pace, lets each sentence land with a short pause after it. Not shouting, not an announcer.",
+ "lines": [
+  {
+   "scene": "hook",
+   "text": "There's a jet engine inside this warship. Actually, there are four.",
+   "sfx": [
+    [
+     0,
+     "boom"
+    ],
+    [
+     "four",
+     "thud"
+    ]
+   ]
+  },
+  {
+   "scene": "plane",
+   "text": "And they come from the same family of engines that powered the jumbo jet.",
+   "sfx": [
+    [
+     "jumbo",
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "scene": "weight",
+   "text": "So why not just use a big diesel? Look at the weight. This ship diesel weighs fifty tons, and makes ten megawatts.",
+   "sfx": [
+    [
+     "fifty",
+     "thud"
+    ],
+    [
+     "ten",
+     "ping"
+    ]
+   ]
+  },
+  {
+   "scene": "light",
+   "text": "This jet engine weighs under seven tons. And it makes thirty-six.",
+   "sfx": [
+    [
+     "seven",
+     "ping2"
+    ],
+    [
+     "thirty-six",
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "squeeze",
+   "text": "Here's how. It sucks in air, and sixteen rows of blades squeeze it eighteen times tighter.",
+   "sfx": [
+    [
+     "sucks",
+     "whoosh"
+    ],
+    [
+     "eighteen",
+     "ping"
+    ]
+   ]
+  },
+  {
+   "scene": "burn",
+   "text": "Add fuel, light it, and the hot gas blasts out through the turbines.",
+   "sfx": [
+    [
+     "light",
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "share",
+   "text": "But here's the strange part. About two thirds of that energy never reaches the ship. It just keeps the engine itself running.",
+   "sfx": [
+    [
+     "two",
+     "ping"
+    ],
+    [
+     "itself",
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "scene": "gears",
+   "text": "The rest spins a shaft, at three thousand six hundred turns a minute. But a propeller that fast would just tear the water into bubbles. So giant gears slow it down, to under two hundred.",
+   "sfx": [
+    [
+     "three",
+     "whoosh"
+    ],
+    [
+     "bubbles",
+     "zap"
+    ],
+    [
+     "gears",
+     "thud"
+    ]
+   ]
+  },
+  {
+   "scene": "types",
+   "text": "And not every navy uses the same one. America has the LM twenty-five hundred. Britain has the MT thirty, from the Boeing triple seven. And India's big destroyers use a Ukrainian one, that can even run backwards.",
+   "sfx": [
+    [
+     "america",
+     "ping"
+    ],
+    [
+     "britain",
+     "ping2"
+    ],
+    [
+     "india's",
+     "ping3"
+    ]
+   ]
+  },
+  {
+   "scene": "thirsty",
+   "text": "But they all share one weakness. They're thirsty, and it gets worse when the ship goes slow.",
+   "sfx": [
+    [
+     "thirsty",
+     "zap"
+    ]
+   ]
+  },
+  {
+   "scene": "next",
+   "text": "So for long, slow trips, many warships carry something else. A twenty cylinder giant. That's the next episode.",
+   "sfx": [
+    [
+     "giant",
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "loop",
+   "text": "Because you only need this, when it's time to run.",
+   "sfx": [
+    [
+     "this",
+     "whoosh"
+    ]
+   ]
+  }
+ ]
+}
