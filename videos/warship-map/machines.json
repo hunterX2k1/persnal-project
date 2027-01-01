@@ -276,5 +276,95 @@
    "toothed flywheel at one end with six holes"
   ],
   "checked": "2027-01-01"
+ },
+ "man-20v28-33d": {
+  "name": "MAN 20V28/33D STC",
+  "draw": "man28()",
+  "photo": "https://www.everllence.com/images/default-source/products/marine/four-stroke-engines/v28-33d-stc-propulsion.png",
+  "source": "https://www.everllence.com/docs/default-source/marine-documents/four-stroke/evr_v28-33d-stc_propulsion_factsheet_l3_2505.pdf?sfvrsn=b739afef_6",
+  "specs": {
+   "power": "9,100 kW at 1,000 rpm",
+   "weight": "50.6 t dry",
+   "length": "8,047 mm",
+   "height": "3,417 mm",
+   "width": "2,473 mm",
+   "note": "MAN Energy Solutions is now called Everllence"
+  },
+  "looks": [
+   "silver-grey block with black side band",
+   "28/33D STC in white with a row of dashes",
+   "10 rocker covers a side",
+   "black cover in the V",
+   "two drum silencers far out at one end",
+   "white air duct above the covers",
+   "plain deep oil sump",
+   "six black feet a side, not evenly spaced",
+   "black-striped cooler tower at the other end"
+  ],
+  "checked": "2027-01-01"
+ },
+ "emma-maersk": {
+  "name": "Emma Mærsk",
+  "draw": "emma()",
+  "label": "EMMA MÆRSK",
+  "photo": "https://commons.wikimedia.org/wiki/Category:Emma_M%C3%A6rsk_(ship,_2006)",
+  "source": "https://en.wikipedia.org/wiki/Emma_M%C3%A6rsk",
+  "specs": {
+   "length": "397 m",
+   "engine": "one 14-cylinder RT-flex96C"
+  },
+  "looks": [
+   "light blue hull, red below the water",
+   "MAERSK on the side",
+   "cream tower behind the middle",
+   "wide bridge wings",
+   "cream funnel block right behind the tower",
+   "containers ahead and behind, mixed colours",
+   "brown lashing frames between stacks",
+   "thin mast at the bow"
+  ],
+  "checked": "2027-01-01"
+ },
+ "type-45": {
+  "name": "Type 45 destroyer",
+  "draw": "warship('type45')",
+  "label": "TYPE 45",
+  "photo": "https://commons.wikimedia.org/wiki/File:HMS_Daring-1.jpg",
+  "source": "https://en.wikipedia.org/wiki/Type_45_destroyer",
+  "specs": {
+   "length": "152.4 m"
+  },
+  "looks": [
+   "pale blue-grey",
+   "tall smooth tower with a white ball on top",
+   "dark lattice mast with a pole in the middle",
+   "big flat black radar on the aft tower",
+   "hangar with sloped door, flight deck behind",
+   "D32 on the side",
+   "gun then launch cells ahead of the bridge",
+   "white ensign at the stern"
+  ],
+  "checked": "2027-01-01"
+ },
+ "shivalik": {
+  "name": "Shivalik-class frigate",
+  "draw": "warship('shivalik')",
+  "label": "SHIVALIK",
+  "photo": "https://commons.wikimedia.org/wiki/File:120416-N-ZF681-220_(8092630181).jpg",
+  "source": "https://en.wikipedia.org/wiki/Shivalik-class_frigate",
+  "specs": {
+   "length": "142.5 m"
+  },
+  "looks": [
+   "light grey, house as wide as the hull",
+   "tilted square radar on the main mast",
+   "one wide funnel block with black grilles",
+   "black air intake grille on the side",
+   "second mast aft with its own radar",
+   "F48 in white (INS Satpura)",
+   "gun and launchers on the foredeck",
+   "open flight deck aft"
+  ],
+  "checked": "2027-01-01"
  }
 }

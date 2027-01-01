@@ -19,7 +19,7 @@ const [vdir, build, stills] = process.argv.slice(2); // stills: only 2 frames pe
   const todo = stills ? tl.lines.flatMap(l => [.3, .88].map(f => Math.floor((l.start + f * l.dur) * tl.fps)))
     : times.map((_, i) => i);
   let next = 0;
-  await Promise.all(Array.from({ length: Math.min(4, os.cpus().length) }, async () => {
+  await Promise.all(Array.from({ length: +process.env.WORKERS || Math.min(4, os.cpus().length) }, async () => {
     const page = await (shared || await start()).newPage();
     page.on('pageerror', e => { console.error(e); process.exit(1); });
     const html = '<canvas id=c width=1080 height=1920></canvas>';
@@ -32,7 +32,7 @@ const [vdir, build, stills] = process.argv.slice(2); // stills: only 2 frames pe
         document.fonts.add(await new FontFace(name, `url(data:font/ttf;base64,${b})`, { weight }).load());
     }, fonts);
     await page.addScriptTag({ path: path.join(__dirname, 'engine.js') });
-    if (script.three) await page.addScriptTag({ path: path.join(__dirname, 'studio.js') });
+    if (script.three) for (const f of ['studio.js', 'world.js', ...fs.readdirSync(path.join(__dirname, 'places')).filter(f => f.endsWith('.js')).sort().map(f => 'places/' + f)]) await page.addScriptTag({ path: path.join(__dirname, f) });
     for (const c of cast) await page.addScriptTag({ path: path.join(__dirname, '../cast', c + '.js') });
     if (puppets) { // painted characters (engine/puppet.js, hands and mouths in friends.js)
       await page.addScriptTag({ path: path.join(__dirname, 'puppet.js') });
@@ -49,7 +49,7 @@ const [vdir, build, stills] = process.argv.slice(2); // stills: only 2 frames pe
       const is3d = fs.existsSync(path.join(vdir, 'scene3d.py'));
       const d = await page.evaluate(async ([t, b64, labels]) => {
         let img; if (b64) { img = new Image(); img.src = 'data:image/jpeg;base64,' + b64; await img.decode(); }
-        drawFrame(t, img, labels); return document.getElementById('c').toDataURL('image/jpeg', 0.95);
+        window.NOW = t; drawFrame(t, img, labels); return document.getElementById('c').toDataURL('image/jpeg', 0.95);
       }, [T, is3d ? fs.readFileSync(b3 + '.jpg').toString('base64') : null, is3d ? JSON.parse(fs.readFileSync(b3 + '.json')) : null]);
       fs.writeFileSync(path.join(dir, String(i).padStart(5, '0') + '.jpg'), Buffer.from(d.split(',')[1], 'base64'));
       if (i % 200 === 0) console.log(`frame ${i}/${n}`);

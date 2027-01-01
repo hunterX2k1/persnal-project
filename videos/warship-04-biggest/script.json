@@ -114,5 +114,130 @@
  ],
  "voice": "-",
  "voice_take": "take.flac",
- "three": true
+ "three": true,
+ "machines": [
+  "wartsila-rtflex96c",
+  "emma-maersk",
+  "ge-lm2500",
+  "arleigh-burke",
+  "man-20v28-33d",
+  "type-45"
+ ],
+ "simplified": {
+  "prop5(4.8)": "ordinary propeller, to show the direct drive"
+ },
+ "facts": [
+  {
+   "line": 0,
+   "shown": [
+    "RT-flex96C",
+    "14",
+    "27 m",
+    "2006"
+   ],
+   "why": "most powerful diesel, 14 cylinders, about 27 m, in service September 2006",
+   "source": [
+    "https://wartsila.com/en/press-releases/worlds-most-powerful-engine-enters-service",
+    "https://en.wikipedia.org/wiki/W%C3%A4rtsil%C3%A4-Sulzer_RTA96-C",
+    "https://www.guinnessworldrecords.com/world-records/largest-marine-engine"
+   ]
+  },
+  {
+   "line": 1,
+   "shown": [
+    "2,300 TONS",
+    "4 STOREYS",
+    "13.5 METERS TALL"
+   ],
+   "why": "over 2,300 t, 13.5 m",
+   "source": [
+    "https://wartsila.com/en/press-releases/worlds-most-powerful-engine-enters-service",
+    "https://en.wikipedia.org/wiki/W%C3%A4rtsil%C3%A4-Sulzer_RTA96-C"
+   ]
+  },
+  {
+   "line": 2,
+   "shown": [
+    "80 MEGAWATTS",
+    "MORE THAN 3 JETS",
+    "80 MW",
+    "25 MW",
+    "RT-flex96C",
+    "EACH GE LM2500",
+    "JETS DRAWN 1.5x BIGGER"
+   ],
+   "why": "80,080 kW against 25,060 kW each: 3.2",
+   "source": [
+    "https://wartsila.com/en/press-releases/worlds-most-powerful-engine-enters-service",
+    "https://www.geaerospace.com/sites/default/files/datasheet-lm2500.pdf"
+   ]
+  },
+  {
+   "line": 3,
+   "shown": [
+    "102"
+   ],
+   "why": "102 rpm",
+   "source": [
+    "https://wartsila.com/en/press-releases/worlds-most-powerful-engine-enters-service"
+   ]
+  },
+  {
+   "line": 4,
+   "shown": [
+    "397 m",
+    "1",
+    "RT-flex96C INSIDE"
+   ],
+   "why": "two-stroke engine coupled straight to the propeller",
+   "source": [
+    "https://en.wikipedia.org/wiki/W%C3%A4rtsil%C3%A4-Sulzer_RTA96-C",
+    "https://en.wikipedia.org/wiki/Emma_M%C3%A6rsk"
+   ]
+  },
+  {
+   "line": 5,
+   "shown": [
+    "2,300 t",
+    "ARLEIGH BURKE: ~9,000 t"
+   ],
+   "why": "2,300 / 9,200 = 25%",
+   "source": [
+    "https://wartsila.com/en/press-releases/worlds-most-powerful-engine-enters-service",
+    "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169871/destroyers-ddg-51/"
+   ]
+  },
+  {
+   "line": 6,
+   "shown": [
+    "MAN 20V28/33D STC",
+    "1,000",
+    "51 t",
+    "9.1 MW"
+   ],
+   "why": "naval medium-speed V engine; 1,000 rpm, 50.6 t, 9,100 kW",
+   "source": [
+    "https://www.everllence.com/docs/default-source/marine-documents/four-stroke/evr_v28-33d-stc_propulsion_factsheet_l3_2505.pdf?sfvrsn=b739afef_6",
+    "https://www.man-es.com/docs/default-source/document-sync/s-e-m-t-pielstick-pa6-b-navy-eng.pdf"
+   ]
+  },
+  {
+   "line": 7,
+   "shown": [],
+   "why": "generators, next episode",
+   "source": [
+    "https://ukdefencejournal.org.uk/half-of-britains-destroyer-fleet-now-have-power-issue-fixed/"
+   ]
+  },
+  {
+   "line": 8,
+   "shown": [
+    "RT-flex96C"
+   ],
+   "why": "same as line 0",
+   "source": [
+    "https://wartsila.com/en/press-releases/worlds-most-powerful-engine-enters-service"
+   ]
+  }
+ ]
 }

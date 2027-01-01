@@ -1,0 +1,2 @@
+// Open sea, first version: only to prove the layers
+PLACES.sea = { water: true, fog: ['#CFE6EC', 60, 420], sky(x, w, h) { const g = x.createLinearGradient(0, 0, 0, h / 2); g.addColorStop(0, '#9CCFE6'); g.addColorStop(1, '#FFE9CF'); x.fillStyle = g; x.fillRect(0, 0, w, h); }, build() { const p = mesh(new THREE.PlaneGeometry(1600, 1600, 1, 1), mat('#2C8CA3', { roughness: .3 })); p.rotation.x = -Math.PI / 2; return { root: group(p) }; } };

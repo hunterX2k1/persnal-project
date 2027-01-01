@@ -1,7 +1,7 @@
 // Solid models in a bright studio, seen without perspective (2.5D). Needs window.THREE and engine.js.
 const C = { paper: '#FFFCF7', cream: '#FFF0DB', sand: '#F4D3A6', amber: '#FFB627', orange: '#F7821B', coral: '#E94F37', brick: '#BF3A22', wine: '#7D2A1E', ink: '#3A1710', steel: '#E3D8CC', grey: '#B3A497', dark: '#5E4A40', peach: '#FFD9BD' };
-const gl = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); gl.setSize(W, H, false); gl.setPixelRatio(1.5); gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap; gl.setClearColor(0, 0);
-const eye = new THREE.OrthographicCamera(-1, 1, 1, -1, -200, 400), M = {};
+const gl = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true, premultipliedAlpha: true }); gl.setSize(W, H, false); gl.setPixelRatio(1.5); gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap; gl.setClearColor(0, 0);
+let eye = new THREE.OrthographicCamera(-1, 1, 1, -1, -200, 400); const M = {};
 const mat = (c, o = {}) => { const k = c + JSON.stringify(o); return M[k] ||= new THREE.MeshStandardMaterial({ color: c, roughness: .62, metalness: 0, ...o }); };
 const own = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .62, ...o }); // a material of its own, for parts that light up
 const mesh = (g, m) => { const o = new THREE.Mesh(g, typeof m === 'string' ? mat(m) : m); o.castShadow = o.receiveShadow = true; return o; };

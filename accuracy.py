@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 NUM = r"\d|\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|sixteen|twenty|thirty|fifty|hundred|thousand|million|billion|half|third|quarter|twice|percent)\b"
 CLAIM = NUM + r"|\b(biggest|smallest|fastest|lighter|heavier|stronger|faster|slower|more|less|most|first|only|never|every|same)\b"
-MAKES = r"\b(diesel20|diesel4000|lm2500cut|lm2500|jumbo|gearwheel|prop5|turbine|warship|cutCylinder|plate|plainSub|dart|mt30|genset|gearbox|maneng|k6|belaz|hst|cutter|rtflex|type45|shivalik|sachsen|vikrant|emma)\(([^()]*)\)"
+MAKES = r"\b(diesel20|diesel4000|lm2500cut|lm2500|jumbo|gearwheel|prop5|turbine|warship|cutCylinder|plate|plainSub|dart|mt30|genset|gearbox|man28|k6|belaz|hst|cutter|rtflex|type45|shivalik|sachsen|vikrant|emma|wr21|kirloskar|pa6|genset4000|visakh)\(([^()]*)\)"
 
 
 def check(name):
