@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Warship upload sheet</title>
+<meta name="claude:search" content="A day-by-day upload schedule for a series of short warship videos. Pick a day to see the file name and copy the YouTube title, description and tags, the Instagram caption and the first comment, then tick it off. Looks like a white planner with a strip of video covers. Also called a content calendar or posting timetable.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@600&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#eef1f5);--soft:light-dark(#565d69,#a7b0bd);--rule:light-dark(#d5d9e0,#2b313b);--blue:light-dark(#0b4f8a,#7db9ee);--on:light-dark(#fff,#0f1217);--red:light-dark(#c1121f,#ff8089)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header,main{max-width:1100px;margin:auto;padding:24px 16px 0}
+h1{font:600 clamp(32px,6vw,46px)/1.05 Literata,Georgia,serif;margin:0 0 10px}
+h2{font:600 28px/1.15 Literata,Georgia,serif;margin:0 0 4px}
+p{margin:0;max-width:66ch}header p,.soft{color:var(--soft)}
+#days{display:flex;gap:10px;overflow-x:auto;padding:18px 2px 14px}
+#days button{flex:none;width:84px;padding:0;border:0;background:none;color:inherit;font:600 14px/1.3 Inter,sans-serif;text-align:left;cursor:pointer}
+#days img{display:block;width:84px;height:149px;object-fit:cover;border-radius:8px;margin-bottom:6px;outline:3px solid transparent;outline-offset:2px}
+#days [aria-current=true] img{outline-color:var(--blue)}
+#days small{display:block;font-size:13px;font-weight:400;color:var(--soft)}#days .ok{color:var(--blue);font-weight:600}
+main{border-top:1px solid var(--rule);padding-bottom:60px}
+.file{display:block;margin:14px 0 18px;padding:12px 14px;background:var(--blue);color:var(--on);border-radius:8px;font-weight:600;overflow-wrap:anywhere}
+#cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:32px}
+h3{font:600 22px/1.2 Literata,Georgia,serif;margin:0 0 8px;color:var(--red)}
+.f{border-top:1px solid var(--rule);padding:12px 0 16px}.f div{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600}
+.f p{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:6px}
+.c{min-height:44px;padding:0 18px;border:1px solid var(--blue);border-radius:8px;background:none;color:var(--blue);font:600 16px Inter,sans-serif;cursor:pointer}
+.c:active{background:var(--blue);color:var(--on)}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+label{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;border-top:1px solid var(--rule)}input{width:24px;height:24px;accent-color:var(--blue)}
+</style></head><body>
+<header><h1>Warship upload sheet</h1><p>Pick a day, upload the file with that name, then copy the text below. Both apps let you choose a date and time, so you can set up several days in one sitting.</p><nav id="days" aria-label="Upload days"></nav></header>
+<main><h2 id="name"></h2><p class="soft" id="when"></p><span class="file" id="file"></span>
+<div id="cols"><section><h3>YouTube</h3><div id="yt"></div><label><input type="checkbox" id="dyt">Scheduled on YouTube</label></section><section><h3>Instagram</h3><div id="ig"></div><label><input type="checkbox" id="dig">Scheduled on Instagram</label></section></div></main>
+<script>{
+const D=/*DATA*/[],$=i=>document.getElementById(i);let done={};try{done=JSON.parse(localStorage.getItem('done')||'{}')}catch(e){}
+const field=(box,name,text,copy=true)=>{const f=document.createElement('div');f.className='f';const h=document.createElement('div'),s=document.createElement('span'),p=document.createElement('p');s.textContent=name;p.textContent=text;h.append(s);if(copy){const b=document.createElement('button');b.className='c';b.textContent='Copy';b.setAttribute('aria-label','Copy '+name);b.onclick=async()=>{try{await navigator.clipboard.writeText(text);b.textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents(p);const g=getSelection();g.removeAllRanges();g.addRange(r);b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1500)};h.append(b)}f.append(h,p);box.append(f)};
+const strip=()=>{const x=$('days').scrollLeft;$('days').replaceChildren(...D.map((d,i)=>{const b=document.createElement('button'),m=document.createElement('img'),s=document.createElement('small'),k=(done[d.id+'yt']?1:0)+(done[d.id+'ig']?1:0);m.src=d.img;m.alt='';b.append(m,d.day+' '+d.date);s.textContent=k==2?'Done':k?'Half done':'To do';if(k==2)s.className='ok';b.append(s);b.setAttribute('aria-current',i===cur);b.onclick=()=>{location.hash='d'+d.id};return b}));$('days').scrollLeft=x};
+let cur=0;
+const show=()=>{const h=D.findIndex(d=>'#d'+d.id===location.hash),n=D.findIndex(d=>!(done[d.id+'yt']&&done[d.id+'ig']));cur=h>=0?h:Math.max(0,n);const d=D[cur];$('name').textContent=d.name;$('when').textContent=`${d.day} ${d.date}, 7:00 PM India time, ${d.sec} seconds`;$('file').textContent=d.file;$('yt').replaceChildren();$('ig').replaceChildren();
+field($('yt'),'Title',d.yt);field($('yt'),'Description',d.desc);field($('yt'),'Tags',d.tags);field($('yt'),'First comment (pin it)',d.pin);field($('yt'),'Settings','Made for kids: No\nAltered content: No, it is clearly animated\nVisibility: Schedule',false);
+field($('ig'),'Caption with hashtags',d.ig);field($('ig'),'First comment (pin it)',d.pin);field($('ig'),'Settings','AI label: ON. Instagram asks for it when the voice is a realistic AI voice.\nMore options: Schedule',false);
+for(const k of['yt','ig']){const c=$('d'+k);c.checked=!!done[d.id+k];c.onchange=()=>{done[d.id+k]=c.checked;try{localStorage.setItem('done',JSON.stringify(done))}catch(e){}strip()}}strip()};
+addEventListener('hashchange',show);show();
+}</script></body></html>

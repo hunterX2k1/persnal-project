@@ -1,0 +1,126 @@
+{
+ "title": "One engine, everywhere",
+ "voice": "-",
+ "fps": 30,
+ "max_pause": 0.5,
+ "mood": "trailer",
+ "include": [
+  "../warship-map/ship.js",
+  "../warship-map/kit.js",
+  "../warship-map/parts.js"
+ ],
+ "voice_design": "A young British man in his twenties narrating a documentary film about engineering. A light, modern, neutral southern English accent, soft and easy to understand, never posh or exaggerated. Low, calm, confident and intriguing voice, close to the microphone. Natural and human, like telling a friend something fascinating, relaxed pace with varied intonation. Not shouting, not an announcer.",
+ "voice_seed": 31,
+ "lines": [
+  {
+   "scene": "hook",
+   "text": "The same family of engines moves trains, mining trucks, and warships.",
+   "sfx": [
+    [
+     "trains",
+     "whoosh"
+    ],
+    [
+     "trucks",
+     "thud"
+    ],
+    [
+     "warships",
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "brother",
+   "text": "It's the MTU four thousand, little brother of the fifty ton giant.",
+   "sfx": [
+    [
+     "little",
+     "ping"
+    ]
+   ]
+  },
+  {
+   "scene": "speed",
+   "text": "The giant turns about eleven hundred times a minute. This one goes past two thousand.",
+   "sfx": [
+    [
+     "eleven",
+     "ping"
+    ],
+    [
+     "past",
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "scene": "power",
+   "text": "Spinning faster lets a small engine do a lot of work. The biggest version makes more than four megawatts. That's close to six thousand horsepower.",
+   "sfx": [
+    [
+     "four",
+     "ping2"
+    ],
+    [
+     "six",
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "wear",
+   "text": "So why not use it for everything? Because fast engines usually wear out sooner. More turns means more rubbing, and more repairs.",
+   "sfx": [
+    [
+     "wear",
+     "zap"
+    ]
+   ]
+  },
+  {
+   "scene": "boats",
+   "text": "On small patrol boats, it drives the boat.",
+   "sfx": [
+    [
+     "drives",
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "scene": "power2",
+   "text": "But on Poland's new frigates, four of them never touch the propeller. They only make electricity.",
+   "sfx": [
+    [
+     "four",
+     "thud"
+    ],
+    [
+     "electricity",
+     "zap"
+    ]
+   ]
+  },
+  {
+   "scene": "next",
+   "text": "And both of these engines are tiny next to what's coming. It's as tall as a four storey house. That's the next episode.",
+   "sfx": [
+    [
+     "tall",
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "loop",
+   "text": "Most engines only ever get one job. But look at this one.",
+   "sfx": [
+    [
+     "look",
+     "whoosh"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,30 +1,4 @@
-// Episode 1: the jet engine inside a warship. Needs ../warship-map/ship.js and kit.js
-window.THEME = { bg: '#081626', ink: N.cream, accent: N.gold, outline: true, capY: 1450 };
-const CY = 770;
-function chapter(n, s, t) { const p = inn(t, 0, .35); ctx.save(); ctx.globalAlpha = p; circle(116, 190, 34, { fill: N.gold }); text(String(n), 116, 193, 40, N.ink, { weight: 900 }); text(s, 168, 193, 42, N.cream, { align: 'left', weight: 900 }); line(82, 244, 82 + 916 * p, 244, 'rgba(242,179,61,.5)', 5); ctx.restore(); }
-const inkText = (s, x, y, size, c, o) => { ctx.save(); ctx.font = font(size, 900); ctx.textAlign = o?.align || 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.strokeStyle = N.ink; ctx.lineWidth = size * .2; ctx.strokeText(s, x, y); ctx.restore(); text(s, x, y, size, c, { weight: 900, ...o }); };
-const num = (v, unit, x, y, size, p, c) => { if (p <= 0) return; ctx.save(); ctx.globalAlpha *= clamp(p * 2); at(x, y, lerp(1.3, 1, ease(p)), 0, () => { inkText(v, 0, 0, size, c); inkText(unit, 0, size * .74, size * .34, N.cream); }); ctx.restore(); };
-function spark(t, x, y, n, r, c) { for (let i = 0; i < n; i++) { const p = (t * (1 + rnd(i)) + rnd(i + 5)) % 1, a = rnd(i + 9) * 6.28; circle(x + r * p * Math.cos(a), y + r * p * Math.sin(a), 7 * (1 - p), { fill: c, alpha: 1 - p }); } }
-
-function jumbo(t) { // side view, nose right, about 900 wide, centre (0, 0)
-  P2('M-400 -50 L-470 -250 L-395 -250 L-270 -72 Z', N.red, 8); P2('M-440 -30 L-520 -72 L-470 -74 L-340 -34 Z', N.hullD, 7);
-  P2('M-450 -34 Q-300 -86 -100 -90 L150 -92 Q200 -142 290 -142 Q375 -138 430 -64 Q478 -18 446 16 Q400 52 250 58 L-150 54 Q-340 36 -450 -34 Z', N.cream, 9);
-  for (let i = 0; i < 20; i++) box(-270 + i * 31, -34, 14, 18, 5, N.room); for (let i = 0; i < 5; i++) box(215 + i * 28, -104, 14, 16, 5, N.room); P2('M372 -98 L404 -74 L420 -52 L374 -62 Z', N.room, 5); line(-360, 14, 425, 14, N.red, 10);
-  P2('M90 30 L-120 30 L-330 168 L-262 172 Z', N.hull, 8);
-  for (const [x, y] of [[-24, 130], [-176, 196]]) { line(x - 12, y - 52, x - 34, y - 76, N.ink, 16); P2(`M${x + 62} ${y - 42} Q${x + 74} ${y} ${x + 62} ${y + 42} L${x - 30} ${y + 34} L${x - 78} ${y + 14} L${x - 78} ${y - 14} L${x - 30} ${y - 34} Z`, N.light, 7); ctx.save(); ctx.fillStyle = N.ink; ctx.beginPath(); ctx.ellipse(x + 62, y, 11, 38, 0, 0, 7); ctx.fill(); ctx.restore(); }
-}
-function diesel(t, n = 10) { // side view of a big V engine, bank of n covers; width n*64+130, feet at y 0
-  const w = n * 64, x0 = -w / 2; box(x0 - 30, -34, w + 60, 34, 4, N.hullD, N.ink, 7); box(x0 - 14, -176, w + 28, 146, 12, '#4D7F8C', N.ink, 8);
-  for (let i = 0; i < n; i++) { const x = x0 + i * 64, k = .5 + .5 * Math.sin(t * 9 + i * 2.1); box(x + 9, -140, 46, 62, 10, N.room, N.ink, 5); circle(x + 32, -109, 13, { fill: N.hull, stroke: N.ink, width: 4 }); box(x + 6, -266, 52, 92, 9, '#5E97A4', N.ink, 6); box(x + 14, -300 - 7 * k, 36, 36, 8, N.gold, N.ink, 5); glow(x + 32, -222, 54, 'rgba(255,130,60,.9)', k ** 5); }
-  box(x0 - 4, -352, w + 8, 40, 20, N.light, N.ink, 7); P2(`M${x0 + w - 20} -352 L${x0 + w + 4} -420 L${x0 + w + 66} -420 L${x0 + w + 66} -250 L${x0 + w + 14} -250 Z`, N.hull, 7); circle(x0 + w + 36, -336, 27, { fill: N.hullD, stroke: N.ink, width: 6 });
-  at(x0 - 40, -100, 1, -t * 5, () => { circle(0, 0, 58, { fill: N.hullD, stroke: N.ink, width: 8 }); for (let i = 0; i < 5; i++) line(0, 0, 50 * Math.cos(i * 1.257), 50 * Math.sin(i * 1.257), N.ink, 8); circle(0, 0, 13, { fill: N.gold }); });
-}
-function gear(x, y, r, teeth, a, c, spokes = 5) { at(x, y, 1, a, () => { const p = new Path2D(), h = 17; for (let i = 0; i < teeth; i++) for (const [q, R] of [[0, r - h / 2], [.22, r + h / 2], [.5, r + h / 2], [.72, r - h / 2]]) p.lineTo(R * Math.cos((i + q) * 6.2832 / teeth), R * Math.sin((i + q) * 6.2832 / teeth)); p.closePath(); ctx.fillStyle = c; ctx.fill(p); ctx.strokeStyle = N.ink; ctx.lineWidth = 7; ctx.stroke(p); if (r > 90) { circle(0, 0, r * .72, { fill: N.room, stroke: N.ink, width: 6 }); for (let i = 0; i < spokes; i++) line(0, 0, r * .72 * Math.cos(i * 6.2832 / spokes), r * .72 * Math.sin(i * 6.2832 / spokes), c, 26); } circle(0, 0, Math.max(13, r * .2), { fill: N.cream, stroke: N.ink, width: 6 }); }); }
-function screw(x, y, s, a) { // propeller from behind, five blades
-  at(x, y, s, a, () => { for (let i = 0; i < 5; i++) { ctx.save(); ctx.rotate(i * 1.2566); P2('M-20 -22 Q-58 -84 -34 -150 Q-4 -216 84 -214 Q104 -206 84 -178 Q40 -140 36 -96 Q34 -52 20 -18 Z', N.gold, 8); ctx.strokeStyle = '#B97F22'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(0, -46); ctx.quadraticCurveTo(-10, -150, 62, -192); ctx.stroke(); ctx.restore(); } circle(0, 0, 40, { fill: N.cream, stroke: N.ink, width: 9 }); }); }
-function water() { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#1B6A80'); g.addColorStop(.6, '#0B3147'); g.addColorStop(1, '#040F1A'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
-const streaks = (t, v, n = 20) => { for (let i = 0; i < n; i++) { const x = 1250 - ((t * v * (.6 + .6 * rnd(i)) + rnd(i + 3) * 1500) % 1500); line(x, 280 + 56 * i, x + 90 + 130 * rnd(i), 280 + 56 * i, 'rgba(244,235,218,.16)', 6); } };
-const jetAt = (t, hot, z, x = 540, y = CY, sh = 0) => cam(540, 0, z, () => jet(t, hot), x + sh * Math.sin(t * 67), y + sh * Math.cos(t * 59));
+// Episode 1: the jet engine inside a warship. Needs ship.js, kit.js and parts.js from ../warship-map
 const OPEN = (t, hot, z) => { grid(); streaks(t, 1900); jetAt(t, hot, z, 540, 860, 5); };
 
 window.SCENES = {

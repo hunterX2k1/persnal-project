@@ -1,0 +1,140 @@
+{
+ "title": "India's own warship engine",
+ "voice": "-",
+ "fps": 30,
+ "max_pause": 0.5,
+ "mood": "trailer",
+ "include": [
+  "../warship-map/ship.js",
+  "../warship-map/kit.js",
+  "../warship-map/parts.js"
+ ],
+ "voice_design": "A young British man in his twenties narrating a documentary film about engineering. A light, modern, neutral southern English accent, soft and easy to understand, never posh or exaggerated. Low, calm, confident and intriguing voice, close to the microphone. Natural and human, like telling a friend something fascinating, relaxed pace with varied intonation. Not shouting, not an announcer.",
+ "voice_seed": 31,
+ "lines": [
+  {
+   "scene": "hook",
+   "text": "India builds its own warships. But most of the big engines inside come from somewhere else.",
+   "sfx": [
+    [
+     "own",
+     "boom"
+    ],
+    [
+     "else",
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "scene": "where",
+   "text": "Places like Ukraine, America and Germany.",
+   "sfx": [
+    [
+     "ukraine",
+     "ping"
+    ],
+    [
+     "america",
+     "ping2"
+    ],
+    [
+     "germany",
+     "ping3"
+    ]
+   ]
+  },
+  {
+   "scene": "risk",
+   "text": "That's a risk. If a war stops the spare parts, the ships stop too.",
+   "sfx": [
+    [
+     "stops",
+     "zap"
+    ]
+   ]
+  },
+  {
+   "scene": "deal",
+   "text": "So in twenty twenty-five, the navy signed a two hundred and seventy crore deal with Kirloskar, to design one at home.",
+   "sfx": [
+    [
+     "two",
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "vee",
+   "text": "It's a V twelve. Two rows of six cylinders, making six megawatts.",
+   "sfx": [
+    [
+     "twelve",
+     "ping"
+    ],
+    [
+     "megawatts",
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "hp",
+   "text": "That's about eight thousand horsepower, enough to move a ship, or light one up.",
+   "sfx": [
+    [
+     "eight",
+     "ping2"
+    ],
+    [
+     "light",
+     "zap"
+    ]
+   ]
+  },
+  {
+   "scene": "range",
+   "text": "And the design can grow. Three megawatts for a small ship, up to ten for a big one.",
+   "sfx": [
+    [
+     "three",
+     "ping"
+    ],
+    [
+     "ten",
+     "ping3"
+    ]
+   ]
+  },
+  {
+   "scene": "wait",
+   "text": "It isn't ready yet. The company says April, twenty twenty-eight.",
+   "sfx": [
+    [
+     "april",
+     "thud"
+    ]
+   ]
+  },
+  {
+   "scene": "next",
+   "text": "Some warships already run a diesel and a jet engine on the same propeller. How that works is next.",
+   "sfx": [
+    [
+     "same",
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "scene": "loop",
+   "text": "Until then, this is where things stand.",
+   "sfx": [
+    [
+     "this",
+     "whoosh"
+    ]
+   ]
+  }
+ ]
+}

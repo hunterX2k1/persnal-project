@@ -1,0 +1,122 @@
+{
+ "title": "The 50-ton engine",
+ "voice": "-",
+ "fps": 30,
+ "max_pause": 0.5,
+ "mood": "trailer",
+ "include": [
+  "../warship-map/ship.js",
+  "../warship-map/kit.js",
+  "../warship-map/parts.js"
+ ],
+ "voice_design": "A young British man in his twenties narrating a documentary film about engineering. A light, modern, neutral southern English accent, soft and easy to understand, never posh or exaggerated. Low, calm, confident and intriguing voice, close to the microphone. Natural and human, like telling a friend something fascinating, relaxed pace with varied intonation. Not shouting, not an announcer.",
+ "voice_seed": 31,
+ "lines": [
+  {
+   "scene": "hook",
+   "text": "This engine weighs fifty tons. And a warship can carry four of them.",
+   "sfx": [
+    [
+     0,
+     "boom"
+    ],
+    [
+     "four",
+     "thud"
+    ]
+   ]
+  },
+  {
+   "scene": "size",
+   "text": "It's the mtu eight thousand. Six and a half meters long, and almost twice as tall as a man.",
+   "sfx": [
+    [
+     "long",
+     "whoosh"
+    ],
+    [
+     "tall",
+     "ping"
+    ]
+   ]
+  },
+  {
+   "scene": "cyl",
+   "text": "Inside are twenty cylinders, and each one is as wide as a dinner plate.",
+   "sfx": [
+    [
+     "twenty",
+     "ping"
+    ],
+    [
+     "plate",
+     "ping2"
+    ]
+   ]
+  },
+  {
+   "scene": "stroke",
+   "text": "Each piston squeezes air until it's hot enough to light the fuel. So there are no spark plugs at all.",
+   "sfx": [
+    [
+     "light",
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "beat",
+   "text": "At full power, that happens in every cylinder almost ten times a second.",
+   "sfx": [
+    [
+     "ten",
+     "ping3"
+    ]
+   ]
+  },
+  {
+   "scene": "fuel",
+   "text": "A jet engine is lighter and stronger. But when the ship goes slow, a jet wastes a lot of fuel, and this one doesn't.",
+   "sfx": [
+    [
+     "wastes",
+     "zap"
+    ]
+   ]
+  },
+  {
+   "scene": "poland",
+   "text": "That's why Poland's new frigates skip the jets completely. They use four of these instead.",
+   "sfx": [
+    [
+     "skip",
+     "whoosh"
+    ],
+    [
+     "four",
+     "thud"
+    ]
+   ]
+  },
+  {
+   "scene": "next",
+   "text": "But moving is only half the job. The same company makes a smaller engine, and it's in far more places than you'd think. That's next.",
+   "sfx": [
+    [
+     "smaller",
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "scene": "loop",
+   "text": "And it still comes from the same people who built this giant.",
+   "sfx": [
+    [
+     "giant",
+     "boom"
+    ]
+   ]
+  }
+ ]
+}

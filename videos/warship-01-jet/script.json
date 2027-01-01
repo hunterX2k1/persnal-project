@@ -6,7 +6,8 @@
  "mood": "trailer",
  "include": [
   "../warship-map/ship.js",
-  "../warship-map/kit.js"
+  "../warship-map/kit.js",
+  "../warship-map/parts.js"
  ],
  "lines": [
   {

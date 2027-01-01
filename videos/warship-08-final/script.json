@@ -1,0 +1,128 @@
+{
+ "title": "Diesel vs jet",
+ "voice": "-",
+ "fps": 30,
+ "max_pause": 0.5,
+ "mood": "trailer",
+ "include": [
+  "../warship-map/ship.js",
+  "../warship-map/kit.js",
+  "../warship-map/parts.js"
+ ],
+ "voice_design": "A young British man in his twenties narrating a documentary film about engineering. A light, modern, neutral southern English accent, soft and easy to understand, never posh or exaggerated. Low, calm, confident and intriguing voice, close to the microphone. Natural and human, like telling a friend something fascinating, relaxed pace with varied intonation. Not shouting, not an announcer.",
+ "voice_seed": 31,
+ "lines": [
+  {
+   "scene": "hook",
+   "text": "Diesel, or jet engine. Which one belongs in a warship?",
+   "sfx": [
+    [
+     "diesel",
+     "thud"
+    ],
+    [
+     "jet",
+     "whoosh"
+    ],
+    [
+     "belongs",
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "weight",
+   "text": "Round one is weight. The diesel is fifty tons for ten megawatts. The jet is under seven, for thirty-six. Jet wins.",
+   "sfx": [
+    [
+     "one",
+     "bell"
+    ],
+    [
+     "wins",
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "fuel",
+   "text": "Round two is fuel. At low power, a jet can burn two or three times as much for the same work. Diesel wins.",
+   "sfx": [
+    [
+     "two",
+     "bell"
+    ],
+    [
+     "wins",
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "daily",
+   "text": "Round three is daily life. By one estimate, ships spend more than ninety percent of their time well below full power. Diesel wins again.",
+   "sfx": [
+    [
+     "three",
+     "bell"
+    ],
+    [
+     "wins",
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "sprint",
+   "text": "Round four is the sprint. When you need every bit of speed right now, the light one with all the power is hard to beat. Jet wins.",
+   "sfx": [
+    [
+     "four",
+     "bell"
+    ],
+    [
+     "wins",
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "draw",
+   "text": "Two all. So a lot of warships stopped choosing, and carry both.",
+   "sfx": [
+    [
+     "two",
+     "ping3"
+    ],
+    [
+     "both",
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "next",
+   "text": "Either way, all that power ends up in one place. The propeller. And a noisy one can give the whole ship away. That's where we go next.",
+   "sfx": [
+    [
+     "propeller",
+     "boom"
+    ],
+    [
+     "noisy",
+     "zap"
+    ]
+   ]
+  },
+  {
+   "scene": "loop",
+   "text": "But we still want to know what you'd pick.",
+   "sfx": [
+    [
+     "pick",
+     "whoosh"
+    ]
+   ]
+  }
+ ]
+}
