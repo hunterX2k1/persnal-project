@@ -1,0 +1,302 @@
+{
+ "title": "How do you put a jet engine in a ship?",
+ "fps": 30,
+ "max_pause": 0.5,
+ "mood": "trailer",
+ "three": true,
+ "include": [
+  "../warship-map/models.js",
+  "../warship-map/real.js",
+  "../warship-map/vehicles.js",
+  "../warship-01-build/toys.js"
+ ],
+ "lines": [
+  {
+   "scene": "hook",
+   "text": "Tape a jet engine to a toy boat, and it shoots across the pond.",
+   "sfx": [
+    [
+     "shoots",
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "scene": "waste",
+   "text": "But it's a terrible way to move a ship. Air is so light that most of the power just flies off behind you.",
+   "sfx": [
+    [
+     "terrible",
+     "thud"
+    ]
+   ]
+  },
+  {
+   "scene": "prop",
+   "text": "Water is heavy. So you push on that instead, with a propeller. Only now you're stuck, because a jet just blows. It can't turn anything.",
+   "sfx": [
+    [
+     "propeller",
+     "ping"
+    ],
+    [
+     "stuck",
+     "thud"
+    ]
+   ]
+  },
+  {
+   "scene": "wind",
+   "text": "So you put a windmill in the blast. The gas spins it, and it spins the shaft. That's the power turbine, and it's the part that drives the ship.",
+   "sfx": [
+    [
+     "windmill",
+     "tick"
+    ],
+    [
+     "gas",
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "scene": "feed",
+   "text": "But the engine is hungry. It swallows seventy kilos of air every second, and something has to squeeze all of it in. So you add another turbine, just to feed the engine. And it takes about two thirds of the energy.",
+   "sfx": [
+    [
+     "another",
+     "tick"
+    ],
+    [
+     "two",
+     "ping"
+    ]
+   ]
+  },
+  {
+   "scene": "fire",
+   "text": "Then there's the fire. Let it touch the walls, and it ruins them. So you only burn about a third of the air. The rest slides around the flame like a cool blanket.",
+   "sfx": [
+    [
+     "fire",
+     "whoosh"
+    ],
+    [
+     "rest",
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "scene": "gear",
+   "text": "Now it spins at sixty turns a second. Way too fast. At that speed, a ship's propeller would just rip the water into bubbles. So a small gear turns a giant one. Slower, but so much stronger.",
+   "sfx": [
+    [
+     "bubbles",
+     "whoosh"
+    ],
+    [
+     "giant",
+     "thud"
+    ],
+    [
+     "stronger",
+     "ping"
+    ]
+   ]
+  },
+  {
+   "scene": "stop",
+   "text": "Great. Now try to stop. You can't, because this turbine only spins one way. So you leave it spinning, and twist the blades instead. Same spin, but now it pulls you backwards.",
+   "sfx": [
+    [
+     "stop",
+     "bell"
+    ],
+    [
+     "twist",
+     "tick"
+    ],
+    [
+     "pulls",
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "scene": "salt",
+   "text": "And then the sea gets in. Salt dries on the blades and chokes them. So the air gets filtered first, and the crew still has to wash the engine. On Australian warships, that's about every seventy-five hours.",
+   "sfx": [
+    [
+     "sea",
+     "whoosh"
+    ],
+    [
+     "filtered",
+     "tick"
+    ],
+    [
+     "wash",
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "scene": "done",
+   "text": "Do that four times over, and you've built the engines of a nine thousand ton destroyer.",
+   "sfx": [
+    [
+     "four",
+     "thud"
+    ],
+    [
+     "nine",
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "next",
+   "text": "But it still has one bad habit. Go slowly, and it can burn two or three times the fuel for the same work. So for the slow days, a lot of navies bolt in something very different. It has twenty cylinders, and it weighs fifty tons.",
+   "sfx": [
+    [
+     "habit",
+     "thud"
+    ],
+    [
+     "fifty",
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "loop",
+   "text": "And honestly, it's nowhere near as much fun on a pond.",
+   "sfx": []
+  }
+ ],
+ "voice": "-",
+ "voice_take": "take.flac",
+ "narrator": "narrator-a",
+ "pace": 13.6,
+ "gap": 0.34,
+ "machines": [
+  "ge-lm2500",
+  "ge-lm2500-cut",
+  "arleigh-burke",
+  "mtu-20v8000-m91l"
+ ],
+ "facts": [
+  {
+   "line": 1,
+   "shown": [],
+   "why": "moving a lot of heavy water slowly wastes less energy than throwing a little light air fast",
+   "source": [
+    "https://en.wikipedia.org/wiki/Propulsive_efficiency"
+   ]
+  },
+  {
+   "line": 2,
+   "shown": [],
+   "why": "a propeller needs turning force; the gas generator only makes hot gas",
+   "source": [
+    "https://man.fas.org/dod-101/sys/ship/eng/lm2500.htm"
+   ]
+  },
+  {
+   "line": 3,
+   "shown": [],
+   "why": "six-stage power turbine drives the shaft",
+   "source": [
+    "https://man.fas.org/dod-101/sys/ship/eng/lm2500.htm"
+   ]
+  },
+  {
+   "line": 4,
+   "shown": [
+    "70 kg of air a second",
+    "two thirds"
+   ],
+   "why": "155 lb/s (70.3 kg/s); the first turbine takes about 65% of the energy",
+   "source": [
+    "https://www.geaerospace.com/sites/default/files/datasheet-lm2500.pdf",
+    "https://man.fas.org/dod-101/sys/ship/eng/lm2500.htm"
+   ]
+  },
+  {
+   "line": 5,
+   "shown": [
+    "burn only a third"
+   ],
+   "why": "about 30% of the air is burned, 70% cools and centres the flame",
+   "source": [
+    "https://man.fas.org/dod-101/sys/ship/eng/lm2500.htm"
+   ]
+  },
+  {
+   "line": 6,
+   "shown": [
+    "60 turns a second"
+   ],
+   "why": "3,600 turns a minute, then a main reduction gear; fast propellers make bubbles (cavitation)",
+   "source": [
+    "https://www.geaerospace.com/sites/default/files/datasheet-lm2500.pdf",
+    "https://man.fas.org/dod-101/sys/ship/eng/lm2500.htm",
+    "https://en.wikipedia.org/wiki/Cavitation"
+   ]
+  },
+  {
+   "line": 7,
+   "shown": [],
+   "why": "marine gas turbines turn one way, so ships use a controllable pitch propeller or a reversing gear; DDG-51 has controllable pitch propellers",
+   "source": [
+    "https://trid.trb.org/View/19070",
+    "https://man.fas.org/dod-101/sys/ship/eng/lm2500.htm"
+   ]
+  },
+  {
+   "line": 8,
+   "shown": [
+    "every 75 hours"
+   ],
+   "why": "Royal Australian Navy LM2500s are water washed about every 75 hours; screens and moisture separators filter the air",
+   "source": [
+    "https://www.ge.com/news/reports/revving-maintenance-rans-surface-fleet",
+    "https://man.fas.org/dod-101/sys/ship/eng/lm2500.htm"
+   ]
+  },
+  {
+   "line": 9,
+   "shown": [
+    "9,000 ton destroyer",
+    "four GE LM2500s",
+    "Arleigh Burke class"
+   ],
+   "why": "four LM2500 in each DDG-51; full load over 9,000 tons",
+   "source": [
+    "https://man.fas.org/dod-101/sys/ship/eng/lm2500.htm",
+    "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169871/destroyers-ddg-51/"
+   ]
+  },
+  {
+   "line": 10,
+   "shown": [
+    "2 to 3 times the fuel",
+    "20 cylinders",
+    "50 tons",
+    "mtu 20V 8000 M91L"
+   ],
+   "why": "fuel for the same work at low power; mtu 20V 8000 is 49.6 t",
+   "source": [
+    "https://navyhistory.org/2016/12/commercial-use-of-marine-gas-turbines/",
+    "https://dennis-eagle.com.au/wp-content/uploads/2021/04/3051761_MTU_Flyer_8000_1504853094.pdf"
+   ]
+  }
+ ],
+ "simplified": {
+  "prop5(2.5)": "plain toy propeller",
+  "prop5(2.3)": "plain toy propeller",
+  "gearwheel(.95, 14, .9, '#D8432F')": "toy gear, idea only",
+  "gearwheel(3.3, 50, .9, '#F2A93B')": "toy gear, idea only"
+ }
+}

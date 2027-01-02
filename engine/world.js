@@ -31,7 +31,7 @@ shot = function (w, c = {}) {
   // 2 place, at a lower size: softer than the machine and quicker
   w.env.run?.(T, w.speed ?? 1, cam); const Q = P.sharp ?? .6, k = gl.getPixelRatio(), key = w.kind + [cam.az, cam.el, cam.wide, ...cam.look].map(v => v.toFixed(3)); if (!(P.still && kept === key)) {
     gl.setViewport(0, H * (1 - Q), W * Q, H * Q); gl.render(w.far, eye); gl.setViewport(0, 0, W, H); if (soft.width !== Math.round(W * Q * k)) { soft.width = Math.round(W * Q * k); soft.height = Math.round(H * Q * k); } const q = soft.getContext('2d'); q.clearRect(0, 0, soft.width, soft.height); q.drawImage(gl.domElement, 0, 0, soft.width, soft.height, 0, 0, soft.width, soft.height); kept = key; }
-  ctx.imageSmoothingQuality = 'high'; ctx.drawImage(soft, 0, 0, W, H); w.env.middle?.(T, cam, w);
+  ctx.imageSmoothingQuality = 'high'; ctx.drawImage(soft, 0, 0, W, H); if (P.blur) { const y = w.env.edge ? w.env.edge(w) : H; ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, y); ctx.clip(); ctx.filter = `blur(${P.blur * (w.blur ?? 1) * ctx.getTransform().a}px)`; ctx.drawImage(soft, 0, 0, W, H); ctx.restore(); } w.env.middle?.(T, cam, w);
   // 3 machine
   CUT.constant = -(w.level + (w.cutAt ?? -.05)); gl.clippingPlanes = P.water && !w.dry ? [CUT] : []; gl.render(w.scene, eye); gl.clippingPlanes = []; ctx.drawImage(gl.domElement, 0, 0, W, H);
   // 4 front, 5 grade: light behind the title and the captions so they always read
