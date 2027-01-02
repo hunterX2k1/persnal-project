@@ -15,7 +15,7 @@
  "voice_take": "take.flac",
  "narrator": "narrator-us",
  "pace": 16.6,
- "stretch": 0.83,
+ "stretch": 0.79,
  "gap": 0.34,
  "machines": [],
  "simplified": {
