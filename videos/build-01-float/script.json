@@ -1,0 +1,195 @@
+{
+ "title": "How does a steel warship float?",
+ "fps": 30,
+ "max_pause": 0.7,
+ "mood": "trailer",
+ "three": true,
+ "fiction": "Kestria and its warship are made up; the physics is real",
+ "include": [
+  "../warship-map/models.js",
+  "../warship-map/real.js",
+  "../warship-map/vehicles.js",
+  "../warship-map/story.js"
+ ],
+ "voice": "-",
+ "voice_take": "take.flac",
+ "narrator": "narrator-us",
+ "pace": 16.6,
+ "stretch": 0.83,
+ "gap": 0.34,
+ "machines": [],
+ "simplified": {
+  "warship('own')": "made-up warship of a made-up country"
+ },
+ "facts": [
+  {
+   "line": 0,
+   "shown": [],
+   "why": "story set-up, made up",
+   "source": [
+    "https://en.wikipedia.org/wiki/Archimedes%27_principle"
+   ]
+  },
+  {
+   "line": 1,
+   "shown": [
+    "8 times heavier"
+   ],
+   "why": "steel about 7.85 g per cubic cm, water 1",
+   "source": [
+    "https://en.wikipedia.org/wiki/Steel"
+   ]
+  },
+  {
+   "line": 2,
+   "shown": [],
+   "why": "the upward push equals the weight of the water pushed aside",
+   "source": [
+    "https://en.wikipedia.org/wiki/Archimedes%27_principle"
+   ]
+  },
+  {
+   "line": 3,
+   "shown": [],
+   "why": "same weight, larger volume under water",
+   "source": [
+    "https://en.wikipedia.org/wiki/Archimedes%27_principle"
+   ]
+  },
+  {
+   "line": 4,
+   "shown": [
+    "9,000 tons",
+    "push aside 9,000 tons",
+    "3.5 Olympic pools"
+   ],
+   "why": "9,000 t of sea water is about 8,780 cubic metres; an Olympic pool is at least 50 x 25 x 2 m = 2,500",
+   "source": [
+    "https://en.wikipedia.org/wiki/Archimedes%27_principle",
+    "https://en.wikipedia.org/wiki/Olympic-size_swimming_pool"
+   ]
+  },
+  {
+   "line": 6,
+   "shown": [],
+   "why": "an empty, badly balanced hull can capsize",
+   "source": [
+    "https://en.wikipedia.org/wiki/Capsizing"
+   ]
+  },
+  {
+   "line": 7,
+   "shown": [],
+   "why": "what the series will do",
+   "source": [
+    "https://en.wikipedia.org/wiki/Archimedes%27_principle"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "scene": "hook",
+   "text": "You're in charge now. Your country, Kestria, wants its very first homemade warship. And you get one empty dock, and a lot of steel.",
+   "sfx": [
+    [
+     "charge",
+     "boom"
+    ],
+    [
+     "dock",
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "scene": "sink",
+   "text": "So start simple. Drop a block of steel in the sea. Yeah, it sinks. Steel is almost eight times heavier than water.",
+   "sfx": [
+    [
+     "drop",
+     "whoosh"
+    ],
+    [
+     "sinks",
+     "thud"
+    ]
+   ]
+  },
+  {
+   "scene": "push",
+   "text": "But the water did push back. It always pushes up with the weight of the water you shoved aside. Your block just didn't shove enough.",
+   "sfx": [
+    [
+     "push",
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "scene": "hollow",
+   "text": "So take that same steel, and spread it into a big hollow box. It's the same weight, but now it shoves aside way more water. And it floats.",
+   "sfx": [
+    [
+     "spread",
+     "whoosh"
+    ],
+    [
+     "floats",
+     "ping"
+    ]
+   ]
+  },
+  {
+   "scene": "pools",
+   "text": "Your warship will weigh nine thousand tons. So it has to push aside nine thousand tons of sea. That's about three and a half Olympic pools.",
+   "sfx": [
+    [
+     "three",
+     "thud"
+    ]
+   ]
+  },
+  {
+   "scene": "shape",
+   "text": "But a box fights the water. So you sharpen the front, and you weld steel ribs inside, so the waves can't crush it.",
+   "sfx": [
+    [
+     "sharpen",
+     "whoosh"
+    ],
+    [
+     "weld",
+     "zap"
+    ]
+   ]
+  },
+  {
+   "scene": "roll",
+   "text": "Now it looks like a ship. Then the first big wave hits it, and the whole thing rolls right over.",
+   "sfx": [
+    [
+     "wave",
+     "whoosh"
+    ],
+    [
+     "rolls",
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "end",
+   "text": "We'll fix that next. So stay tuned, because we're building this entire ship together, one problem at a time, until it's ready for battle.",
+   "sfx": [
+    [
+     "entire",
+     "whoosh"
+    ],
+    [
+     "battle",
+     "boom"
+    ]
+   ]
+  }
+ ]
+}

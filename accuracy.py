@@ -27,7 +27,7 @@ def check(name):
             if not e.get(k): bad.append(f"{m}: '{k}' is missing")
         if len(e.get("looks", [])) < 6: bad.append(f"{m}: needs at least 6 look-alike points ticked against the photo")
         mine[e["draw"]] = e["name"]; ok.append(f"{e['name']}: {len(e['looks'])} look-alike points ticked, photo and source on file")
-    if not script.get("machines"): bad.append("no machines listed")
+    if not script.get("machines") and not script.get("fiction"): bad.append("no machines listed")
     for u in sorted(used):
         if u not in mine and u not in loose: bad.append(f"scene draws {u}, which is not an approved machine for this video")
     for d, n in mine.items():
