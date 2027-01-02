@@ -1,0 +1,115 @@
+{
+ "title": "How to build a warship from one sheet of steel",
+ "fps": 30,
+ "voice": "-",
+ "voice_take": "take.flac",
+ "narrator": "narrator-us3",
+ "pace": 17,
+ "gap": 0.3,
+ "sentence_gap": 0.38,
+ "music": 0,
+ "fx": 0.3,
+ "max_pause": 1.5,
+ "fiction": "Kestria and its warship are made up; the physics is real",
+ "machines": [],
+ "facts": [
+  {
+   "line": 0,
+   "shown": [],
+   "why": "steel is about 7.85 times as dense as water, so a flat plate sinks",
+   "source": [
+    "https://en.wikipedia.org/wiki/Archimedes%27_principle"
+   ]
+  },
+  {
+   "line": 1,
+   "shown": [],
+   "why": "8 x 8 m tray with 1 m sides = 64 cubic metres x 1.025 = 65.6 t of sea water",
+   "source": [
+    "https://en.wikipedia.org/wiki/Archimedes%27_principle"
+   ]
+  },
+  {
+   "line": 2,
+   "shown": [],
+   "why": "Burke class: about 9,000 t, about 155 m; an American football field is 110 m with end zones",
+   "source": [
+    "https://en.wikipedia.org/wiki/Arleigh_Burke-class_destroyer"
+   ]
+  },
+  {
+   "line": 3,
+   "shown": [],
+   "why": "transverse frames stop hull plates buckling under water pressure",
+   "source": [
+    "https://en.wikipedia.org/wiki/Hull_(watercraft)"
+   ]
+  },
+  {
+   "line": 4,
+   "shown": [],
+   "why": "hogging: wave crest amidships bends the hull; longitudinal strength resists it",
+   "source": [
+    "https://en.wikipedia.org/wiki/Hogging_and_sagging"
+   ]
+  },
+  {
+   "line": 5,
+   "shown": [],
+   "why": "a fine bow lowers wave-making and pressure drag",
+   "source": [
+    "https://en.wikipedia.org/wiki/Bow_(watercraft)"
+   ]
+  },
+  {
+   "line": 6,
+   "shown": [],
+   "why": "an empty hull with poor stability can capsize",
+   "source": [
+    "https://en.wikipedia.org/wiki/Capsizing"
+   ]
+  },
+  {
+   "line": 7,
+   "shown": [],
+   "why": "what the series does",
+   "source": [
+    "https://en.wikipedia.org/wiki/Archimedes%27_principle"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "scene": "sheet",
+   "text": "You're in charge of building your country's first warship, and you start with one flat sheet of steel. Lay it on the sea, and it goes straight to the bottom."
+  },
+  {
+   "scene": "bend",
+   "text": "So bend up the edges. Now it can push sixty-five tons of water out of the way, the water pushes back just as hard, and it floats."
+  },
+  {
+   "scene": "grow",
+   "text": "But a warship has to hold up nine thousand tons. So weld on more sheets, until it's longer than a football field."
+  },
+  {
+   "scene": "ribs",
+   "text": "Now it can hold the weight, but the sea squeezes it from every side, and flat walls fold. So put ribs across the inside, just like yours."
+  },
+  {
+   "scene": "beams",
+   "text": "Now the walls stay straight. But when a big wave lifts the middle, both ends hang in the air, and the ship tries to snap in half. So run long steel beams from end to end."
+  },
+  {
+   "scene": "point",
+   "text": "Now nothing bends, but that flat front has to shove the sea out of the way. So pull it into a point, and it cuts straight through."
+  },
+  {
+   "scene": "roll",
+   "text": "That's the hull of a warship, and it's still just bent steel. But then a wave hits it from the side, and it rolls right over."
+  },
+  {
+   "scene": "end",
+   "text": "So stay tuned, because we're building this whole ship, one problem at a time, until it's ready for battle."
+  }
+ ]
+}
