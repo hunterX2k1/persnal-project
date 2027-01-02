@@ -16,8 +16,8 @@
  "narrator": "narrator-us2",
  "pace": 14.2,
  "rest": 0.3,
- "music": 0.45,
- "fx": 0.5,
+ "music": 0,
+ "fx": 0.3,
  "gap": 0.5,
  "machines": [],
  "simplified": {
