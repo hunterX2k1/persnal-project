@@ -4,6 +4,9 @@ One real-scale warship, built from nothing. Every episode fixes the problem the 
 
 Rules: about 60 seconds each; anything longer becomes two parts. Real scale, no toys: people stand next to the machines. American narrator, about 25, mature, calm, at most 150 words a minute. Explain HOW it works, step by step. Never end on "that's next": end on the new problem, which also runs into the first line. Every fact needs a source before it is recorded.
 
+- **Writing (owner's request):** use the installed skills `viral-short-form` and `viral-youtube-shorts` for every script. Open with the job and the problem in about three seconds, join beats with "but" or "so" (never a list of facts), raise the stakes, end on a line that runs back into the first. Full, natural sentences that one person would say out loud; no clipped fragments in a row.
+- **Voice:** pauses only at full stops (`sentence_gap`). No stretching, no pulsing music under the voice.
+
 | # | Problem | Fix | New problem |
 |---|---|---|---|
 | 1 | Steel sinks | a hollow hull | waves roll it over |

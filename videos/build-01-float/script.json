@@ -15,10 +15,9 @@
  "voice_take": "take.flac",
  "narrator": "narrator-us2",
  "pace": 14.2,
- "rest": 0.3,
  "music": 0,
  "fx": 0.3,
- "gap": 0.5,
+ "gap": 0.4,
  "machines": [],
  "simplified": {
   "warship('own')": "made-up warship of a made-up country"
@@ -62,7 +61,7 @@
    "line": 4,
    "shown": [
     "9,000 tons",
-    "push aside 9,000 tons",
+    "move 9,000 tons of sea",
     "3.5 Olympic pools"
    ],
    "why": "9,000 t of sea water is about 8,780 cubic metres; an Olympic pool is at least 50 x 25 x 2 m = 2,500",
@@ -91,24 +90,10 @@
  "lines": [
   {
    "scene": "hook",
-   "text": "You're in charge now. And your country, Kestria, wants its very first homemade warship. And you get one empty dock, and a lot of steel.",
+   "text": "You're in charge of building your country's very first warship. You get an empty dock, a mountain of steel, and one big problem. Steel sinks.",
    "sfx": [
     [
      "charge",
-     "boom"
-    ],
-    [
-     "dock",
-     "whoosh"
-    ]
-   ]
-  },
-  {
-   "scene": "sink",
-   "text": "So start simple. Drop a block of steel in the sea. Yeah, it sinks. Steel is almost eight times heavier than water.",
-   "sfx": [
-    [
-     "drop",
      "whoosh"
     ],
     [
@@ -118,21 +103,35 @@
    ]
   },
   {
-   "scene": "push",
-   "text": "But the water did push back. It always pushes up with the weight of the water you shoved aside. Your block just didn't shove enough.",
+   "scene": "sink",
+   "text": "Drop a block of it in the sea and it sinks straight to the bottom, because steel is almost eight times heavier than water.",
    "sfx": [
     [
-     "push",
+     "drop",
+     "whoosh"
+    ],
+    [
+     "bottom",
+     "thud"
+    ]
+   ]
+  },
+  {
+   "scene": "push",
+   "text": "But the sea was pushing back the whole time. It pushes up with the weight of the water you move aside, and that little block didn't move enough.",
+   "sfx": [
+    [
+     "pushes",
      "whoosh"
     ]
    ]
   },
   {
    "scene": "hollow",
-   "text": "So take that same steel, and spread it into a big hollow box. It's the same weight, but now it shoves aside way more water. And it floats.",
+   "text": "So you take the same steel and shape it into a big hollow box. It weighs exactly the same, but now it moves so much water that it floats.",
    "sfx": [
     [
-     "spread",
+     "shape",
      "whoosh"
     ],
     [
@@ -143,7 +142,7 @@
   },
   {
    "scene": "pools",
-   "text": "Your warship will weigh nine thousand tons. So it has to push aside nine thousand tons of sea. That's about three and a half Olympic pools.",
+   "text": "Your warship will weigh nine thousand tons, so it has to move nine thousand tons of sea. That's about three and a half Olympic pools.",
    "sfx": [
     [
      "three",
@@ -153,10 +152,10 @@
   },
   {
    "scene": "shape",
-   "text": "But a box fights the water. So you sharpen the front, and you weld steel ribs inside, so the waves can't crush it.",
+   "text": "But a box is terrible at cutting through water. So you give it a sharp bow, and weld steel ribs inside so the waves can't crush it.",
    "sfx": [
     [
-     "sharpen",
+     "sharp",
      "whoosh"
     ],
     [
@@ -167,7 +166,7 @@
   },
   {
    "scene": "roll",
-   "text": "Now it looks like a ship. Then the first big wave hits it, and the whole thing rolls right over.",
+   "text": "Now it finally looks like a ship, and you feel pretty proud, right until the first big wave rolls it upside down.",
    "sfx": [
     [
      "wave",
@@ -181,10 +180,10 @@
   },
   {
    "scene": "end",
-   "text": "We'll fix that next. So stay tuned, because we're building this entire ship together, one problem at a time, until it's ready for battle.",
+   "text": "So how do you stop that? Stay tuned, because we're building this whole ship together and solving every problem until it's ready for battle.",
    "sfx": [
     [
-     "entire",
+     "whole",
      "whoosh"
     ],
     [
@@ -193,5 +192,6 @@
     ]
    ]
   }
- ]
+ ],
+ "sentence_gap": 0.42
 }

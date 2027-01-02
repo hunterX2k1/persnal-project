@@ -33,6 +33,18 @@ def breaths(lines):  # lines that belong together are spoken in one go, so the v
         if out and i < len(lines) - 1 and len(out[-1]) + len(t) < 210: out[-1] += " " + t
         else: out.append(t)
     return out
+def phrase(x, t, short=.13):  # pauses belong at full stops. A breath in the middle of a sentence is closed up
+    W = [w for g in ears.transcribe(librosa.resample(x, orig_sr=sr, target_sr=16000), word_timestamps=True)[0] for w in g.words]; real = t.split(); plain = lambda w: re.sub(r"[^a-z0-9]", "", w.lower()); ends = []
+    for a, b, n in difflib.SequenceMatcher(None, [plain(w) for w in real], [plain(w.word) for w in W], autojunk=False).get_matching_blocks():
+        ends += [(W[b + k].end, real[a + k][-1] in ".?!") for k in range(n)]
+    h = sr // 100; r = np.sqrt((x[:len(x) // h * h].reshape(-1, h) ** 2).mean(1)); q = np.append(r < .03 * r.max(), False); out = []; last = a = 0
+    for i, s in enumerate(q):
+        if s: continue
+        if a > 0 and i - a >= 9:  # a silence from a to i
+            stop = min(ends, key=lambda e: abs(e[0] - a / 100))[1]; want = SET["sentence_gap"] if stop else min(short, (i - a) / 100); pad = int(want * sr / 2); A, B = a * h, i * h
+            out += [x[last:min(A + pad, (A + B) // 2)], np.zeros(max(0, 2 * pad - (B - A)), np.float32)]; last = max(B - pad, (A + B) // 2); print("   pause", round(a / 100, 1), "s", round((i - a) / 100, 2), "->", round(want, 2), "after a sentence" if stop else "mid-sentence", flush=True)
+        a = i + 1
+    return np.concatenate(out + [x[last:]])
 for v in sys.argv[1:]:
     vdir = ROOT / "videos" / v; lines = breaths([l["text"].replace("*", "") for l in json.loads((vdir / "script.json").read_text())["lines"]]); out = []; keep = ROOT / "build/lines"; keep.mkdir(parents=True, exist_ok=True)
     for i, t in enumerate(lines):
@@ -47,8 +59,8 @@ for v in sys.argv[1:]:
             if best is None or bad < best[0]: best = (bad, x)
             if bad < .9 or (seed > 32 and best[0] < 1.6): break
         x = best[1] * (LV / loud(best[1])); f = sr // 100; x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f); np.save(saved, x); out += [x, gap]; print(v, i, "of", len(lines), "kept", round(best[0], 2), "" if best[0] < 3 else "CHECK BY EAR", flush=True)
-    from calm import calm, echo; q = SET.get("stretch", 1); rest = SET.get("rest", 0)  # "stretch" below 1 = slower speech at the same pitch, "rest" = seconds added to each pause
-    a = np.concatenate([calm(x, sr, 1 / q, rest) if k % 2 == 0 else x for k, x in enumerate(out)]); sf.write(vdir / "take.flac", a / max(1, np.abs(a).max() / .97), sr); e = echo(a, sr)
+    from calm import calm, echo; q = SET.get("stretch", 1); SG = SET.get("sentence_gap")  # "stretch" below 1 = slower speech at the same pitch, "sentence_gap" = silence after each full stop; any other pause is kept very short
+    a = np.concatenate([calm(phrase(x, lines[k // 2]) if SG else x, sr, 1 / q) if k % 2 == 0 else x for k, x in enumerate(out)]); sf.write(vdir / "take.flac", a / max(1, np.abs(a).max() / .97), sr); e = echo(a, sr)
     print("echo", *e, "ms", flush=True)
     if q != 1 and e[0] > 10: print(v, "ECHO CHECK BY EAR", flush=True)
     print("done", v, round(len(a) / sr, 1), flush=True)
