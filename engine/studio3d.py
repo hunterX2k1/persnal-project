@@ -1,8 +1,8 @@
 """Realistic 3D look for "Build a Warship From Scratch" (Blender): painted metal, soft studio light, navy background with warm blurred lights, the newest part in red."""
 import bpy, math, random
 from mathutils import Vector
-def reset(w=540, h=960, samples=40):
-    bpy.ops.wm.read_factory_settings(use_empty=True); s = bpy.context.scene; s.render.engine = 'CYCLES'; c = s.cycles; c.device = 'CPU'; c.samples = samples; c.use_adaptive_sampling = True; c.adaptive_threshold = .04; c.use_denoising = True; c.max_bounces = 6; c.diffuse_bounces = 2; c.glossy_bounces = 3; c.transmission_bounces = 3; c.transparent_max_bounces = 8; c.caustics_reflective = c.caustics_refractive = False
+def reset(w=540, h=960, samples=40, fast=False):
+    bpy.ops.wm.read_factory_settings(use_empty=True); s = bpy.context.scene; s.render.engine = 'BLENDER_EEVEE' if fast else 'CYCLES'; c = s.cycles; c.device = 'CPU'; c.samples = samples; c.use_adaptive_sampling = True; c.adaptive_threshold = .04; c.use_denoising = True; c.max_bounces = 6; c.diffuse_bounces = 2; c.glossy_bounces = 3; c.transmission_bounces = 3; c.transparent_max_bounces = 8; c.caustics_reflective = c.caustics_refractive = False
     s.render.resolution_x, s.render.resolution_y = w, h; s.render.threads_mode = 'AUTO'; s.render.use_persistent_data = True; s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'
     wd = s.world = bpy.data.worlds.new('w'); wd.use_nodes = True; n = wd.node_tree.nodes; l = wd.node_tree.links; n.clear(); out, bg, ramp, sep, tc, lp, bg2, mix = [n.new(k) for k in ('ShaderNodeOutputWorld', 'ShaderNodeBackground', 'ShaderNodeValToRGB', 'ShaderNodeSeparateXYZ', 'ShaderNodeTexCoord', 'ShaderNodeLightPath', 'ShaderNodeBackground', 'ShaderNodeMixShader')]
     l.new(tc.outputs['Window'], sep.inputs[0]); l.new(sep.outputs['Y'], ramp.inputs[0]); ramp.color_ramp.elements[0].color = (.012, .028, .07, 1); ramp.color_ramp.elements[1].color = (.045, .105, .22, 1); l.new(ramp.outputs[0], bg.inputs[0]); bg2.inputs[0].default_value = (.2, .3, .5, 1); bg2.inputs[1].default_value = .35
