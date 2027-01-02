@@ -46,6 +46,8 @@ for v in sys.argv[1:]:
             if best is None or bad < best[0]: best = (bad, x)
             if bad < .9 or (seed > 32 and best[0] < 1.6): break
         x = best[1] * (LV / loud(best[1])); f = sr // 100; x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f); np.save(saved, x); out += [x, gap]; print(v, i, "of", len(lines), "kept", round(best[0], 2), "" if best[0] < 3 else "CHECK BY EAR", flush=True)
-    a = np.concatenate(out); sf.write(vdir / "take.flac", a / max(1, np.abs(a).max() / .97), sr); q = json.loads((vdir / "script.json").read_text()).get("stretch")  # below 1 = calmer: slower speech at the same pitch
-    if q: import subprocess; t = vdir / "take-slow.flac"; subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", vdir / "take.flac", "-af", f"rubberband=tempo={q}:pitchq=quality:formant=preserved:window=long" if "rubberband" in subprocess.run(["ffmpeg", "-hide_banner", "-filters"], capture_output=True, text=True).stdout else f"atempo={q}", "-ar", str(sr), t], check=True); t.replace(vdir / "take.flac")
+    from calm import calm, echo; q = SET.get("stretch", 1); rest = SET.get("rest", 0)  # "stretch" below 1 = slower speech at the same pitch, "rest" = seconds added to each pause
+    a = np.concatenate([calm(x, sr, 1 / q, rest) if k % 2 == 0 else x for k, x in enumerate(out)]); sf.write(vdir / "take.flac", a / max(1, np.abs(a).max() / .97), sr); e = echo(a, sr)
+    print("echo", *e, "ms", flush=True)
+    if q != 1 and e[0] > 10: print(v, "ECHO CHECK BY EAR", flush=True)
     print("done", v, round(len(a) / sr, 1), flush=True)

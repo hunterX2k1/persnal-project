@@ -197,7 +197,7 @@ def main(name, stills=False, voice_only=False):
     if script.get("tail"):  # hold the last picture after the final word
         x = script["tail"]; voice = np.append(voice, np.zeros(int(x * SR))); lines[-1]["dur"] += x; total += x
         new_t, old_t = list(new_t) + [new_t[-1] + x], list(old_t) + [old_t[-1] + x]
-    mix = voice / np.abs(voice).max() * 0.8 + music(len(voice), script.get("mood"))
+    mix = voice / np.abs(voice).max() * 0.8 + music(len(voice), script.get("mood")) * script.get("music", 1)
     for at, kind in cues:
         s, a = SFX[kind](), int(np.interp(at, old_t, new_t) * SR)
         b = min(len(mix), a + len(s))
