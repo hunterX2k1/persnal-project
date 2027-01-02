@@ -1,3 +1,30 @@
+# Build a Warship From Scratch (current plan, from the channel owner)
+
+One real-scale warship, built from nothing. Every episode fixes the problem the last one left, and the fix makes the next problem. The same ship is on screen in every episode and keeps what was added.
+
+Rules: about 60 seconds each; anything longer becomes two parts. Real scale, no toys: people stand next to the machines. American narrator, about 25, mature, calm, at most 150 words a minute. Explain HOW it works, step by step. Never end on "that's next": end on the new problem, which also runs into the first line. Every fact needs a source before it is recorded.
+
+| # | Problem | Fix | New problem |
+|---|---|---|---|
+| 1 | Steel sinks | a hollow hull | waves roll it over |
+| 2 | It tips over | weight down low, the right width | it just drifts |
+| 3 | It can't move | jet engine and propeller | it spins too fast and can't stop |
+| 4 | No brakes | gears and twisting blades | it burns too much fuel going slowly |
+| 5 | Thirsty | a second, diesel engine | submarines can hear it |
+| 6 | Too loud | quiet propeller, bubbles, rubber mounts | no electricity |
+| 7 | No power | generators, with spares | it is blind |
+| 8 | Can't see far | radar up high | radar doesn't work underwater |
+| 9 | Deaf below | sonar | it can find threats but not stop them |
+| 10 | A missile is coming | missiles that launch straight up | one gets through |
+| 11 | Last seconds | fast gun and decoys | it gets hit anyway |
+| 12 | A hole in the side | sealed compartments, damage control | who does all this? |
+| 13 | 300 people on board | food, water, beds | it can still be seen from far away |
+| 14 | Easy to spot | sloped sides, hidden heat | finished ship: float it. Back to episode 1 |
+
+The older plans below are kept for their checked facts and machine list.
+
+---
+
 # Inside a Modern Warship: 14 parts, each its own mini-series
 
 Picture of every part: `designs/warship-parts.png` (drawn by `ship.js`). A made-up modern destroyer, based on public facts only.
