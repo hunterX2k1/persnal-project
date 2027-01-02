@@ -13,12 +13,12 @@
  ],
  "voice": "-",
  "voice_take": "take.flac",
- "narrator": "narrator-us",
- "pace": 16.6,
- "stretch": 0.87,
- "rest": 0.26,
+ "narrator": "narrator-us2",
+ "pace": 14.2,
+ "rest": 0.3,
  "music": 0.45,
- "gap": 0.42,
+ "fx": 0.5,
+ "gap": 0.5,
  "machines": [],
  "simplified": {
   "warship('own')": "made-up warship of a made-up country"

@@ -202,8 +202,8 @@ def main(name, stills=False, voice_only=False):
         s, a = SFX[kind](), int(np.interp(at, old_t, new_t) * SR)
         b = min(len(mix), a + len(s))
         if b > a:
-            mix[a:b] += s[:b-a]
-    sf.write(build / "audio.wav", np.clip(mix, -1, 1), SR)
+            mix[a:b] += s[:b-a] * script.get("fx", 1)
+    sf.write(build / "audio.wav", mix / max(1, np.abs(mix).max()), SR)  # never clipped: clipping crackles
     times = np.interp(np.arange(int(len(mix) / SR * fps)) / fps, new_t, old_t)
     timeline = {"fps": fps, "total": total, "lines": lines}
     (build / "timeline.json").write_text(json.dumps(timeline))
@@ -224,10 +224,12 @@ def main(name, stills=False, voice_only=False):
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-pattern_type", "glob", "-i", build / "frames/*.jpg",
                         "-vf", f"scale=380:-1,tile=5x{-(-len(lines) * 2 // 5)}", "-frames:v", "1", build / "stills.jpg"], check=True)
         return print("wrote", build / "stills.jpg")
+    heard = subprocess.run(["ffmpeg", "-hide_banner", "-i", build / "audio.wav", "-af", "loudnorm=I=-14:TP=-1.5:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
+    q = json.loads(heard[heard.rindex("{"):]); gain = min(-15.5 - float(q["input_i"]), 2.5 - float(q["input_tp"]))  # one fixed gain for the whole video. loudnorm by itself rides the volume up and down, which makes the voice tremble
     out = ROOT / "output" / f"{name}.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(fps),
                     "-i", build / "frames/%05d.jpg", "-i", build / "audio.wav",
-                    "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000",
+                    "-af", f"volume={gain:.2f}dB,aresample=96000,alimiter=limit=0.84:attack=3:release=80:level=0", "-ar", "48000",
                     "-c:v", "libx264", "-crf", "20", "-preset", "fast", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
                     "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
                     "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], check=True)

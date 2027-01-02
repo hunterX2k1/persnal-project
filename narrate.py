@@ -7,6 +7,7 @@ from qwen_tts import Qwen3TTSModel
 ROOT = Path(__file__).parent; SET = json.loads((ROOT / "videos" / sys.argv[1] / "script.json").read_text())  # "narrator": another saved voice, "pace": letters a second, "gap": silence between parts
 NAME = SET.get("narrator", "narrator"); REF = ROOT / f"videos/warship-map/{NAME}.wav"; PACE = SET.get("pace", 16.8); GAP = SET.get("gap", .26)
 m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base", device_map="cpu", dtype=torch.bfloat16)
+m.model.speech_tokenizer.model.float()  # the part that makes the sound must run in full precision: bfloat16 leaves a buzz under every word
 ref, sr = sf.read(REF, dtype="float32")
 who = m.create_voice_clone_prompt(ref_audio=(ref, sr), ref_text=REF.with_suffix(".txt").read_text().strip())
 def traits(x):
