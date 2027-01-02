@@ -37,6 +37,7 @@ def check(name):
         if not f.get("source") or not all(x.startswith("http") for x in f["source"]): bad.append(f"fact for line {f['line'] + 1} has no source")
     for i, l in enumerate(script["lines"]):
         if re.search(CLAIM, l["text"], re.I) and i not in by: bad.append(f"line {i + 1} makes a claim with no source: \"{l['text'][:70]}\"")
+    if not (v / "scene.js").exists(): scene = "\n".join(l for l in scene.split("\n") if "subprocess.Popen" not in l)  # the video encoder's settings are not on screen
     texts = {a for a in re.findall(r"'([^'\n]*)'", re.sub(MAKES, "", re.sub(r"//.*", "", scene))) if not re.match(r"#|rgba?\(", a)}  # every piece of text in the scene
     names = " ".join(mine.values()).upper()
     if not (v / "scene.js").exists(): texts = {t for t in texts if t == t.upper() and re.search(r"[A-Z]{2}|^\d[\d,.]*$", t) and "%" not in t}  # finish.py: only the words in capitals are drawn
