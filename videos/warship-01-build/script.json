@@ -1,7 +1,7 @@
 {
  "title": "How do you put a jet engine in a ship?",
  "fps": 30,
- "max_pause": 0.5,
+ "max_pause": 0.7,
  "mood": "trailer",
  "three": true,
  "include": [
@@ -298,5 +298,6 @@
   "prop5(2.3)": "plain toy propeller",
   "gearwheel(.95, 14, .9, '#D8432F')": "toy gear, idea only",
   "gearwheel(3.3, 50, .9, '#F2A93B')": "toy gear, idea only"
- }
+ },
+ "stretch": 0.83
 }
