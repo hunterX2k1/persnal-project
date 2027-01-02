@@ -1,0 +1,5 @@
+import numpy as np, soundfile as sf, json
+C = json.load(open('videos/ep01-hull/cues.json')); x, sr = sf.read('videos/ep01-hull/final.wav', dtype='float32'); n = int(C['stop'] * sr); x = np.pad(x, (0, max(0, n - len(x))))[:n]; x *= .8 / abs(x).max(); rng = np.random.default_rng(1)
+def splash(d, a, lo): w = rng.standard_normal(int(d * sr)); s = np.fft.rfft(w); f = np.fft.rfftfreq(len(w), 1 / sr); s *= (f > lo) / (1 + (f / 1100) ** 2); w = np.fft.irfft(s, len(w)); t = np.arange(len(w)) / sr; w *= np.minimum(1, t / .03) * np.exp(-t * 4.2 / d); return a * w / abs(w).max()
+for at, s in ((C['lay'] + .8, splash(.9, .10, 250)), (C['sink'] + .25, splash(1.5, .09, 120)), (C['float'] + .55, splash(1.0, .12, 200)), (C['load'] + .05, splash(.5, .12, 60)), (C['weld'] + .2, splash(.5, .05, 60)), (C['ribs'] + .6, splash(.5, .06, 60)), (C['lifts'], splash(1.6, .07, 90)), (C['run'] + .8, splash(.5, .06, 60)), (C['point'] + .2, splash(1.0, .07, 200)), (C['wave'] + .1, splash(1.6, .13, 90)), (C['rolls'] + .6, splash(1.6, .11, 90))): i = int(at * sr); m = min(len(s), n - i); x[i:i + m] += s[:m]
+sf.write('videos/ep01-hull/mix.wav', x / max(1, abs(x).max()), sr); print(n / sr)

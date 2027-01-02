@@ -17,7 +17,7 @@ MAKES = r"\b(diesel20|diesel4000|lm2500cut|lm2500|jumbo|gearwheel|prop5|turbine|
 
 def check(name):
     v = ROOT / "videos" / name
-    script, scene, known = json.loads((v / "script.json").read_text()), (v / "scene.js").read_text(), json.loads((ROOT / "videos/warship-map/machines.json").read_text())
+    script, scene, known = json.loads((v / "script.json").read_text()), (v / "scene.js" if (v / "scene.js").exists() else v / "finish.py").read_text(), json.loads((ROOT / "videos/warship-map/machines.json").read_text())
     bad, ok = [], []
     used, mine, loose = {f"{a}({b.strip()})" for a, b in re.findall(MAKES, scene)}, {}, script.get("simplified", {})
     for m in script.get("machines", []):
@@ -39,6 +39,7 @@ def check(name):
         if re.search(CLAIM, l["text"], re.I) and i not in by: bad.append(f"line {i + 1} makes a claim with no source: \"{l['text'][:70]}\"")
     texts = {a for a in re.findall(r"'([^'\n]*)'", re.sub(MAKES, "", re.sub(r"//.*", "", scene))) if not re.match(r"#|rgba?\(", a)}  # every piece of text in the scene
     names = " ".join(mine.values()).upper()
+    if not (v / "scene.js").exists(): texts = {t for t in texts if t == t.upper() and re.search(r"[A-Z]{2}|^\d[\d,.]*$", t) and "%" not in t}  # finish.py: only the words in capitals are drawn
     for t in sorted(texts):
         if t.upper() in names or re.match(r"M-?\d+ -?\d+ L", t): continue  # an exact model name, or a drawn outline
         if re.search(r"\d", t) and t not in shown: bad.append(f"number on screen with no source: '{t}'")
