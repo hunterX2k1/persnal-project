@@ -44,6 +44,9 @@ def worker(loc, h=1.75, face=0):
 def water(m=None):  # clear blue sea that can be seen into
     if 'water' in bpy.data.materials: return bpy.data.materials['water']
     m = bpy.data.materials.new('water'); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; N.clear(); o, mx, t, g, f = [N.new(k) for k in ('ShaderNodeOutputMaterial', 'ShaderNodeMixShader', 'ShaderNodeBsdfTransparent', 'ShaderNodeBsdfGlossy', 'ShaderNodeFresnel')]; t.inputs[0].default_value = (.42, .72, .86, 1); g.inputs['Roughness'].default_value = .06; f.inputs[0].default_value = 1.33; L.new(f.outputs[0], mx.inputs[0]); L.new(t.outputs[0], mx.inputs[1]); L.new(g.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], o.inputs[0]); return m
+def glass():  # the clean-cut front of the sea: tinted, no reflections
+    if 'cut' in bpy.data.materials: return bpy.data.materials['cut']
+    m = bpy.data.materials.new('cut'); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; N.clear(); o, t = N.new('ShaderNodeOutputMaterial'), N.new('ShaderNodeBsdfTransparent'); t.inputs[0].default_value = (.42, .72, .86, 1); L.new(t.outputs[0], o.inputs[0]); return m
 def sea(x0, x1, y0, y1, depth, amp=.12, n=160, hole=None, seed=0):  # a clean-cut piece of sea, front face at y0
     wave = lambda x, y: amp * (math.sin(x * .9 + y * .5 + seed) * .5 + math.sin(x * 1.7 - y * 1.1) * .28 + math.sin(x * 3.1 + y * 2.3) * .16); g = lambda i, j: (x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * j / n); v = [(*g(i, j), wave(*g(i, j))) for i in range(n + 1) for j in range(n + 1)]; ins = lambda i, j: hole and hole[0] < g(i + .5, j + .5)[0] < hole[1] and hole[2] < g(i + .5, j + .5)[1] < hole[3]
     top = mesh('sea', v, [(i * (n + 1) + j, (i + 1) * (n + 1) + j, (i + 1) * (n + 1) + j + 1, i * (n + 1) + j + 1) for i in range(n) for j in range(n) if not ins(i, j)], water()); fr = [(x0 + (x1 - x0) * i / n, y0, wave(x0 + (x1 - x0) * i / n, y0)) for i in range(n + 1)]
